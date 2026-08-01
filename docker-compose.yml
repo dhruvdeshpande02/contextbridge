@@ -1,9 +1,13 @@
+# Published ports bind to 127.0.0.1, not 0.0.0.0 — nothing in this stack should
+# be reachable from the public internet directly. In production the host's nginx
+# (TLS on :443) is the only public entrypoint and proxies to these on localhost;
+# leaving Postgres/Redis on 0.0.0.0 would expose them to the whole internet.
 services:
   api:
     build: .
     env_file: .env
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       - db
       - redis
@@ -28,14 +32,14 @@ services:
       POSTGRES_PASSWORD: contextbridge
       POSTGRES_DB: contextbridge
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
   redis:
     image: redis:7
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
 
   frontend:
     # NEXT_PUBLIC_* vars are baked into the JS bundle at `next build` time, so
@@ -46,7 +50,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - api
 

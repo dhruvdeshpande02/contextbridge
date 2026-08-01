@@ -8,7 +8,7 @@
 
 | Feature | Detail |
 |---------|--------|
-| **Structured extraction** | GPT-4o with strict JSON schema outputs decisions (+ owner, confidence), action items (+ assignee, blockers), and gaps (+ risk level) |
+| **Structured extraction** | GPT-4o-mini with strict JSON schema outputs decisions (+ owner, confidence), action items (+ assignee, blockers), and gaps (+ risk level) |
 | **Gap detection** | Surfaces risks speakers did not flag themselves — unowned deadlines, unresolved disagreements, unacknowledged dependencies |
 | **Cross-meeting RAG** | Ask "what keeps getting deferred?" across all your meetings; pgvector finds the relevant chunks, GPT answers from them |
 | **Meeting-scoped Q&A** | Ask questions scoped to a single meeting from the detail page |
@@ -125,7 +125,7 @@ The data only flows one direction (server to client) and the request is already 
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/your-handle/contextbridge.git
+git clone https://github.com/dhruvdeshpande02/contextbridge.git
 cd contextbridge
 cp .env.example .env
 # open .env and set OPENAI_API_KEY
@@ -224,13 +224,17 @@ Full interactive docs at `/docs` when the server is running.
 |--------|------|------|-------------|
 | POST | `/auth/register` | — | Create account |
 | POST | `/auth/login` | — | Get JWT token |
-| POST | `/meetings/upload` | yes | Upload transcript, enqueue processing |
+| POST | `/meetings/upload` | yes | Upload transcript (pasted text), enqueue processing |
+| POST | `/meetings/upload-file` | yes | Upload a `.vtt` / `.txt` / `.docx` file, enqueue processing |
 | GET | `/meetings` | yes | List your meetings |
 | GET | `/meetings/{id}` | yes | Get single meeting + status |
 | GET | `/meetings/{id}/decisions` | yes | Extracted decisions with confidence |
 | GET | `/meetings/{id}/actions` | yes | Extracted action items with assignees |
 | GET | `/meetings/{id}/gaps` | yes | Detected gaps with risk levels |
+| GET | `/meetings/undated-actions` | yes | Action items with no due date, across all completed meetings |
 | GET | `/meetings/calendar` | yes | Meetings/decisions/gaps/actions in a date range |
+| POST | `/meetings/reprocess-dates` | yes | Re-queue all completed meetings missing a `meeting_date` |
+| POST | `/meetings/{id}/reprocess` | yes | Reset a failed meeting to pending and re-queue it |
 | POST | `/meetings/{id}/ask` | yes | Q&A scoped to one meeting |
 | POST | `/meetings/{id}/ask/stream` | yes | Same, streamed token-by-token over SSE |
 | POST | `/meetings/query` | yes | Q&A across all meetings |

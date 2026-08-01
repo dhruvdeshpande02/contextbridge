@@ -81,10 +81,15 @@ jobs:
             set -e
             cd ~/contextbridge
 
-            echo "── Pulling latest code ──"
-            git pull origin main
+            echo "── Syncing to origin/main ──"
+            # reset --hard (not git pull) so a hand-edit made directly on the box
+            # can never leave the deploy stuck on "local changes would be overwritten".
+            git fetch origin main
+            git reset --hard origin/main
 
             echo "── Rebuilding and restarting services ──"
+            # Uses docker-compose.yml (the only compose file). nginx runs on the
+            # HOST, not in Docker, so there is deliberately no nginx service here.
             docker compose up -d --build --force-recreate --remove-orphans
 
             echo "── Waiting for api to be healthy ──"

@@ -10,7 +10,7 @@ mkdir -p "$BACKUP_DIR"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 FILE="$BACKUP_DIR/contextbridge_$TIMESTAMP.sql.gz"
 
-docker compose -f docker-compose.prod.yml exec -T db pg_dump -U contextbridge contextbridge | gzip > "$FILE"
+docker compose exec -T db pg_dump -U contextbridge contextbridge | gzip > "$FILE"
 
 echo "Backup written to $FILE"
 

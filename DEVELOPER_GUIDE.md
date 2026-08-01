@@ -95,15 +95,16 @@ contextbridge/
 ├── alembic/                      # DB migrations (3 so far — see §4)
 ├── tests/                        # pytest suite, 51 tests (see §10)
 ├── frontend/                     # Next.js 14 app (see §7)
+├── nginx/
+│   └── contextbridge.conf        # HOST nginx config (TLS + routing) — copied to /etc/nginx on the server
 ├── infra/
-│   ├── nginx.conf                # Reverse proxy config for prod (TLS + routing)
-│   ├── deploy.sh                 # Manual deploy script (pull, build, migrate)
-│   └── setup_ec2.sh              # One-time EC2 bootstrap (installs Docker)
+│   ├── deploy.sh                 # Manual deploy script (sync, build, migrate)
+│   ├── setup_ec2.sh              # One-time EC2 bootstrap (installs Docker)
+│   └── backup.sh                 # DB backup helper
 ├── .github/workflows/
 │   ├── ci.yml                    # Lightweight: builds the api image, smoke-tests import
 │   └── deploy.yml                # Full test suite → SSH deploy to EC2 on push to main
-├── docker-compose.yml            # Local dev stack (5 services, no nginx)
-├── docker-compose.prod.yml       # Prod stack (adds nginx, uses .env, restart policies)
+├── docker-compose.yml            # The stack (5 services) — ports bound to 127.0.0.1; host nginx fronts it
 ├── Dockerfile                    # API + worker image (same image, different command)
 ├── requirements.txt
 └── README.md
@@ -272,7 +273,6 @@ frontend/
 │   └── query/page.tsx            # Cross-meeting Ask AI page
 ├── components/
 │   ├── sidebar.tsx                # THE nav component — desktop floating sidebar + mobile top/bottom bars
-│   ├── navbar.tsx                 # ⚠️ DEAD CODE — see §14, not imported anywhere
 │   ├── status-badge.tsx           # Pending/processing/completed/failed pill
 │   ├── confidence-bar.tsx         # The decision confidence progress bar
 │   ├── brain-illustration.tsx     # SVG logo components (BridgeLogo, SmallBrainIcon)
@@ -282,8 +282,7 @@ frontend/
 │   │   └── welcome-gate.tsx          # First-visit "take the tour?" modal
 │   └── ui/
 │       ├── button.tsx             # Used everywhere
-│       ├── input.tsx              # Input + Textarea
-│       └── card.tsx               # ⚠️ DEAD CODE — see §14, not imported anywhere
+│       └── input.tsx              # Input + Textarea
 └── lib/
     ├── api.ts                     # Every backend call lives here — the only file that knows about fetch()
     ├── auth.ts                    # localStorage token get/set/clear/isLoggedIn
@@ -405,12 +404,27 @@ Test fixtures create/drop an isolated `contextbridge_test` database per session 
 
 ## 11. Infrastructure & deployment
 
-**Current production target:** a single AWS EC2 instance (Ubuntu), running the plain `docker-compose.yml` stack directly (not `docker-compose.prod.yml` — see the note below), with ports 3000 and 8000 exposed straight to the internet.
+**Current production target:** a single AWS EC2 instance (Ubuntu 24.04) at `contextbridge.dhruvdeshpande.in`. The topology is:
 
-- `infra/setup_ec2.sh` — one-time bootstrap: installs Docker + Compose plugin + git on a fresh instance.
-- `infra/deploy.sh` — manual deploy script: `git pull`, `docker compose -f docker-compose.prod.yml up -d --build`, wait for DB healthcheck, run migrations, curl the health endpoint.
-- **`docker-compose.prod.yml`** adds an `nginx` service (TLS via certbot, reverse-proxying `/` to the frontend and `/api/` to the API), `restart: unless-stopped` on every service, a DB healthcheck, and correctly wires `NEXT_PUBLIC_API_URL` as a frontend build arg from `.env`. `infra/nginx.conf` has the actual proxy config, currently templated with `YOUR_DOMAIN_HERE` placeholders and a commented-out HTTP-only fallback block for use before a TLS cert exists.
-- **⚠️ The automated `deploy.yml` GitHub Actions workflow does NOT use `docker-compose.prod.yml`** — it runs the bare `docker compose up -d --build ...`, i.e. the dev compose file, with ports exposed directly and no nginx/TLS in front. This is a real inconsistency between the two deploy paths (manual script vs. automated CI) worth resolving at some point — see [§14](#14-known-quirks--things-that-will-trip-you-up).
+```
+Internet ──▶ nginx (on the HOST, apt-installed) ── TLS :443, certbot certs
+                 │  proxy_pass
+                 ├─ /      → localhost:3000  (frontend container)
+                 └─ /api/  → localhost:8000  (api container, prefix stripped)
+                          │
+                 docker compose stack (docker-compose.yml)
+                 api · worker · frontend · db · redis
+                 — all published ports bound to 127.0.0.1 only —
+```
+
+The key point: **nginx runs directly on the host, not in Docker.** It owns :80/:443, terminates TLS, and reverse-proxies to the container stack on localhost. That is why the containers only publish to `127.0.0.1` (in `docker-compose.yml`) — the host nginx is the sole public entrypoint, and Postgres/Redis must never be reachable from the internet.
+
+- `infra/setup_ec2.sh` — one-time bootstrap: installs Docker + Compose plugin + git on a fresh instance. (nginx + certbot are installed/configured separately on the host.)
+- `infra/deploy.sh` — manual deploy: `git fetch` + `git reset --hard origin/main`, `docker compose up -d --build`, wait for DB healthcheck, run migrations, curl the health endpoint.
+- `nginx/contextbridge.conf` — the **host** nginx config. It lives in the repo for version control, but the *live* copy is at `/etc/nginx/...` on the server; after editing it you must copy it over and `sudo nginx -t && sudo systemctl reload nginx`. It sets `proxy_buffering off` on `/api/` (so SSE answers stream instead of being buffered into one lump) and `client_max_body_size 20M` (so transcript uploads over 1 MB don't 413).
+- There is intentionally **no containerized nginx and no separate prod compose file** — an earlier `docker-compose.prod.yml` + `infra/nginx.conf` described an in-Docker nginx that would collide with the host nginx on :80/:443, so both were removed.
+
+**Security posture / things to keep true:** the AWS Security Group should allow only 22 (SSH), 80, and 443 inbound. Even so, the compose ports bind to `127.0.0.1` as defense-in-depth so a loosened Security Group can't accidentally expose Postgres (5433) or the unauthenticated Redis (6379).
 
 **Environment variables** (full list, from `.env.example` / `.env.prod.example`):
 
@@ -435,13 +449,14 @@ Two separate GitHub Actions workflows, both triggered on push-to-main and PRs-to
 - **`ci.yml`** — lightweight: builds the `api` Docker image, runs `python -c "import app.main"` inside it as a smoke test. No pytest, no deploy.
 - **`deploy.yml`** — the real pipeline: spins up Postgres+pgvector and Redis as service containers, runs the full `pytest tests/ -v` suite, and — **only on push to `main`, not on PRs** — SSHes into the EC2 host (`appleboy/ssh-action`, using `EC2_HOST`/`EC2_SSH_KEY` repo secrets) and runs:
   ```bash
-  git pull origin main
+  git fetch origin main
+  git reset --hard origin/main
   docker compose up -d --build --force-recreate --remove-orphans
   sleep 10
   docker compose exec -T api alembic upgrade head
   ```
 
-Because the deploy step is a plain `git pull`, **the EC2 checkout must never have local modifications** — if someone hand-edits a tracked file directly on the server (which has happened — see [§14](#14-known-quirks--things-that-will-trip-you-up)), the next deploy's `git pull` will refuse to overwrite it and the whole pipeline fails at that step.
+The deploy syncs with `git fetch` + `git reset --hard origin/main` (not `git pull`) **on purpose**: a hand-edit made directly to a tracked file on the server used to wedge the pipeline (`git pull` refuses to overwrite local changes). `reset --hard` makes the server checkout an exact mirror of `origin/main` every deploy — so if you ever need to change something on the box, change it in the repo and push, never edit in place. (The deploy does **not** touch the host nginx config or `.env`, which are not tracked / live outside the checkout.)
 
 ---
 
@@ -465,11 +480,11 @@ Because the deploy step is a plain `git pull`, **the EC2 checkout must never hav
 
 ## 14. Known quirks / things that will trip you up
 
-- **`frontend/components/navbar.tsx` and `frontend/components/ui/card.tsx` are dead code.** Neither is imported anywhere — `Sidebar` replaced `Navbar` at some point in the app's history and the old file was never deleted. Don't be surprised that `Navbar` uses a completely different (amber) color scheme than the rest of the app; it's not a design system you're supposed to match, it's a leftover.
 - **`tests/` and `requirements.txt` are not bind-mounted into the running containers.** Editing them on the host has zero effect until you `docker compose build api` (and `worker`, if relevant) and recreate the containers. `app/` and `alembic/` *are* mounted, so those changes hot-reload for free.
 - **`NEXT_PUBLIC_API_URL` must be a Docker build arg, not a container `environment:` entry.** Next.js inlines `NEXT_PUBLIC_*` variables into the JS bundle at `next build` time — by the time a container is actually running, it's too late for a runtime env var to change anything already baked into the served JS. `docker-compose.yml`'s frontend service passes it via `build.args`, sourced from `.env` with a `localhost:8000` fallback for local dev.
 - **CORS origins and the frontend build URL used to be hardcoded directly in `app/main.py` and `docker-compose.yml` on the production server**, applied as a manual SSH edit rather than committed to the repo. This is exactly the kind of thing that causes the automated deploy's `git pull` to fail with "local changes would be overwritten." Both are now environment-driven (`CORS_ORIGINS`, `NEXT_PUBLIC_API_URL`) specifically so this can't happen the same way again — if you ever find yourself hand-editing a tracked file on the server to make something work, that's a signal the value needs to become a `.env` var instead, not a one-off patch.
-- **The automated deploy workflow uses `docker-compose.yml`, not `docker-compose.prod.yml`**, even though the latter has nginx/TLS and is clearly the "intended" production setup. In practice the EC2 box is running with ports 3000/8000 exposed directly, no reverse proxy. If you pick up the nginx path, you'll need to update `deploy.yml` to pass `-f docker-compose.prod.yml` (and everywhere else that assumes bare `docker compose`, including `docker compose exec -T api alembic upgrade head`).
+- **TLS is terminated by nginx on the host, not in Docker.** There is one compose file (`docker-compose.yml`) and it contains no nginx service — that's correct, not an oversight. The reverse proxy + certs live on the EC2 host (`nginx/contextbridge.conf` → `/etc/nginx/...`, certbot). Editing the repo's nginx config does nothing until you copy it to the host and `sudo systemctl reload nginx`. Don't reintroduce a containerized nginx unless you also stop the host one — they both want :80/:443.
+- **The compose stack publishes only to `127.0.0.1`.** If you add a service that genuinely needs to be reachable from outside, route it through the host nginx — do **not** publish it on `0.0.0.0`. Postgres and Redis in particular must stay private.
 - **Windows/Linux line-ending noise.** There's no `.gitattributes` in this repo. If you're developing on Windows and the remote server is Linux, `git diff` can occasionally show a file as "entirely changed" when only one real line differs — that's CRLF vs LF, not a real conflict. Diff with `-b` (ignore whitespace) to see the actual change.
 - **Two GitHub Actions workflows fire on every push to `main`.** `ci.yml`'s smoke test is strictly weaker than what `deploy.yml` already does (full pytest suite) — seeing two separate check runs for one push is expected, not a sign something's misconfigured.
 

@@ -22,7 +22,13 @@ def get_current_user(
     subject = decode_access_token(token)
     if subject is None:
         raise credentials_exception
-    user = db.get(User, uuid.UUID(subject))
+    try:
+        user_id = uuid.UUID(subject)
+    except (ValueError, TypeError):
+        # Signature was valid but the `sub` claim isn't a UUID — treat as a bad
+        # token (401) rather than letting uuid.UUID() bubble up as a 500.
+        raise credentials_exception
+    user = db.get(User, user_id)
     if user is None:
         raise credentials_exception
     return user

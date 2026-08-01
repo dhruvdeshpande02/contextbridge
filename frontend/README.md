@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ContextBridge — Frontend
 
-## Getting Started
+The Next.js 14 (App Router) web client for ContextBridge. Talks to the FastAPI
+backend over REST + Server-Sent Events. Styling is Tailwind; server state is
+managed with TanStack Query; the auth token lives in `localStorage`.
 
-First, run the development server:
+> For the full picture (backend, RAG pipeline, deployment) see the
+> [root README](../README.md) and the [Developer Guide](../DEVELOPER_GUIDE.md).
+
+## Run it
+
+The normal way is via Docker Compose from the repo root (`docker compose up`),
+which serves the frontend on http://localhost:3000.
+
+For a faster HMR loop, run it standalone against the already-running API:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose stop frontend      # from the repo root, if the stack is up
+cd frontend
+npm install
+npm run dev                        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_API_URL` | Base URL of the API. **Baked in at `next build`** (a `NEXT_PUBLIC_*` var), so it's passed as a Docker **build arg**, not a runtime env var. Defaults to `http://localhost:8000`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/            App Router pages (dashboard, calendar, query, meetings/*, auth)
+components/     Sidebar, status badge, confidence bar, logo, walkthrough/, ui/
+lib/            api.ts (the only file that calls fetch), auth.ts, utils, tour steps
+```

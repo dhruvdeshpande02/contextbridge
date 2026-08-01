@@ -161,7 +161,7 @@ function UndatedPanel({ actions }: { actions: ActionItem[] }) {
             These action items have no extracted deadline. Add a date to the transcript or set the meeting date on upload.
           </p>
           {actions.map(a => (
-            <Link key={a.id} href={`/meetings/${a.id}`}>
+            <Link key={a.id} href={`/meetings/${a.meeting_id}`}>
               <div className="flex gap-3 items-start p-3 rounded-lg cursor-pointer transition-all hover:opacity-90"
                 style={{ background: "rgba(129,140,248,0.06)", border: "1px solid rgba(129,140,248,0.15)" }}>
                 <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5" style={{ background: "#818cf8" }} />

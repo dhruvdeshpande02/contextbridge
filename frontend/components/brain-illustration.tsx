@@ -46,35 +46,7 @@ export function BridgeLogo({ className = "" }: { className?: string }) {
   );
 }
 
-/** Alias used in sidebar & login */
+/** Alias used in the login/register branding panels. */
 export function SmallBrainIcon({ className = "" }: { className?: string }) {
   return <BridgeLogo className={className} />;
-}
-
-/** Animated processing state */
-export function ProcessingBrain({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <circle cx="80" cy="80" r="60" stroke="rgba(79,126,248,0.08)" strokeWidth="1" strokeDasharray="4 4" className="animate-spin-slow" />
-      <path d="M80 120 C64 120 48 112 40 100 C30 87 30 72 36 58 C40 48 48 40 56 36 C62 32 70 30 76 30 C78 30 79 30 80 31"
-        stroke="#4f7ef8" strokeWidth="2" strokeLinecap="round" fill="rgba(79,126,248,0.04)" />
-      <path d="M80 120 C96 120 112 112 120 100 C130 87 130 72 124 58 C120 48 112 40 104 36 C98 32 90 30 84 30 C82 30 81 30 80 31"
-        stroke="#6b96fa" strokeWidth="2" strokeLinecap="round" fill="rgba(107,150,250,0.04)" />
-      {[{cx:56,cy:68,d:"0s"},{cx:50,cy:88,d:"0.3s"},{cx:57,cy:106,d:"0.6s"},{cx:104,cy:68,d:"0.15s"},{cx:110,cy:88,d:"0.45s"},{cx:103,cy:106,d:"0.75s"}]
-        .map(({cx,cy,d},i)=>(
-          <circle key={i} cx={cx} cy={cy} r="4" fill="#4f7ef8" opacity="0.8"
-            className="animate-pulse-glow" style={{animationDelay:d}} />
-      ))}
-      <line x1="56" y1="68" x2="50" y2="88"  stroke="rgba(79,126,248,0.4)" strokeWidth="1.2" />
-      <line x1="50" y1="88" x2="57" y2="106" stroke="rgba(79,126,248,0.3)" strokeWidth="1" />
-      <line x1="104" y1="68" x2="110" y2="88"  stroke="rgba(107,150,250,0.4)" strokeWidth="1.2" />
-      <line x1="110" y1="88" x2="103" y2="106" stroke="rgba(107,150,250,0.3)" strokeWidth="1" />
-      <path d="M56 68 C68 60 92 60 104 68" stroke="rgba(79,126,248,0.4)" strokeWidth="1.2"
-        strokeDasharray="3 3" fill="none" className="animate-pulse-glow" />
-    </svg>
-  );
-}
-
-export function BrainIllustration({ className = "" }: { className?: string }) {
-  return <ProcessingBrain className={className} />;
 }

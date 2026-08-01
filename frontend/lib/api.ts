@@ -46,7 +46,7 @@ export interface Meeting {
 }
 
 export interface Decision { id: string; text: string; owner: string | null; confidence: number; }
-export interface ActionItem { id: string; text: string; assignee: string | null; depends_on: string | null; due_date: string | null; }
+export interface ActionItem { id: string; meeting_id: string; text: string; assignee: string | null; depends_on: string | null; due_date: string | null; }
 export interface Gap { id: string; description: string; risk_level: "low" | "medium" | "high"; }
 
 export type CalendarEventType = "meeting" | "action" | "decision" | "gap";

@@ -1,22 +1,28 @@
 #!/usr/bin/env bash
 # Run from inside the contextbridge repo directory on the EC2 instance.
-# Pulls latest code and restarts all services using the prod compose file.
+# Syncs to the latest committed code and restarts the Docker stack.
+#
+# Topology reminder: nginx runs on the HOST (not in Docker), terminates TLS on
+# :443 for contextbridge.dhruvdeshpande.in, and reverse-proxies to this stack on
+# localhost (see nginx/contextbridge.conf). The containers therefore only need to
+# listen on 127.0.0.1 — docker-compose.yml binds them there.
 set -euo pipefail
 
 if [ ! -f .env ]; then
-  echo "ERROR: .env not found. Copy .env.example to .env and fill in real values first."
+  echo "ERROR: .env not found. Copy .env.prod.example to .env and fill in real values first."
   exit 1
 fi
 
-echo "==> Pulling latest code..."
-git pull origin main
+echo "==> Syncing to origin/main (discards any local edits on the box)..."
+git fetch origin main
+git reset --hard origin/main
 
 echo "==> Building and starting containers..."
-docker compose -f docker-compose.prod.yml up -d --build
+docker compose up -d --build --remove-orphans
 
 echo "==> Waiting for DB to be healthy..."
 for i in $(seq 1 20); do
-  if docker compose -f docker-compose.prod.yml exec -T db pg_isready -U "$(grep POSTGRES_USER .env | cut -d= -f2)" >/dev/null 2>&1; then
+  if docker compose exec -T db pg_isready -U "$(grep POSTGRES_USER .env | cut -d= -f2)" >/dev/null 2>&1; then
     echo "    DB ready."
     break
   fi
@@ -25,8 +31,11 @@ for i in $(seq 1 20); do
 done
 
 echo "==> Running database migrations..."
-docker compose -f docker-compose.prod.yml exec -T api alembic upgrade head
+docker compose exec -T api alembic upgrade head
 
 echo "==> Deploy complete. Health check..."
 sleep 2
-curl -sf http://localhost:8000/health && echo " API OK" || echo " WARNING: health check failed — check: docker compose -f docker-compose.prod.yml logs api"
+curl -sf http://localhost:8000/health && echo " API OK" || echo " WARNING: health check failed — check: docker compose logs api"
+
+echo "==> Reminder: if you changed nginx/contextbridge.conf, copy it to the host"
+echo "    nginx config and reload:  sudo nginx -t && sudo systemctl reload nginx"

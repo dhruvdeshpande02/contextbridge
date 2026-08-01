@@ -36,6 +36,7 @@ class DecisionOut(BaseModel):
 
 class ActionItemOut(BaseModel):
     id: uuid.UUID
+    meeting_id: uuid.UUID
     text: str
     assignee: str | None
     depends_on: str | None

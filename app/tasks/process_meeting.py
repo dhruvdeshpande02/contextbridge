@@ -63,10 +63,16 @@ def process_meeting_task(meeting_id: str):
                     db.add(MeetingChunk(meeting_id=meeting.id, chunk_index=idx, text=chunk, embedding=embedding))
 
             meeting.status = MeetingStatus.completed
-        except Exception:
-            meeting.status = MeetingStatus.failed
-            raise
-        finally:
             db.commit()
+        except Exception:
+            # Discard any partial decision/action/gap/chunk rows written before
+            # the failure, then mark the meeting failed in a clean transaction —
+            # so a failed meeting never leaves half-extracted data behind.
+            db.rollback()
+            failed = db.get(Meeting, uuid.UUID(meeting_id))
+            if failed is not None:
+                failed.status = MeetingStatus.failed
+                db.commit()
+            raise
     finally:
         db.close()
