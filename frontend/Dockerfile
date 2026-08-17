@@ -11,6 +11,10 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 RUN npm run build
 
+# Next.js doesn't require a public/ dir, and git doesn't track empty folders, so
+# it may be absent. Ensure it exists so the runtime COPY below never fails.
+RUN mkdir -p /app/public
+
 # ── Runtime image ──────────────────────────────────────────────────────────
 FROM node:20-alpine
 

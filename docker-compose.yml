@@ -5,6 +5,7 @@
 services:
   api:
     build: .
+    restart: unless-stopped
     env_file: .env
     ports:
       - "127.0.0.1:8000:8000"
@@ -17,6 +18,7 @@ services:
 
   worker:
     build: .
+    restart: unless-stopped
     command: celery -A app.core.celery_app.celery_app worker --loglevel=info
     env_file: .env
     depends_on:
@@ -27,6 +29,7 @@ services:
 
   db:
     image: pgvector/pgvector:pg16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: contextbridge
       POSTGRES_PASSWORD: contextbridge
@@ -38,10 +41,12 @@ services:
 
   redis:
     image: redis:7
+    restart: unless-stopped
     ports:
       - "127.0.0.1:6379:6379"
 
   frontend:
+    restart: unless-stopped
     # NEXT_PUBLIC_* vars are baked into the JS bundle at `next build` time, so
     # this has to be a build arg — setting it under `environment:` only
     # affects the running container, which is too late for Next.js to see it.
