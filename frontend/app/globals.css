@@ -17,6 +17,17 @@ body {
 ::-webkit-scrollbar-track { background: #08090c; }
 ::-webkit-scrollbar-thumb { background: #1e2333; border-radius: 4px; }
 
+/* Keep browser autofill on-theme (dark field + light text) instead of the
+   default pale-yellow overlay, which reads as brown/orange on our dark inputs. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e8eaf0;
+  -webkit-box-shadow: 0 0 0 1000px #0f1117 inset;
+  caret-color: #e8eaf0;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .text-gradient {
   background: linear-gradient(135deg, #e8eaf0 0%, #8891a4 100%);
   -webkit-background-clip: text;

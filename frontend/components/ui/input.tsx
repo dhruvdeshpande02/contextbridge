@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { forwardRef, InputHTMLAttributes } from "react";
 
-const base = "w-full rounded-xl border border-border bg-surface text-ink placeholder:text-muted/50 text-sm px-3.5 py-2.5 transition-all focus:outline-none focus:border-amber-500/50 focus:ring-2 focus:ring-amber-500/10 focus:bg-elevated";
+const base = "w-full rounded-xl border border-border bg-surface text-ink placeholder:text-muted/50 text-sm px-3.5 py-2.5 transition-all focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/15 focus:bg-elevated";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
