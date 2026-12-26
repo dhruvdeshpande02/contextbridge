@@ -62,41 +62,84 @@ jobs:
         run: pytest tests/ -v --tb=short
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # JOB 2 — Deploy to EC2 (only on push to main, not on PRs)
+  # JOB 2 — Deploy to the Oracle Cloud server (only on push to main, not on PRs)
+  #
+  # Needs one repository secret, ORACLE_SSH_KEY: the private half of a key whose
+  # public half is in ~/.ssh/authorized_keys on the server.
   # ──────────────────────────────────────────────────────────────────────────────
   deploy:
     name: Deploy
     needs: test
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 45   # the Next.js build is slow on a 1 GB server
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
 
     steps:
-      - name: SSH deploy to EC2
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            set -e
+      - name: Deploy over SSH
+        env:
+          SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+          SERVER: ubuntu@140.238.248.229
+          # The server's public host key, so we only ever connect to the real server.
+          KNOWN_HOST: 140.238.248.229 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINrQrZ+QMpVT985T4zOVeGwU+k/Ql92ufC2vdQwLw7Q6
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::The ORACLE_SSH_KEY repository secret is not set"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key)
+          printf '%s\n' "$KNOWN_HOST" > ~/.ssh/known_hosts
+
+          # Everything runs inside main() with stdin closed: `docker compose exec`
+          # reads stdin and would otherwise swallow the rest of this script.
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=30 "$SERVER" bash -s -- "$GITHUB_SHA" <<'REMOTE'
+          set -euo pipefail
+          main() {
             cd ~/contextbridge
+            export COMPOSE_PARALLEL_LIMIT=1   # one build at a time, only 1 GB of RAM
 
-            echo "── Syncing to origin/main ──"
-            # reset --hard (not git pull) so a hand-edit made directly on the box
-            # can never leave the deploy stuck on "local changes would be overwritten".
+            echo "── Backing up the database ──"
+            bash infra/backup.sh
+
+            echo "── Syncing to the tested commit $1 ──"
+            # reset --hard (not git pull) so a hand-edit on the server can never
+            # leave the deploy stuck on "local changes would be overwritten".
             git fetch origin main
-            git reset --hard origin/main
+            git reset --hard "$1"
 
-            echo "── Rebuilding and restarting services ──"
-            # Uses docker-compose.yml (the only compose file). nginx runs on the
-            # HOST, not in Docker, so there is deliberately no nginx service here.
-            docker compose up -d --build --force-recreate --remove-orphans
-
-            echo "── Waiting for api to be healthy ──"
-            sleep 10
+            echo "── Building ──"
+            docker compose build
 
             echo "── Running DB migrations ──"
-            docker compose exec -T api alembic upgrade head
+            docker compose run --rm -T api alembic upgrade head
 
-            echo "── Deployment complete ──"
+            echo "── Restarting services ──"
+            # nginx runs on the HOST, not in Docker, so there is no nginx service here.
+            # app/ is bind-mounted, so api and worker must be recreated to load new code.
+            docker compose up -d --remove-orphans
+            docker compose up -d --no-deps --force-recreate api worker
+
+            echo "── Waiting for the api and frontend ──"
+            for i in $(seq 1 30); do
+              if curl -fsS -o /dev/null http://localhost:8000/health 2>/dev/null \
+                 && curl -fsS -o /dev/null http://localhost:3000 2>/dev/null; then
+                echo "Healthy"
+                docker compose ps
+                docker image prune -f --filter "until=168h"
+                return 0
+              fi
+              sleep 4
+            done
+            echo "The site did not become healthy"
             docker compose ps
+            docker compose logs --tail 50 api frontend worker
+            return 1
+          }
+          main "$1" </dev/null
+          REMOTE
