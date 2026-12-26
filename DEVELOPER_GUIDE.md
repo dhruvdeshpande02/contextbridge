@@ -103,7 +103,7 @@ contextbridge/
 │   └── backup.sh                 # DB backup helper
 ├── .github/workflows/
 │   ├── ci.yml                    # Lightweight: builds the api image, smoke-tests import
-│   └── deploy.yml                # Full test suite → SSH deploy to EC2 on push to main
+│   └── deploy.yml                # Full test suite → SSH deploy to Oracle Cloud on push to main
 ├── docker-compose.yml            # The stack (5 services) — ports bound to 127.0.0.1; host nginx fronts it
 ├── Dockerfile                    # API + worker image (same image, different command)
 ├── requirements.txt
@@ -404,7 +404,7 @@ Test fixtures create/drop an isolated `contextbridge_test` database per session 
 
 ## 11. Infrastructure & deployment
 
-**Current production target:** a single AWS EC2 instance (Ubuntu 24.04) at `contextbridge.dhruvdeshpande.in`. The topology is:
+**Current production target:** a single Oracle Cloud Always Free server (`VM.Standard.E2.1.Micro`, 1 GB RAM + 6 GB swap, Mumbai, Ubuntu 22.04) at `contextbridge.dhruvdeshpande.in`. The topology is:
 
 ```
 Internet ──▶ nginx (on the HOST, apt-installed) ── TLS :443, certbot certs
@@ -424,7 +424,7 @@ The key point: **nginx runs directly on the host, not in Docker.** It owns :80/:
 - `nginx/contextbridge.conf` — the **host** nginx config. It lives in the repo for version control, but the *live* copy is at `/etc/nginx/...` on the server; after editing it you must copy it over and `sudo nginx -t && sudo systemctl reload nginx`. It sets `proxy_buffering off` on `/api/` (so SSE answers stream instead of being buffered into one lump) and `client_max_body_size 20M` (so transcript uploads over 1 MB don't 413).
 - There is intentionally **no containerized nginx and no separate prod compose file** — an earlier `docker-compose.prod.yml` + `infra/nginx.conf` described an in-Docker nginx that would collide with the host nginx on :80/:443, so both were removed.
 
-**Security posture / things to keep true:** the AWS Security Group should allow only 22 (SSH), 80, and 443 inbound. Even so, the compose ports bind to `127.0.0.1` as defense-in-depth so a loosened Security Group can't accidentally expose Postgres (5433) or the unauthenticated Redis (6379).
+**Security posture / things to keep true:** the Oracle VCN Security List and the host's iptables should allow only 22 (SSH), 80, and 443 inbound. Even so, the compose ports bind to `127.0.0.1` as defense-in-depth so a loosened firewall can't accidentally expose Postgres (5433) or the unauthenticated Redis (6379).
 
 **Environment variables** (full list, from `.env.example` / `.env.prod.example`):
 
@@ -447,16 +447,13 @@ The key point: **nginx runs directly on the host, not in Docker.** It owns :80/:
 Two separate GitHub Actions workflows, both triggered on push-to-main and PRs-to-main — they run independently and you'll see two separate check runs for one push:
 
 - **`ci.yml`** — lightweight: builds the `api` Docker image, runs `python -c "import app.main"` inside it as a smoke test. No pytest, no deploy.
-- **`deploy.yml`** — the real pipeline: spins up Postgres+pgvector and Redis as service containers, runs the full `pytest tests/ -v` suite, and — **only on push to `main`, not on PRs** — SSHes into the EC2 host (`appleboy/ssh-action`, using `EC2_HOST`/`EC2_SSH_KEY` repo secrets) and runs:
-  ```bash
-  git fetch origin main
-  git reset --hard origin/main
-  docker compose up -d --build --force-recreate --remove-orphans
-  sleep 10
-  docker compose exec -T api alembic upgrade head
-  ```
+- **`deploy.yml`** — the real pipeline: spins up Postgres+pgvector and Redis as service containers, runs the full `pytest tests/ -v` suite, and — **only on push to `main`, not on PRs** — SSHes into the Oracle Cloud server with the `ORACLE_SSH_KEY` repo secret (the server's public host key is pinned in the workflow) and, stopping at the first failure:
+  1. backs up the database with `infra/backup.sh` (last 7 kept in `~/contextbridge_backups`)
+  2. resets the checkout to the exact commit that was tested
+  3. builds the images one at a time (1 GB of RAM), then runs `alembic upgrade head`
+  4. recreates the services and waits for the api and frontend to respond
 
-The deploy syncs with `git fetch` + `git reset --hard origin/main` (not `git pull`) **on purpose**: a hand-edit made directly to a tracked file on the server used to wedge the pipeline (`git pull` refuses to overwrite local changes). `reset --hard` makes the server checkout an exact mirror of `origin/main` every deploy — so if you ever need to change something on the box, change it in the repo and push, never edit in place. (The deploy does **not** touch the host nginx config or `.env`, which are not tracked / live outside the checkout.)
+The deploy syncs with `git fetch` + `git reset --hard <tested commit>` (not `git pull`) **on purpose**: a hand-edit made directly to a tracked file on the server used to wedge the pipeline (`git pull` refuses to overwrite local changes). `reset --hard` makes the server checkout an exact mirror of the pushed commit every deploy — so if you ever need to change something on the box, change it in the repo and push, never edit in place. (The deploy does **not** touch the host nginx config or `.env`, which are not tracked / live outside the checkout.)
 
 ---
 
