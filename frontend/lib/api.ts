@@ -43,6 +43,7 @@ export interface Meeting {
   title: string;
   status: MeetingStatus;
   created_at: string;
+  meeting_date: string | null;
 }
 
 export interface Decision { id: string; text: string; owner: string | null; confidence: number; }

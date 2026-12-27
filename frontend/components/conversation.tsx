@@ -1,0 +1,130 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { toHistory, type ChatTurn, type StreamEvent } from "@/lib/api";
+import { Button } from "@/components/ui/button";
+import { ErrorNote } from "@/components/ui/error-note";
+import { Textarea } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+interface Turn { question: string; answer: string; sources: string[]; error?: string; }
+
+/** The model writes **bold**; show it as bold instead of asterisks. */
+const withBold = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-semibold">{part}</strong> : part));
+
+/** Question-and-answer thread, used for one meeting and for all of them. */
+export function Conversation({ ask, examples, placeholder, waitingText, titles, compact, tourId }: {
+  ask: (question: string, history: ChatTurn[]) => AsyncGenerator<StreamEvent>;
+  examples: string[];
+  placeholder: string;
+  waitingText: string;
+  titles?: Record<string, string>;   // meeting id -> title, for naming sources
+  compact?: boolean;
+  tourId?: string;
+}) {
+  const [question, setQuestion] = useState("");
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);        // from send until the stream ends
+  const [waiting, setWaiting] = useState(false);  // from send until the first token
+
+  const updateLast = (fn: (t: Turn) => Turn) =>
+    setTurns(prev => prev.map((t, i) => (i === prev.length - 1 ? fn(t) : t)));
+
+  const send = async (q = question) => {
+    if (!q.trim() || busy) return;
+    const history = toHistory(turns);   // earlier exchanges, so follow-ups make sense
+    setTurns(prev => [...prev, { question: q, answer: "", sources: [] }]);
+    setQuestion("");
+    setBusy(true);
+    setWaiting(true);
+    const failed = "The answer didn't come through. Ask again.";
+    try {
+      for await (const event of ask(q, history)) {
+        if (event.type === "sources") {
+          updateLast(t => ({ ...t, sources: event.sources ?? [] }));
+        } else if (event.type === "token") {
+          setWaiting(false);
+          updateLast(t => ({ ...t, answer: t.answer + (event.text ?? "") }));
+        } else if (event.type === "error") {
+          updateLast(t => ({ ...t, error: event.message ?? failed }));
+        }
+      }
+    } catch (e: unknown) {
+      updateLast(t => ({ ...t, error: e instanceof Error ? e.message : failed }));
+    } finally {
+      setBusy(false);
+      setWaiting(false);
+    }
+  };
+
+  return (
+    <div>
+      {turns.length > 0 && (
+        <div className="mb-8 space-y-9" aria-live="polite" aria-busy={busy}>
+          {turns.map((t, i) => {
+            const last = i === turns.length - 1;
+            return (
+              <div key={i}>
+                <p className={cn("whitespace-pre-wrap font-bold leading-snug", compact ? "text-lg" : "text-2xl")}>
+                  {t.question}
+                </p>
+                {last && waiting && !t.error && <p className="mt-3 animate-pulse text-muted">{waitingText}</p>}
+                {t.answer && (
+                  <p className={cn("mt-4 max-w-[68ch] whitespace-pre-wrap leading-relaxed", !compact && "text-lg")}>{withBold(t.answer)}</p>
+                )}
+                {t.answer && t.sources.length > 0 && !(last && busy) && (
+                  <p className="mt-3 text-sm text-muted">
+                    From{" "}
+                    {t.sources.map((id, n) => (
+                      <span key={id}>
+                        {n > 0 && ", "}
+                        <Link href={`/meetings/${id}`} className="link text-ink">{titles?.[id] ?? "a meeting"}</Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
+                {t.error && <div className="mt-3"><ErrorNote>{t.error}</ErrorNote></div>}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div data-tour={tourId}>
+        <div className="rounded-2xl shadow-soft">
+        <Textarea
+          aria-label="Your question"
+          placeholder={turns.length ? "Ask a follow-up" : placeholder}
+          value={question}
+          onChange={e => setQuestion(e.target.value)}
+          rows={turns.length || compact ? 2 : 3}
+          onKeyDown={e => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); }
+          }}
+        />
+        </div>
+        <div className="mt-6 flex items-center justify-between gap-3">
+          {turns.length > 0
+            ? <Button variant="quiet" className="-ml-3" onClick={() => setTurns([])} disabled={busy}>Start over</Button>
+            : <span />}
+          <Button disabled={!question.trim() || busy} loading={busy} onClick={() => send()}>Ask</Button>
+        </div>
+      </div>
+
+      {turns.length === 0 && (
+        <div className="mt-6">
+          <p className="mb-3 text-muted">Or try one of these</p>
+          <ul className="space-y-2">
+            {examples.map(q => (
+              <li key={q}>
+                <button onClick={() => send(q)}
+                  className={cn("w-full rounded-2xl bg-shade px-5 py-3.5 text-left font-semibold leading-snug transition-colors hover:bg-accent-soft", !compact && "text-lg")}>{q}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,89 +1,63 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { uploadMeeting, uploadMeetingFile } from "@/lib/api";
 import { auth } from "@/lib/auth";
-import { Sidebar } from "@/components/sidebar";
+import { cn } from "@/lib/utils";
+import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
+import { ErrorNote } from "@/components/ui/error-note";
 import { Input, Textarea } from "@/components/ui/input";
+import { Segmented } from "@/components/ui/segmented";
 
-const TIPS = [
-  { icon: "◆", title: "Decisions", body: "Explicit choices made — \"We decided to ship by Friday.\"" },
-  { icon: "○", title: "Action items", body: "Tasks with assignees — \"Alice will handle the API changes.\"" },
-  { icon: "△", title: "Gaps", body: "Unresolved risks the AI detects even when speakers don't flag them." },
+const FINDS = [
+  { title: "Decisions", body: "“We decided to ship on Friday.”" },
+  { title: "Action items", body: "“Alice will handle the API changes by the 15th.”" },
+  { title: "Gaps", body: "Loose ends nobody flagged, like a deadline with no owner." },
 ];
 
-const ACCEPTED = ".vtt,.txt,.docx";
-const FORMAT_LABELS: Record<string, { label: string; hint: string }> = {
-  vtt:  { label: "WebVTT",      hint: "Zoom, Google Meet, Teams auto-captions" },
-  txt:  { label: "Plain text",  hint: "Otter.ai, Rev.com, any manual transcript" },
-  docx: { label: "Word doc",    hint: "Rev.com exports, hand-written meeting minutes" },
-};
+const FORMATS = [
+  { ext: ".vtt",  from: "Zoom, Google Meet and Teams captions" },
+  { ext: ".txt",  from: "Otter, Rev or anything typed by hand" },
+  { ext: ".docx", from: "Word minutes and Rev exports" },
+];
 
-function FileDropZone({ onFile }: { onFile: (f: File) => void }) {
+const MODES = [{ value: "paste", label: "Paste text" }, { value: "file", label: "Choose a file" }] as const;
+
+function FilePicker({ file, onFile }: { file: File | null; onFile: (f: File | null) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const f = e.dataTransfer.files[0];
-    if (f) onFile(f);
-  };
-
-  return (
-    <div
-      onClick={() => inputRef.current?.click()}
-      onDragOver={e => { e.preventDefault(); setDragging(true); }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={handleDrop}
-      className="flex flex-col items-center justify-center gap-3 rounded-xl cursor-pointer transition-all py-14"
-      style={{
-        border: dragging ? "1.5px dashed rgba(79,126,248,0.6)" : "1.5px dashed rgba(255,255,255,0.1)",
-        background: dragging ? "rgba(79,126,248,0.05)" : "rgba(15,17,23,0.4)",
-      }}
-    >
-      <div className="text-2xl" style={{ color: "#4f7ef8", opacity: 0.6 }}>&#8679;</div>
-      <p className="text-sm text-muted text-center">
-        Drag a file here or <span style={{ color: "#6b96fa" }}>browse</span>
-      </p>
-      <div className="flex gap-2">
-        {[".vtt", ".txt", ".docx"].map(ext => (
-          <span key={ext} className="rounded-md px-2 py-0.5 text-xs font-mono"
-            style={{ background: "rgba(79,126,248,0.08)", border: "1px solid rgba(79,126,248,0.15)", color: "#6b96fa" }}>
-            {ext}
-          </span>
-        ))}
+  if (file) {
+    return (
+      <div className="flex items-center justify-between gap-4 rounded-2xl border border-rule px-4 py-3">
+        <p className="min-w-0 truncate"><span className="font-semibold">{file.name}</span> <span className="text-sm text-muted">{(file.size / 1024).toFixed(1)} KB</span></p>
+        <Button type="button" variant="quiet" onClick={() => onFile(null)}>Remove</Button>
       </div>
-      <input ref={inputRef} type="file" accept={ACCEPTED} className="hidden"
-        onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
-    </div>
-  );
-}
-
-function FilePreview({ file, onRemove }: { file: File; onRemove: () => void }) {
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const meta = FORMAT_LABELS[ext];
-  const kb = (file.size / 1024).toFixed(1);
+    );
+  }
   return (
-    <div className="flex items-center justify-between rounded-xl px-4 py-3"
-      style={{ background: "rgba(79,126,248,0.06)", border: "1px solid rgba(79,126,248,0.15)" }}>
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="text-lg flex-shrink-0" style={{ color: "#4f7ef8" }}>&#128196;</span>
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-ink truncate">{file.name}</p>
-          <p className="text-xs text-muted">{meta?.label ?? ext.toUpperCase()} &mdash; {kb} KB &mdash; {meta?.hint}</p>
-        </div>
-      </div>
-      <button onClick={onRemove} className="ml-4 flex-shrink-0 text-xs text-muted hover:text-ink transition-colors px-2 py-1">
-        Remove
+    <>
+      <button type="button"
+        onClick={() => inputRef.current?.click()}
+        onDragOver={e => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={e => { e.preventDefault(); setDragging(false); if (e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]); }}
+        className={cn("block w-full rounded-3xl border-2 border-dashed px-6 py-24 text-center transition-colors",
+          dragging ? "border-panel bg-accent-soft" : "border-field hover:bg-shade")}>
+        <span className="block text-2xl font-bold">Drop a transcript here, or browse</span>
+        <span className="mt-3 block text-muted">.vtt, .txt or .docx</span>
       </button>
-    </div>
+      <input ref={inputRef} type="file" accept=".vtt,.txt,.docx" className="hidden" aria-label="Transcript file"
+        onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
+    </>
   );
 }
 
 export default function UploadPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   useEffect(() => { if (!auth.isLoggedIn()) router.replace("/login"); }, [router]);
 
   const [mode, setMode] = useState<"paste" | "file">("paste");
@@ -99,166 +73,79 @@ export default function UploadPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
-    if (mode === "paste" && !transcript.trim()) { setError("Transcript cannot be empty."); return; }
-    if (mode === "file" && !file) { setError("Please select a file."); return; }
+    if (mode === "paste" && !transcript.trim()) { setError("Paste the transcript first."); return; }
+    if (mode === "file" && !file) { setError("Choose a transcript file first."); return; }
 
     setLoading(true);
     try {
       const meeting = mode === "paste"
         ? await uploadMeeting(title, transcript, meetingDate || undefined)
         : await uploadMeetingFile(title, file!, meetingDate || undefined);
+      queryClient.invalidateQueries({ queryKey: ["meetings"] });
       router.push(`/meetings/${meeting.id}`);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Upload failed");
+      setError(err instanceof Error ? err.message : "The upload didn't go through. Try again.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 px-4 pt-20 pb-24 md:ml-44 md:px-0 md:pl-16 md:pr-10 md:pt-10 md:pb-12">
-
-        <div className="mb-7">
-          <h1 className="text-xl font-semibold text-ink tracking-tight">Upload Meeting</h1>
-          <p className="mt-0.5 text-sm text-muted">AI extracts decisions, actions, and gaps automatically.</p>
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-8 items-start">
-
-          {/* Left: form */}
-          <div className="w-full flex-1 min-w-0 rounded-xl p-6"
-            style={{ background: "rgba(22,27,39,0.6)", border: "1px solid rgba(255,255,255,0.06)" }}>
-            <form onSubmit={handleSubmit} className="space-y-5">
-
-              {/* Title + Date row */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex-1">
-                  <label className="mb-1.5 block text-xs font-semibold text-muted uppercase tracking-wider">Title</label>
-                  <Input
-                    placeholder="e.g. Q3 Sprint Planning — Week 24"
-                    value={title}
-                    onChange={e => setTitle(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="w-full sm:w-44 flex-shrink-0">
-                  <label className="mb-1.5 block text-xs font-semibold text-muted uppercase tracking-wider">
-                    Meeting date <span className="normal-case font-normal text-muted">(optional)</span>
-                  </label>
-                  <input
-                    type="date"
-                    value={meetingDate}
-                    onChange={e => setMeetingDate(e.target.value)}
-                    className="w-full rounded-lg px-3 py-2 text-sm text-ink bg-transparent border focus:outline-none focus:ring-1 focus:ring-[#4f7ef8]"
-                    style={{ border: "1px solid rgba(255,255,255,0.08)", colorScheme: "dark" }}
-                  />
-                  <p className="mt-1 text-[10px] text-muted">If blank, AI infers from transcript.</p>
-                </div>
+    <PageShell title="Upload a meeting" sub="Paste a transcript or choose a file. It's usually ready in 10 to 20 seconds.">
+      <div className="gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <form onSubmit={handleSubmit} className="space-y-9">
+          <div>
+            <div className="flex flex-col gap-6 sm:flex-row sm:gap-4">
+              <div className="flex-1">
+                <label htmlFor="title" className="mb-2 block font-bold">Title</label>
+                <Input id="title" placeholder="Sprint planning, week 24" value={title} onChange={e => setTitle(e.target.value)} required />
               </div>
-
-              {/* Mode toggle */}
-              <div data-tour="upload-mode-toggle">
-                <div className="mb-3 inline-flex gap-1 p-1 rounded-lg"
-                  style={{ background: "rgba(15,17,23,0.8)", border: "1px solid rgba(255,255,255,0.05)" }}>
-                  {(["paste", "file"] as const).map(m => (
-                    <button key={m} type="button" onClick={() => { setMode(m); setError(""); }}
-                      className="px-4 py-1.5 text-sm font-medium rounded-md transition-all duration-150"
-                      style={mode === m ? { background: "#4f7ef8", color: "#fff" } : { color: "#5a6070" }}>
-                      {m === "paste" ? "Paste text" : "Upload file"}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Paste mode */}
-                {mode === "paste" && (
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label className="text-xs font-semibold text-muted uppercase tracking-wider">Transcript</label>
-                      <span className={`text-xs tabular-nums ${wordCount > 50 ? "text-[#6b96fa]" : "text-muted"}`}>
-                        {wordCount} words
-                      </span>
-                    </div>
-                    <Textarea
-                      placeholder={"Alice: We decided to ship the onboarding flow by Friday.\nBob: I'll handle the backend changes.\nAlice: We still haven't resolved the API rate limiting issue…"}
-                      value={transcript}
-                      onChange={e => setTranscript(e.target.value)}
-                      rows={16}
-                      className="font-mono text-xs leading-relaxed"
-                    />
-                    <p className="mt-1 text-xs text-muted">Tip: include speaker names for better action item attribution.</p>
-                  </div>
-                )}
-
-                {/* File mode */}
-                {mode === "file" && (
-                  <div className="space-y-3">
-                    {!file
-                      ? <FileDropZone onFile={setFile} />
-                      : <FilePreview file={file} onRemove={() => setFile(null)} />
-                    }
-                    <p className="text-xs text-muted">
-                      Timestamps are stripped from .vtt files automatically. Speaker names are preserved.
-                    </p>
-                  </div>
-                )}
+              <div className="sm:w-60">
+                <label htmlFor="meeting-date" className="mb-2 block font-bold">Meeting date (optional)</label>
+                <Input id="meeting-date" type="date" value={meetingDate} onChange={e => setMeetingDate(e.target.value)} aria-describedby="date-help" />
               </div>
-
-              {error && (
-                <p className="rounded-lg px-3 py-2.5 text-xs text-red-400"
-                  style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
-                  {error}
-                </p>
-              )}
-
-              <div className="flex justify-end gap-2 pt-1">
-                <Button type="button" variant="ghost" onClick={() => router.back()}>Cancel</Button>
-                <Button type="submit" loading={loading}>
-                  {loading ? "Uploading..." : "Upload & Analyse"}
-                </Button>
-              </div>
-            </form>
+            </div>
+            <p id="date-help" className="mt-2 text-sm text-muted">The date turns “by next Wednesday” into a real deadline. If you leave it empty, we look for one in the transcript.</p>
           </div>
 
-          {/* Right: info panel */}
-          <div className="w-full md:w-64 flex-shrink-0 flex flex-col gap-4" data-tour="upload-tips">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">What AI extracts</p>
+          <div data-tour="upload-mode-toggle">
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <Segmented label="How to add the transcript" value={mode} options={MODES} onChange={m => { setMode(m); setError(""); }} />
+              {mode === "paste" && wordCount > 0 && <span className="text-sm tabular-nums text-muted">{wordCount.toLocaleString("en-GB")} words</span>}
+            </div>
+            {mode === "paste" ? (
+              <Textarea aria-label="Transcript" rows={15} value={transcript} onChange={e => setTranscript(e.target.value)}
+                placeholder={"Alice: We decided to ship the onboarding flow on Friday.\nBob: I'll handle the backend changes.\nAlice: We still haven't settled the rate limits."} />
+            ) : <FilePicker file={file} onFile={setFile} />}
+            <p className="mt-2 text-sm text-muted">Keep the speakers&apos; names in. That&apos;s how tasks get matched to people.</p>
+          </div>
 
-            {TIPS.map(t => (
-              <div key={t.title} className="rounded-xl p-4"
-                style={{ background: "rgba(22,27,39,0.5)", border: "1px solid rgba(255,255,255,0.05)" }}>
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="text-xs" style={{ color: "#4f7ef8" }}>{t.icon}</span>
-                  <span className="text-xs font-semibold text-ink">{t.title}</span>
-                </div>
-                <p className="text-xs text-muted leading-relaxed">{t.body}</p>
-              </div>
-            ))}
+          {error && <ErrorNote>{error}</ErrorNote>}
 
-            <div className="rounded-xl p-4"
-              style={{ background: "rgba(22,27,39,0.5)", border: "1px solid rgba(255,255,255,0.05)" }}>
-              <p className="text-xs font-semibold text-ink mb-2">Supported formats</p>
-              {Object.entries(FORMAT_LABELS).map(([ext, { label, hint }]) => (
-                <div key={ext} className="mb-2 last:mb-0">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="font-mono text-xs rounded px-1" style={{ background: "rgba(79,126,248,0.1)", color: "#6b96fa" }}>.{ext}</span>
-                    <span className="text-xs font-medium text-ink">{label}</span>
-                  </div>
-                  <p className="text-xs text-muted pl-1">{hint}</p>
-                </div>
+          <div className="flex justify-end gap-4">
+            <Button type="button" variant="quiet" onClick={() => router.back()}>Cancel</Button>
+            <Button type="submit" loading={loading}>{loading ? "Uploading…" : "Upload meeting"}</Button>
+          </div>
+        </form>
+
+        <div className="mt-14 self-start rounded-3xl bg-shade p-7 lg:mt-0" data-tour="upload-tips">
+          <section>
+            <h2 className="display mb-5 text-2xl">What you get</h2>
+            <dl className="space-y-4 text-[0.95rem]">
+              {FINDS.map(f => (
+                <div key={f.title}><dt className="font-semibold">{f.title}</dt><dd className="text-muted">{f.body}</dd></div>
               ))}
-            </div>
-
-            <div className="rounded-xl p-4"
-              style={{ background: "rgba(79,126,248,0.05)", border: "1px solid rgba(79,126,248,0.12)" }}>
-              <p className="text-xs font-semibold text-[#6b96fa] mb-1">Processing time</p>
-              <p className="text-xs text-muted leading-relaxed">Usually 10–20 seconds. You'll be redirected automatically.</p>
-            </div>
-          </div>
-
+            </dl>
+          </section>
+          <section className="mt-10">
+            <h2 className="display mb-5 text-2xl">Files that work</h2>
+            <dl className="space-y-3 text-[0.95rem]">
+              {FORMATS.map(f => (
+                <div key={f.ext} className="grid grid-cols-[3.5rem_1fr]"><dt className="font-semibold">{f.ext}</dt><dd className="text-muted">{f.from}</dd></div>
+              ))}
+            </dl>
+          </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </PageShell>
   );
 }

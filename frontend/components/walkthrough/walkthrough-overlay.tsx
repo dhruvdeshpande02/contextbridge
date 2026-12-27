@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { useWalkthrough } from "./walkthrough-context";
 
 interface Rect { top: number; left: number; width: number; height: number }
@@ -63,14 +64,19 @@ export function WalkthroughOverlay() {
     const onReflow = () => {
       const el = findVisible();
       if (el) {
-        const r = el.getBoundingClientRect();
-        setRect({ top: r.top, left: r.left, width: r.width, height: r.height });
+        const { top, left, width, height } = el.getBoundingClientRect();
+        setRect(old => old && old.top === top && old.left === left && old.width === width && old.height === height
+          ? old : { top, left, width, height });
       }
     };
+    // Data and fonts arriving can move the target without a resize or scroll,
+    // so keep following it while the step is open.
+    const follow = step.selector ? setInterval(onReflow, 250) : undefined;
     window.addEventListener("resize", onReflow);
     window.addEventListener("scroll", onReflow, true);
     return () => {
       cancelled = true;
+      clearInterval(follow);
       window.removeEventListener("resize", onReflow);
       window.removeEventListener("scroll", onReflow, true);
     };
@@ -102,6 +108,8 @@ export function WalkthroughOverlay() {
         const spaceAbove = rect.top;
         placement = spaceBelow >= spaceAbove ? "bottom" : "top";
       }
+      // e.g. the phone tab bar, which sits at the very bottom of the screen
+      if (placement === "bottom" && vh - (rect.top + rect.height) < th + GAP * 2) placement = "top";
 
       switch (placement) {
         case "right":
@@ -133,7 +141,7 @@ export function WalkthroughOverlay() {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") skip();
-      if (e.key === "ArrowRight" || e.key === "Enter") (isLast ? skip() : next());
+      if (e.key === "ArrowRight" || (e.key === "Enter" && !(e.target instanceof HTMLButtonElement))) (isLast ? skip() : next());
       if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
@@ -146,89 +154,39 @@ export function WalkthroughOverlay() {
     <div className="fixed inset-0 z-[200]">
       {rect ? (
         <div
-          className="absolute rounded-xl pointer-events-none transition-all duration-300 ease-out"
+          className="absolute rounded-2xl pointer-events-none transition-all duration-300 ease-out"
           style={{
             top: rect.top - PAD,
             left: rect.left - PAD,
             width: rect.width + PAD * 2,
             height: rect.height + PAD * 2,
-            boxShadow: "0 0 0 9999px rgba(4,5,8,0.78)",
-            border: "1px solid rgba(79,126,248,0.55)",
+            boxShadow: "0 0 0 3px #ffffff, 0 0 0 9999px rgba(24,33,31,0.55)",
           }}
         />
       ) : (
-        <div
-          className="absolute inset-0"
-          style={{ background: "rgba(4,5,8,0.78)", backdropFilter: "blur(2px)" }}
-        />
+        <div className="absolute inset-0 bg-ink/55" />
       )}
 
       <div
         ref={tooltipRef}
-        className="absolute w-[calc(100vw-32px)] max-w-md rounded-2xl p-7 animate-scale-in"
-        style={{
-          top: pos?.top ?? -9999,
-          left: pos?.left ?? -9999,
-          visibility: pos ? "visible" : "hidden",
-          background: "rgba(15,17,23,0.97)",
-          border: "1px solid rgba(79,126,248,0.2)",
-          boxShadow: "0 8px 40px rgba(0,0,0,0.6)",
-        }}
+        role="dialog"
+        aria-label={step.title}
+        className="absolute w-[calc(100vw-32px)] max-w-md animate-open"
+        style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999, visibility: pos ? "visible" : "hidden" }}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Step {stepIndex + 1} of {steps.length}
-          </span>
-          <button
-            onClick={skip}
-            className="text-sm text-muted hover:text-ink transition-colors"
-            aria-label="Close tour"
-          >
-            &#10005;
-          </button>
-        </div>
+       <div className="card p-7">
+        <h3 className="display mb-3 text-3xl">{step.title}</h3>
+        <p className="mb-7 leading-relaxed text-muted">{step.body}</p>
 
-        <h3 className="text-lg font-semibold text-ink mb-2">{step.title}</h3>
-        <p className="text-sm text-subtle leading-relaxed mb-5">{step.body}</p>
-
-        <div className="mb-5 flex gap-1">
-          {steps.map((_, i) => (
-            <span
-              key={i}
-              className="h-1 flex-1 rounded-full transition-colors"
-              style={{ background: i <= stepIndex ? "#4f7ef8" : "rgba(255,255,255,0.08)" }}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between">
-          <button
-            onClick={skip}
-            className="text-sm text-muted hover:text-subtle transition-colors"
-          >
-            Skip tour
-          </button>
+        <div className="flex items-center justify-between gap-4">
+          <span className="text-sm tabular-nums">{stepIndex + 1} of {steps.length}</span>
           <div className="flex gap-2">
-            {stepIndex > 0 && (
-              <button
-                onClick={prev}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-subtle hover:text-ink transition-colors"
-                style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
-              >
-                Back
-              </button>
-            )}
-            <button
-              onClick={isLast ? skip : next}
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors"
-              style={{ background: "#4f7ef8" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#3b6ef0")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#4f7ef8")}
-            >
-              {isLast ? "Finish" : "Next"}
-            </button>
+            {!isLast && <Button variant="quiet" onClick={skip}>Skip</Button>}
+            {stepIndex > 0 && <Button variant="quiet" onClick={prev}>Back</Button>}
+            <Button onClick={isLast ? skip : next}>{isLast ? "Finish" : "Next"}</Button>
           </div>
         </div>
+       </div>
       </div>
     </div>
   );

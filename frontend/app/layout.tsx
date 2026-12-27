@@ -13,11 +13,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <title>ContextBridge — Meeting Intelligence</title>
-        <meta name="description" content="AI-powered meeting intelligence. Extract decisions, action items, and gaps from your transcripts." />
+        <title>ContextBridge</title>
+        <meta name="description" content="Turns meeting transcripts into decisions, action items and gaps you can ask questions about." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body>
         <QueryClientProvider client={queryClient}>
