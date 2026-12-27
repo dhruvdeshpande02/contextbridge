@@ -52,6 +52,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # The tests mock Celery, so check the real client can talk to a real Redis.
+      - name: Celery can reach Redis
+        env:
+          DATABASE_URL: postgresql://contextbridge:contextbridge123@localhost:5432/contextbridge
+          REDIS_URL: redis://localhost:6379/0
+          SECRET_KEY: ci-test-secret-not-for-production
+          OPENAI_API_KEY: sk-test-dummy
+        run: python -c "from app.core.celery_app import celery_app; c = celery_app.connection(); c.ensure_connection(max_retries=3); c.default_channel; print('ok')"
+
       - name: Run tests
         env:
           TEST_DATABASE_URL: postgresql://contextbridge:contextbridge123@localhost:5432/contextbridge
@@ -125,10 +134,11 @@ jobs:
             docker compose up -d --remove-orphans
             docker compose up -d --no-deps --force-recreate api worker
 
-            echo "── Waiting for the api and frontend ──"
+            echo "── Waiting for the api, frontend and worker ──"
             for i in $(seq 1 30); do
               if curl -fsS -o /dev/null http://localhost:8000/health 2>/dev/null \
-                 && curl -fsS -o /dev/null http://localhost:3000 2>/dev/null; then
+                 && curl -fsS -o /dev/null http://localhost:3000 2>/dev/null \
+                 && docker compose logs --no-log-prefix worker 2>&1 | grep ' ready\.' >/dev/null; then
                 echo "Healthy"
                 docker compose ps
                 docker image prune -f --filter "until=168h"
