@@ -23,7 +23,8 @@ def process_meeting_task(meeting_id: str):
         db.commit()
 
         try:
-            result = extract_meeting_intelligence(meeting.raw_transcript)
+            # A user-supplied meeting date is the best anchor for relative deadlines.
+            result = extract_meeting_intelligence(meeting.raw_transcript, reference_date=meeting.meeting_date)
 
             # Only overwrite meeting_date if the user didn't supply one manually
             if meeting.meeting_date is None:

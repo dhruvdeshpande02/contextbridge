@@ -10,6 +10,14 @@ class Settings(BaseSettings):
     openai_api_key: str
     openai_extraction_model: str = "gpt-4o-mini"
     openai_embedding_model: str = "text-embedding-3-small"
+    # Sampling temperature for the extraction and Q&A chat calls. None means
+    # "don't send it" (the OpenAI default), which keeps production behaviour
+    # unchanged; the eval harness sets 0 so runs are comparable.
+    openai_temperature: float | None = None
+    # RAG retrieval knobs — overridable so the eval sweep can try alternatives.
+    chunk_tokens: int = 300
+    chunk_overlap_tokens: int = 50
+    retrieval_top_k: int = 5
     rate_limit_enabled: bool = True
     cors_origins: str = "http://localhost:3000"
 

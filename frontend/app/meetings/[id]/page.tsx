@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
-  getMeeting, getDecisions, getActions, getGaps, streamAskMeeting, reprocessMeeting,
+  getMeeting, getDecisions, getActions, getGaps, streamAskMeeting, reprocessMeeting, toHistory,
   type Decision, type ActionItem, type Gap,
 } from "@/lib/api";
 import { auth } from "@/lib/auth";
@@ -29,60 +29,106 @@ const ASK_EXAMPLES = [
   "Summarise this meeting in 3 bullet points.",
 ];
 
+interface Turn { question: string; answer: string; error?: string; }
+
 function AskTab({ meetingId }: { meetingId: string }) {
   const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [streaming, setStreaming] = useState(false);
-  const [error, setError] = useState("");
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);        // true from send until the stream ends
+  const [waiting, setWaiting] = useState(false);  // true until the first token arrives
+
+  const updateLast = (fn: (t: Turn) => Turn) =>
+    setTurns(prev => prev.map((t, i) => (i === prev.length - 1 ? fn(t) : t)));
 
   const ask = async (q = question) => {
-    if (!q.trim()) return;
-    setQuestion(q);
-    setAnswer("");
-    setError("");
-    setLoading(true);
-    setStreaming(false);
+    if (!q.trim() || busy) return;
+    const history = toHistory(turns);   // earlier exchanges, so follow-ups make sense
+    setTurns(prev => [...prev, { question: q, answer: "" }]);
+    setQuestion("");
+    setBusy(true);
+    setWaiting(true);
     try {
-      for await (const event of streamAskMeeting(meetingId, q)) {
+      for await (const event of streamAskMeeting(meetingId, q, history)) {
         if (event.type === "token") {
-          setLoading(false);
-          setStreaming(true);
-          setAnswer(prev => prev + event.text);
+          setWaiting(false);
+          updateLast(t => ({ ...t, answer: t.answer + (event.text ?? "") }));
         } else if (event.type === "error") {
-          setError(event.message ?? "Failed to get answer");
+          updateLast(t => ({ ...t, error: event.message ?? "Failed to get answer" }));
         }
       }
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Failed to get answer");
+      updateLast(t => ({ ...t, error: e instanceof Error ? e.message : "Failed to get answer" }));
     } finally {
-      setLoading(false);
-      setStreaming(false);
+      setBusy(false);
+      setWaiting(false);
     }
   };
 
   return (
     <div className="animate-scale-in">
-      {/* Example chips */}
-      <div className="mb-4 flex flex-wrap gap-2">
-        {ASK_EXAMPLES.map(q => (
-          <button key={q}
-            onClick={() => ask(q)}
-            className="px-3 py-1.5 rounded-lg text-xs transition-all"
-            style={{
-              border: question === q ? "1px solid rgba(79,126,248,0.4)" : "1px solid rgba(255,255,255,0.06)",
-              background: question === q ? "rgba(79,126,248,0.08)" : "rgba(22,27,39,0.6)",
-              color: question === q ? "#6b96fa" : "#5a6070",
-            }}
-          >{q}</button>
-        ))}
-      </div>
+      {/* Example chips (only before the conversation starts) */}
+      {turns.length === 0 && (
+        <div className="mb-4 flex flex-wrap gap-2">
+          {ASK_EXAMPLES.map(q => (
+            <button key={q}
+              onClick={() => ask(q)}
+              disabled={busy}
+              className="px-3 py-1.5 rounded-lg text-xs transition-all"
+              style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(22,27,39,0.6)", color: "#5a6070" }}
+            >{q}</button>
+          ))}
+        </div>
+      )}
+
+      {/* Conversation */}
+      {turns.length > 0 && (
+        <div className="mb-4 space-y-4">
+          {turns.map((t, i) => {
+            const last = i === turns.length - 1;
+            return (
+              <div key={i} className="space-y-2 animate-slide-up">
+                <div className="flex justify-end">
+                  <p className="max-w-[85%] rounded-xl px-4 py-2.5 text-sm text-ink whitespace-pre-wrap"
+                    style={{ background: "rgba(79,126,248,0.10)", border: "1px solid rgba(79,126,248,0.2)" }}>
+                    {t.question}
+                  </p>
+                </div>
+                {last && waiting ? (
+                  <div className="flex items-center gap-3 py-2">
+                    <div className="flex gap-1">
+                      {[0,1,2].map(n => (
+                        <span key={n} className="h-1.5 w-1.5 rounded-full bg-[#4f7ef8] animate-pulse"
+                          style={{ animationDelay: `${n*0.15}s` }} />
+                      ))}
+                    </div>
+                    <p className="text-sm text-muted">Reading this meeting...</p>
+                  </div>
+                ) : (t.answer || !t.error) && (
+                  <div className="rounded-xl p-4"
+                    style={{ background: "rgba(22,27,39,0.6)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                    <p className="text-sm leading-relaxed text-ink whitespace-pre-wrap">
+                      {t.answer}
+                      {last && busy && <span className="inline-block w-1.5 h-4 ml-0.5 align-middle animate-pulse" style={{ background: "#4f7ef8" }} />}
+                    </p>
+                  </div>
+                )}
+                {t.error && (
+                  <p className="rounded-lg px-4 py-3 text-sm text-red-400"
+                    style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
+                    {t.error}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Input */}
-      <div className="rounded-xl p-4 mb-4"
+      <div className="rounded-xl p-4"
         style={{ background: "rgba(22,27,39,0.6)", border: "1px solid rgba(255,255,255,0.06)" }}>
         <Textarea
-          placeholder="Ask anything about this meeting..."
+          placeholder={turns.length ? "Ask a follow-up..." : "Ask anything about this meeting..."}
           value={question}
           onChange={e => setQuestion(e.target.value)}
           rows={3}
@@ -90,42 +136,20 @@ function AskTab({ meetingId }: { meetingId: string }) {
           onKeyDown={e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }}
         />
         <div className="flex items-center justify-between">
-          <span className="text-xs text-muted">Ctrl + Enter</span>
-          <Button disabled={!question.trim() || loading} loading={loading} onClick={() => ask()}>
-            {loading ? "Thinking..." : "Ask"}
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-muted">Ctrl + Enter</span>
+            {turns.length > 0 && (
+              <button onClick={() => setTurns([])} disabled={busy}
+                className="text-xs text-muted hover:text-ink transition-colors disabled:opacity-40">
+                New conversation
+              </button>
+            )}
+          </div>
+          <Button disabled={!question.trim() || busy} loading={waiting} onClick={() => ask()}>
+            {waiting ? "Thinking..." : "Ask"}
           </Button>
         </div>
       </div>
-
-      {error && (
-        <p className="mb-4 rounded-lg px-4 py-3 text-sm text-red-400"
-          style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
-          {error}
-        </p>
-      )}
-
-      {loading && (
-        <div className="flex items-center gap-3 py-4">
-          <div className="flex gap-1">
-            {[0,1,2].map(i => (
-              <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#4f7ef8] animate-pulse"
-                style={{ animationDelay: `${i*0.15}s` }} />
-            ))}
-          </div>
-          <p className="text-sm text-muted">Reading this meeting...</p>
-        </div>
-      )}
-
-      {answer && (
-        <div className="rounded-xl p-5 animate-slide-up"
-          style={{ background: "rgba(22,27,39,0.6)", border: "1px solid rgba(255,255,255,0.06)" }}>
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-3">Answer</p>
-          <p className="text-sm leading-relaxed text-ink whitespace-pre-wrap">
-            {answer}
-            {streaming && <span className="inline-block w-1.5 h-4 ml-0.5 align-middle animate-pulse" style={{ background: "#4f7ef8" }} />}
-          </p>
-        </div>
-      )}
     </div>
   );
 }

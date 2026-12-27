@@ -28,7 +28,9 @@ from app.schemas.meeting import (
     MeetingQueryOut,
     MeetingUpload,
 )
-from app.services.llm import answer_with_context, embed_texts, stream_answer_with_context
+from app.services.llm import answer_with_context, condense_question, embed_texts, stream_answer_with_context
+from app.services.rag_context import label_chunk, meeting_digest, meetings_overview
+from app.services.retrieval import retrieve_chunks
 from app.services.transcript_parser import parse_transcript
 from app.tasks.process_meeting import process_meeting_task
 
@@ -261,6 +263,44 @@ def get_meeting(meeting_id: uuid.UUID, db: Session = Depends(get_db), user: User
     return _get_owned_meeting(meeting_id, db, user)
 
 
+# ── Q&A (RAG) ────────────────────────────────────────────────────────────────
+#
+# Each question goes:  history + question --condense_question--> standalone
+# question --embed--> vector search --> labelled excerpts + extracted summary
+# --> answer. The ORIGINAL question and the history go to the answer model;
+# the standalone rewrite is only used to search.
+
+
+def _history(payload: MeetingQuery) -> list[dict]:
+    return [t.model_dump() for t in payload.history]
+
+
+def _search(db: Session, payload: MeetingQuery, *, meeting_id=None, user_id=None) -> tuple[str, list[MeetingChunk]]:
+    """Returns (standalone question, top chunks)."""
+    standalone = condense_question(payload.question, _history(payload))
+    [query_embedding] = embed_texts([standalone])
+    return standalone, retrieve_chunks(db, query_embedding, meeting_id=meeting_id, user_id=user_id)
+
+
+def _completed_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meeting:
+    meeting = _get_owned_meeting(meeting_id, db, user)
+    if meeting.status != "completed":
+        raise HTTPException(status_code=400, detail="Meeting is not yet processed")
+    return meeting
+
+
+def _user_meetings(db: Session, user: User) -> list[Meeting]:
+    return db.query(Meeting).filter(Meeting.user_id == user.id).order_by(Meeting.created_at.desc()).all()
+
+
+def _labelled(chunks: list[MeetingChunk], meetings_by_id: dict) -> list[str]:
+    return [label_chunk(c.text, meetings_by_id[c.meeting_id]) for c in chunks]
+
+
+def _sources(chunks: list[MeetingChunk]) -> list[uuid.UUID]:
+    return list(dict.fromkeys(c.meeting_id for c in chunks))  # unique, in rank order
+
+
 @router.post("/{meeting_id}/ask", response_model=MeetingAskOut)
 @limiter.limit("20/minute")
 def ask_meeting(
@@ -270,24 +310,14 @@ def ask_meeting(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    meeting = _get_owned_meeting(meeting_id, db, user)
-    if meeting.status != "completed":
-        raise HTTPException(status_code=400, detail="Meeting is not yet processed")
-
-    [query_embedding] = embed_texts([payload.question])
-
-    chunks = (
-        db.query(MeetingChunk)
-        .filter(MeetingChunk.meeting_id == meeting.id)
-        .order_by(MeetingChunk.embedding.cosine_distance(query_embedding))
-        .limit(5)
-        .all()
-    )
-
+    meeting = _completed_meeting(meeting_id, db, user)
+    standalone, chunks = _search(db, payload, meeting_id=meeting.id)
     if not chunks:
         return MeetingAskOut(answer="No content found for this meeting.")
 
-    answer = answer_with_context(payload.question, [c.text for c in chunks])
+    answer = answer_with_context(payload.question, _labelled(chunks, {meeting.id: meeting}),
+                                 metadata=meeting_digest(meeting), history=_history(payload),
+                                 interpreted=standalone)
     return MeetingAskOut(answer=answer)
 
 
@@ -300,19 +330,11 @@ def ask_meeting_stream(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    meeting = _get_owned_meeting(meeting_id, db, user)
-    if meeting.status != "completed":
-        raise HTTPException(status_code=400, detail="Meeting is not yet processed")
-
-    [query_embedding] = embed_texts([payload.question])
-
-    chunks = (
-        db.query(MeetingChunk)
-        .filter(MeetingChunk.meeting_id == meeting.id)
-        .order_by(MeetingChunk.embedding.cosine_distance(query_embedding))
-        .limit(5)
-        .all()
-    )
+    meeting = _completed_meeting(meeting_id, db, user)
+    standalone, chunks = _search(db, payload, meeting_id=meeting.id)
+    context = _labelled(chunks, {meeting.id: meeting})
+    metadata = meeting_digest(meeting)
+    history = _history(payload)
 
     def event_stream():
         if not chunks:
@@ -320,7 +342,8 @@ def ask_meeting_stream(
             yield _sse({"type": "done"})
             return
         try:
-            for token in stream_answer_with_context(payload.question, [c.text for c in chunks]):
+            for token in stream_answer_with_context(payload.question, context, metadata=metadata,
+                                                    history=history, interpreted=standalone):
                 yield _sse({"type": "token", "text": token})
         except Exception as exc:
             yield _sse({"type": "error", "message": str(exc)})
@@ -332,84 +355,33 @@ def ask_meeting_stream(
 @router.post("/query", response_model=MeetingQueryOut)
 @limiter.limit("20/minute")
 def query_meetings(request: Request, payload: MeetingQuery, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    all_meetings = (
-        db.query(Meeting)
-        .filter(Meeting.user_id == user.id)
-        .order_by(Meeting.created_at.desc())
-        .all()
-    )
-
-    completed = [m for m in all_meetings if m.status == "completed"]
-
-    if not completed:
+    all_meetings = _user_meetings(db, user)
+    if not any(m.status == "completed" for m in all_meetings):
         return MeetingQueryOut(answer="No processed meetings found to search yet.", sources=[])
 
-    metadata_lines = [
-        f"Total meetings uploaded: {len(all_meetings)}",
-        f"Total meetings processed (completed): {len(completed)}",
-        "Meeting list (title | status | date):",
-    ] + [
-        f"  - {m.title} | {m.status} | {m.created_at.strftime('%Y-%m-%d')}"
-        for m in all_meetings
-    ]
-    metadata = "\n".join(metadata_lines)
-
-    [query_embedding] = embed_texts([payload.question])
-
-    top_chunks = (
-        db.query(MeetingChunk)
-        .join(Meeting, MeetingChunk.meeting_id == Meeting.id)
-        .filter(Meeting.user_id == user.id)
-        .order_by(MeetingChunk.embedding.cosine_distance(query_embedding))
-        .limit(5)
-        .all()
-    )
-
-    answer = answer_with_context(payload.question, [c.text for c in top_chunks], metadata=metadata)
-    sources = list({c.meeting_id for c in top_chunks})
-    return MeetingQueryOut(answer=answer, sources=sources)
+    standalone, top_chunks = _search(db, payload, user_id=user.id)
+    context = _labelled(top_chunks, {m.id: m for m in all_meetings})
+    answer = answer_with_context(payload.question, context, metadata=meetings_overview(all_meetings),
+                                 history=_history(payload), interpreted=standalone)
+    return MeetingQueryOut(answer=answer, sources=_sources(top_chunks))
 
 
 @router.post("/query/stream")
 @limiter.limit("20/minute")
 def query_meetings_stream(request: Request, payload: MeetingQuery, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    all_meetings = (
-        db.query(Meeting)
-        .filter(Meeting.user_id == user.id)
-        .order_by(Meeting.created_at.desc())
-        .all()
-    )
-
-    completed = [m for m in all_meetings if m.status == "completed"]
-
-    if not completed:
+    all_meetings = _user_meetings(db, user)
+    if not any(m.status == "completed" for m in all_meetings):
         def empty_stream():
             yield _sse({"type": "sources", "sources": []})
             yield _sse({"type": "token", "text": "No processed meetings found to search yet."})
             yield _sse({"type": "done"})
         return StreamingResponse(empty_stream(), media_type="text/event-stream")
 
-    metadata_lines = [
-        f"Total meetings uploaded: {len(all_meetings)}",
-        f"Total meetings processed (completed): {len(completed)}",
-        "Meeting list (title | status | date):",
-    ] + [
-        f"  - {m.title} | {m.status} | {m.created_at.strftime('%Y-%m-%d')}"
-        for m in all_meetings
-    ]
-    metadata = "\n".join(metadata_lines)
-
-    [query_embedding] = embed_texts([payload.question])
-
-    top_chunks = (
-        db.query(MeetingChunk)
-        .join(Meeting, MeetingChunk.meeting_id == Meeting.id)
-        .filter(Meeting.user_id == user.id)
-        .order_by(MeetingChunk.embedding.cosine_distance(query_embedding))
-        .limit(5)
-        .all()
-    )
-    sources = [str(mid) for mid in {c.meeting_id for c in top_chunks}]
+    standalone, top_chunks = _search(db, payload, user_id=user.id)
+    context = _labelled(top_chunks, {m.id: m for m in all_meetings})
+    metadata = meetings_overview(all_meetings)
+    history = _history(payload)
+    sources = [str(mid) for mid in _sources(top_chunks)]
 
     def event_stream():
         # Sources are known up front (from the vector search), so send them
@@ -417,7 +389,8 @@ def query_meetings_stream(request: Request, payload: MeetingQuery, db: Session =
         # instead of waiting for the answer to finish.
         yield _sse({"type": "sources", "sources": sources})
         try:
-            for token in stream_answer_with_context(payload.question, [c.text for c in top_chunks], metadata=metadata):
+            for token in stream_answer_with_context(payload.question, context, metadata=metadata,
+                                                    history=history, interpreted=standalone):
                 yield _sse({"type": "token", "text": token})
         except Exception as exc:
             yield _sse({"type": "error", "message": str(exc)})
