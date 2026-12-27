@@ -11,6 +11,7 @@ passlib[bcrypt]==1.7.4
 bcrypt==4.0.1
 python-multipart==0.0.9
 celery==5.4.0
+kombu==5.4.2  # celery leaves this open; newer releases reject redis 5.0.8
 redis==5.0.8
 slowapi==0.1.9
 openai==1.51.0

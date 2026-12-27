@@ -451,7 +451,7 @@ Two separate GitHub Actions workflows, both triggered on push-to-main and PRs-to
   1. backs up the database with `infra/backup.sh` (last 7 kept in `~/contextbridge_backups`)
   2. resets the checkout to the exact commit that was tested
   3. builds the images one at a time (1 GB of RAM), then runs `alembic upgrade head`
-  4. recreates the services and waits for the api and frontend to respond
+  4. recreates the services and waits for the api, frontend and Celery worker to respond
 
 The deploy syncs with `git fetch` + `git reset --hard <tested commit>` (not `git pull`) **on purpose**: a hand-edit made directly to a tracked file on the server used to wedge the pipeline (`git pull` refuses to overwrite local changes). `reset --hard` makes the server checkout an exact mirror of the pushed commit every deploy — so if you ever need to change something on the box, change it in the repo and push, never edit in place. (The deploy does **not** touch the host nginx config or `.env`, which are not tracked / live outside the checkout.)
 
