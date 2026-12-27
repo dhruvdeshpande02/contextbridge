@@ -1,61 +1,32 @@
 import type { Config } from "tailwindcss";
 
+// White and cool grey, charcoal text, and one deep green. Red is only for problems.
+// Everything is rounded, and depth is soft light rather than outlines.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "#08090c",
-        surface:    "#0f1117",
-        elevated:   "#161b27",
-        border:     "rgba(255,255,255,0.07)",
-        accent:     { DEFAULT: "#4f7ef8", hover: "#3b6ef0" },
-        ink:        "#e8eaf0",
-        muted:      "#5a6070",
-        subtle:     "#8891a4",
-        faint:      "#111520",
+        paper:  "#ffffff",
+        shade:  "#f3f5f5",
+        rule:   "#dde2e1",
+        field:  "#8b9794",                                                  // input borders
+        ink:    "#18211f",
+        muted:  "#55615e",
+        panel:  { DEFAULT: "#0e5a45", deep: "#083a2e", soft: "#c5dcd4" },    // page header / quiet text on it
+        accent: { DEFAULT: "#0e6b50", hover: "#0a5540", soft: "#dcece6" },
+        danger: { DEFAULT: "#b3261e", soft: "#fbe9e8" },
       },
-      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+      fontFamily: { sans: ["Urbanist", "system-ui", "sans-serif"] },
+      boxShadow: {
+        soft: "0 1px 2px rgba(24,33,31,.05), 0 14px 34px -16px rgba(24,33,31,.22)",
+        lift: "0 2px 4px rgba(24,33,31,.06), 0 22px 44px -16px rgba(24,33,31,.30)",
+      },
       keyframes: {
-        "slide-up": {
-          "0%":   { transform: "translateY(10px)", opacity: "0" },
-          "100%": { transform: "translateY(0)",    opacity: "1" },
-        },
-        "scale-in": {
-          "0%":   { transform: "scale(0.97)", opacity: "0" },
-          "100%": { transform: "scale(1)",    opacity: "1" },
-        },
-        "shimmer": {
-          "0%":   { "background-position": "-200% center" },
-          "100%": { "background-position": "200% center"  },
-        },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.5" },
-          "50%":      { opacity: "1"   },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%":      { transform: "translateY(-8px)" },
-        },
-        "spin-slow": {
-          "0%":   { transform: "rotate(0deg)"   },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        "thought-rise": {
-          "0%":   { transform: "translateY(0) scale(1)",    opacity: "0.6" },
-          "100%": { transform: "translateY(-40px) scale(1)", opacity: "0"  },
-        },
+        open: { "0%": { transform: "translateY(12px)" }, "100%": { transform: "none" } },
+        rise: { "0%": { transform: "translateY(40px)" }, "100%": { transform: "none" } },
       },
-      animation: {
-        "slide-up":   "slide-up 0.35s ease-out both",
-        "scale-in":   "scale-in 0.25s ease-out both",
-        "shimmer":    "shimmer 1.6s linear infinite",
-        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
-        "float":      "float 4s ease-in-out infinite",
-        "spin-slow":  "spin-slow 6s linear infinite",
-        "thought-rise": "thought-rise 2s ease-out infinite",
-        "float-delay": "float 5s ease-in-out infinite",
-      },
+      animation: { open: "open 0.16s ease-out both", rise: "rise 0.7s cubic-bezier(.2,.9,.25,1) both" },
     },
   },
   plugins: [],

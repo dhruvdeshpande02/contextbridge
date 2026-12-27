@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils";
 import { forwardRef, InputHTMLAttributes } from "react";
 
-const base = "w-full rounded-xl border border-border bg-surface text-ink placeholder:text-muted/50 text-sm px-3.5 py-2.5 transition-all focus:outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/15 focus:bg-elevated";
+const base =
+  "w-full rounded-2xl border border-field bg-paper px-4 py-3.5 text-base text-ink placeholder:text-muted/80 focus:outline-none focus:border-panel focus:ring-4 focus:ring-accent/35";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => (
@@ -12,7 +13,7 @@ Input.displayName = "Input";
 
 export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
   ({ className, ...props }, ref) => (
-    <textarea ref={ref} className={cn(base, "resize-none leading-relaxed", className)} {...props} />
+    <textarea ref={ref} className={cn(base, "block resize-none leading-relaxed", className)} {...props} />
   )
 );
 Textarea.displayName = "Textarea";

@@ -5,120 +5,60 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { listMeetings } from "@/lib/api";
 import { auth } from "@/lib/auth";
-import { Sidebar } from "@/components/sidebar";
+import { formatUploaded } from "@/lib/dates";
+import { DateBlock } from "@/components/date-block";
+import { PageShell } from "@/components/page-shell";
 import { StatusBadge } from "@/components/status-badge";
-import { Button } from "@/components/ui/button";
+import { buttonClass } from "@/components/ui/button";
+import { ErrorNote } from "@/components/ui/error-note";
 
 export default function DashboardPage() {
   const router = useRouter();
   useEffect(() => { if (!auth.isLoggedIn()) router.replace("/login"); }, [router]);
 
-  const { data: meetings, isLoading } = useQuery({
+  const { data: meetings, isLoading, isError } = useQuery({
     queryKey: ["meetings"],
     queryFn: listMeetings,
     refetchInterval: 5000,
   });
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 px-4 pt-20 pb-24 md:ml-44 md:px-0 md:pl-16 md:pr-10 md:pt-10 md:pb-12">
+    <PageShell title="Meetings"
+      sub={meetings?.length
+        ? <>{meetings.length} so far. <Link href="/query" className="link text-white">Ask a question across all of them</Link></>
+        : "Turn a transcript into decisions, deadlines and loose ends."}
+      action={<Link href="/meetings/upload" data-tour="upload-button" className={buttonClass()}>Upload a meeting</Link>}>
 
-        {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-semibold text-ink tracking-tight">Your Meetings</h1>
-            <p className="mt-0.5 text-sm text-muted">
-              {meetings != null
-                ? `${meetings.length} meeting${meetings.length !== 1 ? "s" : ""} on record`
-                : "Loading..."}
-            </p>
-          </div>
-          <Link href="/meetings/upload" data-tour="upload-button">
-            <Button>+ Upload</Button>
-          </Link>
+      {isLoading && <div className="space-y-6">{[1, 2, 3].map(i => <div key={i} className="skeleton h-28" />)}</div>}
+      {isError && !meetings && <ErrorNote>Your meetings couldn&apos;t be loaded. Refresh the page, or log out and in again.</ErrorNote>}
+
+      {meetings?.length === 0 && (
+        <div className="max-w-xl">
+          <h2 className="display text-4xl md:text-5xl">Nothing here yet</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Upload your first transcript. You&apos;ll get its decisions, who owes what, and the questions nobody answered.
+          </p>
         </div>
+      )}
 
-        {/* Skeletons */}
-        {isLoading && (
-          <div className="space-y-2">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="h-14 rounded-xl shimmer" />
-            ))}
-          </div>
-        )}
-
-        {/* Empty state */}
-        {!isLoading && meetings?.length === 0 && (
-          <div className="flex flex-col items-start py-16 animate-scale-in">
-            <div className="mb-4 text-3xl" style={{ color: "#4f7ef8", opacity: 0.4 }}>&#128193;</div>
-            <h2 className="text-base font-semibold text-ink mb-1">No meetings yet</h2>
-            <p className="text-sm text-muted mb-6 max-w-sm">
-              Upload a transcript and let the AI surface decisions, actions, and gaps automatically.
-            </p>
-            <Link href="/meetings/upload">
-              <Button>Upload your first meeting</Button>
-            </Link>
-          </div>
-        )}
-
-        {/* Meeting rows */}
-        <div className="space-y-2">
-          {meetings?.map((m, i) => (
-            <Link key={m.id} href={`/meetings/${m.id}`}>
-              <div
-                className="group flex items-center justify-between rounded-xl border px-4 py-3.5 cursor-pointer card-hover animate-slide-up"
-                style={{
-                  borderColor: "rgba(255,255,255,0.06)",
-                  background: "rgba(22,27,39,0.6)",
-                  animationDelay: `${i * 0.04}s`,
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="h-7 w-7 flex-shrink-0 rounded-lg flex items-center justify-center text-xs font-bold"
-                    style={{ background: "rgba(79,126,248,0.1)", color: "#4f7ef8" }}
-                  >
-                    {m.title.charAt(0).toUpperCase()}
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-ink leading-tight">{m.title}</p>
-                    <p className="text-xs text-muted mt-0.5">
-                      {new Date(m.created_at).toLocaleDateString("en-US", {
-                        month: "short", day: "numeric", year: "numeric",
-                        hour: "2-digit", minute: "2-digit",
-                      })}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <StatusBadge status={m.status} />
-                  <span className="text-muted/0 text-xs group-hover:text-muted transition-colors">&#8594;</span>
-                </div>
-              </div>
-            </Link>
+      {!!meetings?.length && (
+        <ul className="grid gap-6 lg:grid-cols-2">
+          {meetings.map(m => (
+            <li key={m.id}>
+              <Link href={`/meetings/${m.id}`} className="card card-link flex h-full gap-5 p-5">
+                <DateBlock date={m.meeting_date} />
+                <span className="flex min-w-0 flex-1 flex-col justify-between gap-4 py-1">
+                  <span className="text-xl font-bold leading-snug tracking-[-0.01em]">{m.title}</span>
+                  <span className="flex items-center justify-between gap-4 text-sm text-muted">
+                    <span>Uploaded {formatUploaded(m.created_at)}</span>
+                    <StatusBadge status={m.status} />
+                  </span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
-
-        {/* Cross-meeting tip */}
-        {!isLoading && meetings && meetings.length > 0 && (
-          <div
-            className="mt-8 rounded-xl border px-4 py-3 flex items-center gap-3 animate-slide-up"
-            style={{
-              borderColor: "rgba(79,126,248,0.15)",
-              background: "rgba(79,126,248,0.04)",
-              animationDelay: `${(meetings.length * 0.04) + 0.1}s`,
-            }}
-          >
-            <span className="text-sm" style={{ color: "#4f7ef8" }}>&#10022;</span>
-            <p className="text-sm text-muted">
-              Try{" "}
-              <Link href="/query" className="text-ink underline underline-offset-2 hover:text-subtle transition-colors">Ask AI</Link>
-              {" "}&#8212; query across all your meetings at once.
-            </p>
-          </div>
-        )}
-      </main>
-    </div>
+        </ul>
+      )}
+    </PageShell>
   );
 }
