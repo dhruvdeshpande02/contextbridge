@@ -1,0 +1,1215 @@
+{
+  "kind": "extraction",
+  "created_at": "20261227-161249",
+  "dataset": "synthetic_v1",
+  "params": {
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "accept_threshold": 0.85,
+    "review_threshold": 0.55,
+    "matcher": "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-3.5-flash",
+    "judge": "gemini-3-flash-preview,gemini-3.5-flash,gemini-3.6-flash,gemini-3.7-flash,gemini-3.8-flash"
+  },
+  "summary": {
+    "meeting_date_accuracy": 1.0,
+    "mean_latency_s": 4.053,
+    "decisions": {
+      "precision": 0.7777777777777778,
+      "recall": 0.9545454545454546,
+      "f1": 0.8571428571428572,
+      "tp": 21,
+      "n_pred": 27,
+      "n_gold": 22,
+      "fields": {
+        "owner": {
+          "accuracy": 0.9523809523809523,
+          "n": 21
+        }
+      },
+      "confidence_ece": 0.21111111111111125,
+      "mean_confidence": 0.988888888888889
+    },
+    "action_items": {
+      "precision": 0.7837837837837838,
+      "recall": 0.8529411764705882,
+      "f1": 0.8169014084507041,
+      "tp": 29,
+      "n_pred": 37,
+      "n_gold": 34,
+      "fields": {
+        "assignee": {
+          "accuracy": 0.9655172413793104,
+          "n": 29
+        },
+        "due_date": {
+          "accuracy": 0.9655172413793104,
+          "n": 29
+        },
+        "depends_on_presence": {
+          "accuracy": 0.9310344827586207,
+          "n": 29
+        }
+      }
+    },
+    "gaps": {
+      "precision": 0.4666666666666667,
+      "recall": 0.5384615384615384,
+      "f1": 0.5,
+      "tp": 7,
+      "n_pred": 15,
+      "n_gold": 13,
+      "fields": {
+        "risk_level": {
+          "accuracy": 0.7142857142857143,
+          "n": 7
+        }
+      },
+      "lenient_precision": 0.9333333333333333
+    }
+  },
+  "cases": [
+    {
+      "case": "s01",
+      "latency_s": 4.83,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 2,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "Elena will own implementing 1-click checkout only for returning saved-card users for this sprint.",
+              "gold": "Implement 1-click checkout only for returning saved-card users in Sprint 14.",
+              "sim": 0.75
+            },
+            {
+              "pred": "Marcus will own using the Stripe Elements SDK for our payment form integration.",
+              "gold": "Use Stripe Elements SDK for the payment form integration.",
+              "sim": 0.68
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 2,
+          "n_pred": 3,
+          "n_gold": 3,
+          "matched": [
+            {
+              "pred": "Marcus will draft the technical design doc for payment routing",
+              "gold": "Draft the technical design doc for payment routing.",
+              "sim": 0.828
+            },
+            {
+              "pred": "Elena will update the Figma wireframes for the order review screen",
+              "gold": "Update the Figma wireframes for the order review screen.",
+              "sim": 0.818
+            }
+          ],
+          "missed": [
+            "Integrate the legacy loyalty points endpoint."
+          ],
+          "extra": [
+            "David will integrate the legacy loyalty points endpoint once the Core Backend team releases their API update"
+          ],
+          "fields": {
+            "assignee": [
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "No one is assigned to lead QA testing despite the deadline of July 6th.",
+              "gold": "Unowned QA regression testing deadline.",
+              "sim": 0.673
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "risk_level": [
+              true
+            ]
+          },
+          "extra_supported": []
+        }
+      },
+      "borderline_pairs": 6,
+      "gap_judge_model": null
+    },
+    {
+      "case": "s02",
+      "latency_s": 4.58,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 2,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "migrate all certificate management to Cert-Manager with automated provisioning",
+              "gold": "Migrate all internal and external TLS certificate management to Cert-Manager with automated Vault and Let's Encrypt provisioning.",
+              "sim": 0.808
+            },
+            {
+              "pred": "add synthetic monitoring checks for cert expiration 30 days out",
+              "gold": "Add synthetic monitoring integration checks in staging and production to check SSL certificate expiration 30 days prior to expiry.",
+              "sim": 0.778
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 4,
+          "n_pred": 4,
+          "n_gold": 4,
+          "matched": [
+            {
+              "pred": "schedule the executive post-mortem review presentation for next month",
+              "gold": "Schedule the executive post-mortem review presentation for next month.",
+              "sim": 0.961
+            },
+            {
+              "pred": "update the incident playbook for manual cert emergency rotations",
+              "gold": "Update the incident playbook for manual emergency certificate rotations.",
+              "sim": 0.935
+            },
+            {
+              "pred": "set up the PagerDuty alerts for the payment gateway endpoints",
+              "gold": "Set up real-time PagerDuty alerts for payment gateway health endpoints.",
+              "sim": 0.904
+            },
+            {
+              "pred": "audit all existing production and staging domain certificates",
+              "gold": "Audit all existing production and staging domain certificates to create a centralized certificate inventory.",
+              "sim": 0.866
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "assignee": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 0,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [],
+          "missed": [
+            "Secondary on-call engineer lacked IAM admin permissions to resolve production secrets during an off-hours escalation.",
+            "Critical infrastructure monitoring alert destination channels are unowned and unmonitored following organizational restructuring."
+          ],
+          "extra": [
+            "The legacy-infra-alerts Slack channel is unmonitored and needs ownership or archiving, but no one is assigned to address this issue.",
+            "There is a lack of clarity on who will manage the cleanup of stale Slack channels after the cert audit is completed."
+          ],
+          "fields": {
+            "risk_level": []
+          },
+          "extra_supported": [
+            true,
+            true
+          ]
+        }
+      },
+      "borderline_pairs": 3,
+      "gap_judge_model": "gemini-3-flash-preview"
+    },
+    {
+      "case": "s03",
+      "latency_s": 2.81,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "Priya will lead the database migration project.",
+              "gold": "Priya will lead the core billing service database migration project.",
+              "sim": 0.886
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 2,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "Draft a detailed migration architecture document",
+              "gold": "Draft a detailed migration architecture document.",
+              "sim": 0.975
+            },
+            {
+              "pred": "Send Dave a calendar invite for a recurring mentorship session",
+              "gold": "Send a calendar invite to Dave for recurring bi-weekly mentorship sessions.",
+              "sim": 0.93
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "assignee": [
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "The DevOps team might be busy with the infrastructure upgrade next month, which could impact the migration project timeline.",
+              "gold": "Potential schedule delay due to uncoordinated DevOps availability during their upcoming infrastructure upgrade.",
+              "sim": 0.687
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "risk_level": [
+              false
+            ]
+          },
+          "extra_supported": []
+        }
+      },
+      "borderline_pairs": 1,
+      "gap_judge_model": null
+    },
+    {
+      "case": "s04",
+      "latency_s": 4.64,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 3,
+          "n_pred": 3,
+          "n_gold": 3,
+          "matched": [
+            {
+              "pred": "We officially agree to freeze all non-essential feature development for the mobile app during Q3.",
+              "gold": "Freeze all non-essential feature development for the mobile app during Q3.",
+              "sim": 0.891
+            },
+            {
+              "pred": "We are officially allocating twenty-five percent of our total Q3 engineering capacity strictly to technical debt and maintenance.",
+              "gold": "Allocate 25% of total Q3 engineering capacity strictly to technical debt and maintenance.",
+              "sim": 0.884
+            },
+            {
+              "pred": "We will purchase the third-party analytics integration for forty thousand dollars instead of building in-house.",
+              "gold": "Purchase the third-party analytics integration for $40,000 instead of building a custom analytics platform in-house.",
+              "sim": 0.864
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true,
+              false,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 4,
+          "n_pred": 4,
+          "n_gold": 4,
+          "matched": [
+            {
+              "pred": "Draft and share the revised budget breakdown for the vendor contract.",
+              "gold": "Draft and share the revised budget breakdown for the vendor contract.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Compile and present a detailed report on the billing support ticket categories.",
+              "gold": "Compile and present a detailed report on billing support ticket categories.",
+              "sim": 0.989
+            },
+            {
+              "pred": "Deliver the high-fidelity mockups for the automated onboarding flow.",
+              "gold": "Deliver high-fidelity mockups for the automated onboarding flow.",
+              "sim": 0.954
+            },
+            {
+              "pred": "Complete the technical security assessment for the analytics vendor once the compliance team signs off.",
+              "gold": "Complete technical security assessment for the analytics vendor.",
+              "sim": 0.867
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "assignee": [
+              true,
+              true,
+              false,
+              true
+            ],
+            "due_date": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "The Salesforce two-way sync requirement is unresolved, with no clear plan or owner to address the deadline of August thirty-first.",
+              "gold": "Unresolved conflict between sales and engineering over the Salesforce two-way sync deadline, threatening a $500,000 deal with Apex Corp.",
+              "sim": 0.697
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "risk_level": [
+              true
+            ]
+          },
+          "extra_supported": []
+        }
+      },
+      "borderline_pairs": 1,
+      "gap_judge_model": null
+    },
+    {
+      "case": "s05",
+      "latency_s": 2.48,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "Choose DataPulse as our analytics vendor",
+              "gold": "Select DataPulse as the company's analytics vendor due to native Snowflake integration and lower cost.",
+              "sim": 0.749
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 2,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "Set up the technical pilot for the marketing team",
+              "gold": "Set up the technical pilot for the marketing team.",
+              "sim": 0.978
+            },
+            {
+              "pred": "Submit the DataPulse contract to legal for review",
+              "gold": "Submit the DataPulse contract to legal for formal review.",
+              "sim": 0.97
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "assignee": [
+              true,
+              true
+            ],
+            "due_date": [
+              false,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 0,
+          "n_pred": 2,
+          "n_gold": 1,
+          "matched": [],
+          "missed": [
+            "The mandatory EU data residency compliance requirement was brought up but never verified with DataPulse nor assigned to anyone to confirm before making the final vendor decision."
+          ],
+          "extra": [
+            "Need to confirm DataPulse's compliance with EU data residency requirements",
+            "No specific timeline for onboarding the preliminary user group into the platform"
+          ],
+          "fields": {
+            "risk_level": []
+          },
+          "extra_supported": [
+            true,
+            false
+          ]
+        }
+      },
+      "borderline_pairs": 2,
+      "gap_judge_model": "gemini-3-flash-preview"
+    },
+    {
+      "case": "s06",
+      "latency_s": 5.83,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 4,
+          "n_pred": 4,
+          "n_gold": 4,
+          "matched": [
+            {
+              "pred": "Adopt the standardized pull request template across all engineering repositories",
+              "gold": "A standardized pull request template will be adopted across all engineering repositories.",
+              "sim": 0.918
+            },
+            {
+              "pred": "Push the Project Phoenix launch date back to October 15th",
+              "gold": "The launch date for Project Phoenix is delayed until October 15th.",
+              "sim": 0.873
+            },
+            {
+              "pred": "Commit to the three-year reserved instances for the main production database cluster",
+              "gold": "The engineering team will commit to three-year reserved instances for the main production database cluster.",
+              "sim": 0.854
+            },
+            {
+              "pred": "Move forward with CyberShield as our primary auditor for the fall cycle",
+              "gold": "CyberShield is selected as the primary auditor for the upcoming SOC2 Type 2 audit.",
+              "sim": 0.726
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 4,
+          "n_pred": 7,
+          "n_gold": 6,
+          "matched": [
+            {
+              "pred": "Prepare VPC network diagrams for the auditors",
+              "gold": "Prepare VPC network diagrams showing isolation layers for the auditors.",
+              "sim": 0.854
+            },
+            {
+              "pred": "Deploy the patch for the legacy auth service",
+              "gold": "Deploy a patch for the legacy authentication service to resolve token format issues.",
+              "sim": 0.832
+            },
+            {
+              "pred": "Audit old S3 storage buckets",
+              "gold": "Audit S3 storage and old buckets to clear out non-compliant data.",
+              "sim": 0.812
+            },
+            {
+              "pred": "Have a draft of the new PR template ready for review",
+              "gold": "Draft a new standardized pull request template for review.",
+              "sim": 0.703
+            }
+          ],
+          "missed": [
+            "Set up automated cost alerts for the development environment.",
+            "Update the internal roadmap and notify stakeholders of the new Project Phoenix launch date."
+          ],
+          "extra": [
+            "Lock in the reserved instances",
+            "Lead the migration of the legacy data to the encrypted volumes",
+            "Update the internal roadmap to reflect the new October date"
+          ],
+          "fields": {
+            "assignee": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              false,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 1,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "The workload for Elena managing both the audit and data migration oversight may lead to issues if no one steps in for daily standups for the infra team.",
+              "gold": "Elena is over-allocated across the security audit and infrastructure migration without a designated backup.",
+              "sim": 0.741
+            }
+          ],
+          "missed": [
+            "There is no plan for addressing the 200+ bug backlog for Project Phoenix despite the launch delay."
+          ],
+          "extra": [],
+          "fields": {
+            "risk_level": [
+              true
+            ]
+          },
+          "extra_supported": []
+        }
+      },
+      "borderline_pairs": 6,
+      "gap_judge_model": null
+    },
+    {
+      "case": "s07",
+      "latency_s": 2.97,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 1,
+          "n_pred": 3,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "We are removing the optional phone number field from screen two completely.",
+              "gold": "Remove the optional phone number field from the second onboarding screen.",
+              "sim": 0.792
+            }
+          ],
+          "missed": [],
+          "extra": [
+            "We do not need to settle the button color today.",
+            "We will need to address the logic regarding SMS notifications once we refine the backend requirements."
+          ],
+          "fields": {
+            "owner": [
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              0.9,
+              false
+            ],
+            [
+              0.8,
+              false
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 1,
+          "n_pred": 2,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "Update the Figma component library with the revised spacing guidelines",
+              "gold": "Update the Figma component library with the revised spacing guidelines.",
+              "sim": 0.985
+            }
+          ],
+          "missed": [],
+          "extra": [
+            "Schedule a separate meeting with the accessibility lead"
+          ],
+          "fields": {
+            "assignee": [
+              true
+            ],
+            "due_date": [
+              true
+            ],
+            "depends_on_presence": [
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 2,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "No timeline established for the accessibility audit before public launch.",
+              "gold": "Accessibility review for WCAG compliance was flagged as necessary before launch but was left unscheduled without an assigned owner.",
+              "sim": 0.613
+            }
+          ],
+          "missed": [],
+          "extra": [
+            "No owner assigned for updating the Figma component library with the revised spacing guidelines."
+          ],
+          "fields": {
+            "risk_level": [
+              true
+            ]
+          },
+          "extra_supported": [
+            true
+          ]
+        }
+      },
+      "borderline_pairs": 2,
+      "gap_judge_model": "gemini-3-flash-preview"
+    },
+    {
+      "case": "s08",
+      "latency_s": 3.74,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 2,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "Moving forward with the dedicated hotfix for the timeout issue by increasing the memory limits and extending the load balancer timeout specifically for their environment",
+              "gold": "Proceed with a dedicated hotfix for the timeout issue by increasing memory limits and extending load balancer timeouts for the customer's environment.",
+              "sim": 0.901
+            },
+            {
+              "pred": "Approving a fifteen percent credit for their next billing cycle",
+              "gold": "Approve a fifteen percent service credit for the customer's next billing cycle.",
+              "sim": 0.865
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "owner": [
+              true,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 2,
+          "n_pred": 4,
+          "n_gold": 3,
+          "matched": [
+            {
+              "pred": "Update the internal escalation dashboard with new timelines",
+              "gold": "Update the internal escalation dashboard with the new timelines.",
+              "sim": 0.972
+            },
+            {
+              "pred": "Draft incident report",
+              "gold": "Draft a formal incident report for the customer.",
+              "sim": 0.629
+            }
+          ],
+          "missed": [
+            "Run the full regression suite on the hotfix build."
+          ],
+          "extra": [
+            "Deliver the hotfix build to staging",
+            "Test the hotfix once the build is ready"
+          ],
+          "fields": {
+            "assignee": [
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              false
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 2,
+          "n_gold": 1,
+          "matched": [
+            {
+              "pred": "The discrepancy between the promised Friday deployment and the realistic Tuesday deployment could lead to customer dissatisfaction.",
+              "gold": "The promised delivery date for the hotfix (Friday, Aug 21) is earlier than the engineering team's realistic deployment estimate (Tuesday, Aug 25).",
+              "sim": 0.605
+            }
+          ],
+          "missed": [],
+          "extra": [
+            "The need for a long-term architectural change is acknowledged but not scheduled, which could lead to future issues if not addressed promptly."
+          ],
+          "fields": {
+            "risk_level": [
+              true
+            ]
+          },
+          "extra_supported": [
+            true
+          ]
+        }
+      },
+      "borderline_pairs": 4,
+      "gap_judge_model": "gemini-3-flash-preview"
+    },
+    {
+      "case": "s09",
+      "latency_s": 2.43,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 0,
+          "n_pred": 2,
+          "n_gold": 1,
+          "matched": [],
+          "missed": [
+            "The committee will extend a job offer to Alex Rivera for the Senior Backend Engineer position."
+          ],
+          "extra": [
+            "Sarah will take ownership of the final decision to hire Alex Rivera.",
+            "The team will focus on hiring Alex Rivera and not pursue Jamie Chen for now."
+          ],
+          "fields": {
+            "owner": []
+          },
+          "confidence": [
+            [
+              1.0,
+              false
+            ],
+            [
+              1.0,
+              false
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 1,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "Get reference checks done for Alex Rivera.",
+              "gold": "Complete reference checks for Alex Rivera.",
+              "sim": 0.895
+            }
+          ],
+          "missed": [
+            "Obtain approval from the finance department for Alex Rivera's higher salary package."
+          ],
+          "extra": [
+            "Clear the compensation package with the finance department."
+          ],
+          "fields": {
+            "assignee": [
+              true
+            ],
+            "due_date": [
+              true
+            ],
+            "depends_on_presence": [
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 0,
+          "n_pred": 1,
+          "n_gold": 1,
+          "matched": [],
+          "missed": [
+            "Jamie Chen's lack of experience with real-time streaming and Kafka was noted as a concern but never fully addressed or resolved."
+          ],
+          "extra": [
+            "There is no owner assigned to the task of keeping Jamie in the loop for other roles, which could lead to miscommunication or missed opportunities."
+          ],
+          "fields": {
+            "risk_level": []
+          },
+          "extra_supported": [
+            true
+          ]
+        }
+      },
+      "borderline_pairs": 2,
+      "gap_judge_model": "gemini-3-flash-preview"
+    },
+    {
+      "case": "s10",
+      "latency_s": 6.22,
+      "meeting_date_correct": true,
+      "types": {
+        "decisions": {
+          "tp": 5,
+          "n_pred": 7,
+          "n_gold": 5,
+          "matched": [
+            {
+              "pred": "We go with gRPC for all internal service-to-service calls to keep latency low.",
+              "gold": "Use gRPC for all internal service-to-service calls to keep latency low.",
+              "sim": 0.917
+            },
+            {
+              "pred": "We'll use Kafka for our event-driven updates across the platform.",
+              "gold": "Use Kafka for asynchronous event-driven updates across the platform.",
+              "sim": 0.884
+            },
+            {
+              "pred": "David is the owner for Kong as our API Gateway because of its plugin ecosystem.",
+              "gold": "Use Kong as the API Gateway due to its extensive plugin ecosystem.",
+              "sim": 0.772
+            },
+            {
+              "pred": "We'll implement OAuth2 using Keycloak for our identity management, and Priya will own that piece.",
+              "gold": "Implement OAuth2 using Keycloak for identity management.",
+              "sim": 0.698
+            },
+            {
+              "pred": "Elena owns the database-per-service strategy to ensure we don't have cross-service joins.",
+              "gold": "Adopt a database-per-service strategy to ensure services are truly decoupled.",
+              "sim": 0.583
+            }
+          ],
+          "missed": [],
+          "extra": [
+            "We'll stick with standard PostgreSQL on RDS for now to keep costs predictable.",
+            "Start with 15 minutes for access tokens and 24 hours for refresh tokens."
+          ],
+          "fields": {
+            "owner": [
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "confidence": [
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              true
+            ],
+            [
+              1.0,
+              false
+            ],
+            [
+              1.0,
+              false
+            ]
+          ]
+        },
+        "action_items": {
+          "tp": 7,
+          "n_pred": 7,
+          "n_gold": 7,
+          "matched": [
+            {
+              "pred": "Configure the Confluent Schema Registry.",
+              "gold": "Configure the Confluent Schema Registry.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Draft the gRPC proto definitions for the User service.",
+              "gold": "Draft the gRPC proto definitions for the User service.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Write the Kafka producer logic for the Order service.",
+              "gold": "Write the Kafka producer logic for the Order service.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Provision the RDS instances for the new microservices.",
+              "gold": "Provision the RDS instances for the new microservices.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Audit the legacy monolith for hardcoded SQL queries.",
+              "gold": "Audit the legacy monolith for hardcoded SQL queries.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Prepare a benchmark report for Keycloak performance.",
+              "gold": "Prepare a benchmark report for Keycloak performance.",
+              "sim": 1.0
+            },
+            {
+              "pred": "Set up the initial Kong configuration in staging.",
+              "gold": "Set up the initial Kong configuration in the staging environment.",
+              "sim": 0.977
+            }
+          ],
+          "missed": [],
+          "extra": [],
+          "fields": {
+            "assignee": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "due_date": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "depends_on_presence": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "gaps": {
+          "tp": 1,
+          "n_pred": 2,
+          "n_gold": 2,
+          "matched": [
+            {
+              "pred": "The CommonUtils library needs a complete rewrite, but no owner has been assigned to this task, which could stall service builds.",
+              "gold": "The CommonUtils shared library has no assigned owner for its required rewrite.",
+              "sim": 0.803
+            }
+          ],
+          "missed": [
+            "Missing formal rollback or revert plan for the data migration process."
+          ],
+          "extra": [
+            "There is a lack of a revert path if a bug is found after the maintenance window ends during the data migration."
+          ],
+          "fields": {
+            "risk_level": [
+              false
+            ]
+          },
+          "extra_supported": [
+            true
+          ]
+        }
+      },
+      "borderline_pairs": 4,
+      "gap_judge_model": "gemini-3-flash-preview"
+    }
+  ],
+  "usage": {
+    "chat_calls": 10,
+    "chat_input_tokens": 16882,
+    "chat_output_tokens": 3400,
+    "embedding_calls": 12,
+    "embedding_tokens": 284,
+    "estimated_cost_usd": 0.0046,
+    "note": "estimate for uncached calls only (tiktoken counts x list prices)"
+  },
+  "gemini_usage": {
+    "gemini-3.5-flash-lite": {
+      "calls": 6,
+      "input_tokens": 1267,
+      "output_tokens": 154
+    },
+    "gemini-3-flash-preview": {
+      "calls": 5,
+      "input_tokens": 9224,
+      "output_tokens": 490
+    }
+  }
+}

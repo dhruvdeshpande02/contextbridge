@@ -36,6 +36,19 @@ WED_AUG_12 = date(2026, 8, 12)   # Wednesday
     ("end of this month", date(2028, 2, 3), date(2028, 2, 29)),   # leap year
     # not relative / not handled -> None (keep the model's date)
     ("by July 8th", FRI_JUL_10, None),
+    # a weekday next to an explicit date is not relative: the date wins
+    ("by Friday, July 10th", date(2026, 7, 2), None),
+    ("by Friday, July 31st", date(2026, 7, 21), None),
+    ("Friday 10 July", date(2026, 7, 2), None),
+    ("Friday, Sept. 4", WED_AUG_12, None),
+    ("Friday the 10th", date(2026, 7, 2), None),
+    ("Friday 7/10", date(2026, 7, 2), None),
+    ("Friday 2026-07-10", date(2026, 7, 2), None),
+    # ...but times and ordinary words that look like months are not dates
+    ("by Friday 5pm", WED_AUG_12, date(2026, 8, 14)),
+    ("Friday at 10:30", WED_AUG_12, date(2026, 8, 14)),
+    ("Friday, maybe 3 of us", WED_AUG_12, date(2026, 8, 14)),
+    ("Friday, may slip", WED_AUG_12, date(2026, 8, 14)),
     ("end of sprint", FRI_JUL_10, None),
     ("next quarter", FRI_JUL_10, None),
     ("", FRI_JUL_10, None),
@@ -49,10 +62,11 @@ def test_normalize_uses_extracted_meeting_date_as_anchor():
     result = {"meeting_date": "2026-07-10", "action_items": [
         {"text": "Send invite", "due_phrase": "by next Wednesday", "due_date": "2026-07-12"},   # model's wrong date
         {"text": "Draft doc", "due_phrase": "by July 31st", "due_date": "2026-07-31"},         # explicit: kept
+        {"text": "Audit certs", "due_phrase": "by Friday, July 24th", "due_date": "2026-07-24"},  # weekday + date: kept
         {"text": "Bad iso", "due_phrase": None, "due_date": "sometime"},                       # invalid: dropped
     ]}
     out = normalize_extraction(result, reference_date=date(2026, 12, 14))
-    assert [a["due_date"] for a in out["action_items"]] == ["2026-07-15", "2026-07-31", None]
+    assert [a["due_date"] for a in out["action_items"]] == ["2026-07-15", "2026-07-31", "2026-07-24", None]
 
 
 def test_normalize_falls_back_to_reference_date():

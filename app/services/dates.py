@@ -20,6 +20,8 @@ English):
   * "end of (the/this) week" -> Friday of the meeting's week
   * "end of next week" -> Friday of the following week
   * "end of (the/this) month" -> last day of the month; "end of next month" likewise
+  * a phrase that names an actual date is never relative, even with a weekday
+    in it: "Friday, July 10th" means July 10, not "the next Friday"
 Anything else (explicit dates such as "July 8th", "end of sprint", "next
 quarter") returns None, and the model's own ISO date is kept.
 """
@@ -32,6 +34,13 @@ from datetime import date, timedelta
 _WEEKDAYS = {name: i for i, name in enumerate(
     ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"])}
 _WEEKDAY_RE = r"(monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+_MONTH_RE = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+             r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?")
+# "July 10", "10 July", "10th of July", "the 10th", "7/10", "2026-07-10"
+_EXPLICIT_DATE = re.compile(
+    rf"\b{_MONTH_RE} \d{{1,2}}\b"
+    rf"|\b\d{{1,2}}(?:st|nd|rd|th)?(?: of)? {_MONTH_RE}(?!\w)"
+    r"|\b\d{1,2}(?:st|nd|rd|th)\b|\b\d{1,2}/\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b")
 
 
 def _monday(d: date) -> date:
@@ -49,6 +58,8 @@ def resolve_deadline(phrase: str | None, anchor: date) -> date | None:
         return None
     p = re.sub(r"\s+", " ", phrase.lower().replace("’", "'")).strip()
 
+    if _EXPLICIT_DATE.search(p):
+        return None
     if re.search(r"\bend of next month\b", p):
         first_next = _end_of_month(anchor) + timedelta(days=1)
         return _end_of_month(first_next)
