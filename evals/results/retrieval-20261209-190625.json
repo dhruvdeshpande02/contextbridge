@@ -1,0 +1,2086 @@
+{
+  "kind": "retrieval",
+  "created_at": "20261209-190625",
+  "params": {
+    "chunk_tokens": 300,
+    "overlap": 50,
+    "k": 5,
+    "embedding_model": "text-embedding-3-small",
+    "chunks_indexed": 63
+  },
+  "summary": {
+    "scoped": {
+      "n": 50,
+      "hit@5": 1.0,
+      "recall@5": 0.99,
+      "precision@5": 0.27999999999999997,
+      "mrr": 0.8883333333333333,
+      "ndcg@5": 0.9126406466992378
+    },
+    "global": {
+      "n": 50,
+      "hit@5": 0.94,
+      "recall@5": 0.9233333333333335,
+      "precision@5": 0.25999999999999995,
+      "mrr": 0.8246666666666667,
+      "ndcg@5": 0.8338323919314267
+    }
+  },
+  "by_type": {
+    "scoped": {
+      "date": {
+        "n": 10,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.21999999999999997,
+        "mrr": 0.825,
+        "ndcg@5": 0.869253606521631
+      },
+      "lookup": {
+        "n": 20,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2500000000000001,
+        "mrr": 0.9125,
+        "ndcg@5": 0.9346268032608155
+      },
+      "multi_hop": {
+        "n": 10,
+        "hit@5": 1.0,
+        "recall@5": 0.95,
+        "precision@5": 0.4,
+        "mrr": 0.925,
+        "ndcg@5": 0.9246960204529279
+      },
+      "owner": {
+        "n": 10,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.27999999999999997,
+        "mrr": 0.8666666666666666,
+        "ndcg@5": 0.9
+      }
+    },
+    "global": {
+      "date": {
+        "n": 10,
+        "hit@5": 0.9,
+        "recall@5": 0.9,
+        "precision@5": 0.19999999999999998,
+        "mrr": 0.77,
+        "ndcg@5": 0.8017782560805999
+      },
+      "lookup": {
+        "n": 20,
+        "hit@5": 0.95,
+        "recall@5": 0.95,
+        "precision@5": 0.24000000000000007,
+        "mrr": 0.7975,
+        "ndcg@5": 0.829376697068018
+      },
+      "multi_hop": {
+        "n": 10,
+        "hit@5": 1.0,
+        "recall@5": 0.9166666666666667,
+        "precision@5": 0.36,
+        "mrr": 0.925,
+        "ndcg@5": 0.8586303094404982
+      },
+      "owner": {
+        "n": 10,
+        "hit@5": 0.9,
+        "recall@5": 0.9,
+        "precision@5": 0.25999999999999995,
+        "mrr": 0.8333333333333333,
+        "ndcg@5": 0.85
+      }
+    }
+  },
+  "questions": [
+    {
+      "case": "s01",
+      "question_id": "s01-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "Which SDK did the team decide to use for payment form integration?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "Which SDK did the team decide to use for payment form integration?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What UI design deliverable is expected by July 2nd, 2026?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What UI design deliverable is expected by July 2nd, 2026?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "ndcg": 0.38685280723454163,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "foreign_chunks": 4
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who owns the decision to restrict 1-click checkout to returning saved-card users for this sprint?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who owns the decision to restrict 1-click checkout to returning saved-card users for this sprint?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "What is the due date for Marcus to complete the technical design doc for payment routing?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "What is the due date for Marcus to complete the technical design doc for payment routing?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Which team's API release is blocking David, and what is he waiting to integrate?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s01",
+      "question_id": "s01-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Which team's API release is blocking David, and what is he waiting to integrate?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 4
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "How long did the payment outage last before traffic was restored?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "How long did the payment outage last before traffic was restored?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What was the direct root cause of the payment gateway failure?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What was the direct root cause of the payment gateway failure?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who owns the decision to migrate certificate management to Cert-Manager with automated provisioning?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who owns the decision to migrate certificate management to Cert-Manager with automated provisioning?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "What is the deadline for Marcus to complete the audit of domain certificates?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "What is the deadline for Marcus to complete the audit of domain certificates?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why was Sam unable to replace the expired TLS certificate immediately when paged, and who is assigned to update the emergency rotation playbook?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s02",
+      "question_id": "s02-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why was Sam unable to replace the expired TLS certificate immediately when paged, and who is assigned to update the emergency rotation playbook?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What service is being migrated to PostgreSQL?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What service is being migrated to PostgreSQL?",
+      "hit": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "ndcg": 0.0,
+      "evidence_recall": 0.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 5
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "Who will Priya be meeting with for career mentorship sessions?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "Who will Priya be meeting with for career mentorship sessions?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is designated as the owner/lead for the database migration project?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is designated as the owner/lead for the database migration project?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 4
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "By what date is the initial draft of the migration architecture document due?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "By what date is the initial draft of the migration architecture document due?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.2,
+      "ndcg": 0.38685280723454163,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "What task involving Dave did Priya commit to completing by next Wednesday?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s03",
+      "question_id": "s03-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "What task involving Dave did Priya commit to completing by next Wednesday?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What percentage of total Q3 engineering capacity is allocated to technical debt and maintenance?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What percentage of total Q3 engineering capacity is allocated to technical debt and maintenance?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "How much will the third-party analytics integration cost annually?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "How much will the third-party analytics integration cost annually?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who owns the decision to dedicate 25% of Q3 engineering capacity to tech debt and maintenance?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who owns the decision to dedicate 25% of Q3 engineering capacity to tech debt and maintenance?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "By what date is the design team required to deliver the high-fidelity mockups for the automated onboarding flow?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "By what date is the design team required to deliver the high-fidelity mockups for the automated onboarding flow?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why did the team decide to purchase a third-party analytics solution rather than building a custom in-house engine?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s04",
+      "question_id": "s04-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why did the team decide to purchase a third-party analytics solution rather than building a custom in-house engine?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.8772153153380493,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "How much did DataPulse quote for their annual subscription?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "How much did DataPulse quote for their annual subscription?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "How much engineering effort would be needed to set up InsightCloud's pipeline?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "How much engineering effort would be needed to set up InsightCloud's pipeline?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who made the final decision to select DataPulse as the analytics vendor?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who made the final decision to select DataPulse as the analytics vendor?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "By what date must Priya submit the DataPulse contract to legal?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "By what date must Priya submit the DataPulse contract to legal?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why is DataPulse expected to require less engineering setup effort than InsightCloud?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s05",
+      "question_id": "s05-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why is DataPulse expected to require less engineering setup effort than InsightCloud?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What is the name of the external firm chosen for the security audit?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What is the name of the external firm chosen for the security audit?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "How many years is the commitment for the reserved instances?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "How many years is the commitment for the reserved instances?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is responsible for the decision to adopt a standardized pull request template?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is responsible for the decision to adopt a standardized pull request template?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "When is the deadline for Kevin to provide the VPC network diagrams?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "When is the deadline for Kevin to provide the VPC network diagrams?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why was the Project Phoenix launch date moved from September to October?",
+      "hit": 1.0,
+      "precision": 0.8,
+      "rr": 1.0,
+      "ndcg": 0.9828920819566879,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s06",
+      "question_id": "s06-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why was the Project Phoenix launch date moved from September to October?",
+      "hit": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 0.8318724637288826,
+      "evidence_recall": 0.6666666666666666,
+      "relevance": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What is Marcus's primary concern with the profile setup screen?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What is Marcus's primary concern with the profile setup screen?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What was Leo's suggestion for the welcome screen?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What was Leo's suggestion for the welcome screen?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is the owner of the decision to use the minimalist progress bar?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is the owner of the decision to use the minimalist progress bar?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "By what date does the dark mode toggle color palette need to be updated?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "By what date does the dark mode toggle color palette need to be updated?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why did Marcus decide to use the minimalist progress bar instead of the stepper?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s07",
+      "question_id": "s07-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why did Marcus decide to use the minimalist progress bar instead of the stepper?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What is the row limit where the CSV export starts failing for Global Dynamics?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What is the row limit where the CSV export starts failing for Global Dynamics?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "Which customer is threatening to churn?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "Which customer is threatening to churn?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is the owner of the goodwill credit decision?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is the owner of the goodwill credit decision?",
+      "hit": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "ndcg": 0.0,
+      "evidence_recall": 0.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 4
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "What is the deadline for Elena to provide the draft incident report?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "What is the deadline for Elena to provide the draft incident report?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why is Elena's regression testing dependent on Marcus's work?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s08",
+      "question_id": "s08-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why is Elena's regression testing dependent on Marcus's work?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What concern did David raise regarding Alex's candidacy?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What concern did David raise regarding Alex's candidacy?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What specific technology did Elena mention Jamie lacked experience with?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What specific technology did Elena mention Jamie lacked experience with?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is the owner of the decision to hire Alex?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is the owner of the decision to hire Alex?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "By what date must the reference checks for Alex be completed?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "By what date must the reference checks for Alex be completed?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 3
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why did the team decide to move forward with Alex despite the budget concerns raised by David?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.2640681225725909,
+      "evidence_recall": 0.5,
+      "relevance": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s09",
+      "question_id": "s09-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why did the team decide to move forward with Alex despite the budget concerns raised by David?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.2640681225725909,
+      "evidence_recall": 0.5,
+      "relevance": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q1",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "Which tool was selected for identity management?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q1",
+      "type": "lookup",
+      "mode": "global",
+      "question": "Which tool was selected for identity management?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q2",
+      "type": "lookup",
+      "mode": "scoped",
+      "question": "What is the due date for the Keycloak performance benchmark report?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q2",
+      "type": "lookup",
+      "mode": "global",
+      "question": "What is the due date for the Keycloak performance benchmark report?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 2
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q3",
+      "type": "owner",
+      "mode": "scoped",
+      "question": "Who is the designated owner for the decision to adopt a database-per-service architecture?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q3",
+      "type": "owner",
+      "mode": "global",
+      "question": "Who is the designated owner for the decision to adopt a database-per-service architecture?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q4",
+      "type": "date",
+      "mode": "scoped",
+      "question": "What is the deadline for Marcus to finish auditing the legacy monolith for hardcoded SQL queries?",
+      "hit": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "evidence_recall": 1.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q4",
+      "type": "date",
+      "mode": "global",
+      "question": "What is the deadline for Marcus to finish auditing the legacy monolith for hardcoded SQL queries?",
+      "hit": 0.0,
+      "precision": 0.0,
+      "rr": 0.0,
+      "ndcg": 0.0,
+      "evidence_recall": 0.0,
+      "relevance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 5
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q5",
+      "type": "multi_hop",
+      "mode": "scoped",
+      "question": "Why can't Sarah finish the Order service Kafka producer logic before the end of September?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 0
+    },
+    {
+      "case": "s10",
+      "question_id": "s10-q5",
+      "type": "multi_hop",
+      "mode": "global",
+      "question": "Why can't Sarah finish the Order service Kafka producer logic before the end of September?",
+      "hit": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "evidence_recall": 1.0,
+      "relevance": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "foreign_chunks": 1
+    }
+  ],
+  "usage": {
+    "chat_calls": 0,
+    "chat_input_tokens": 0,
+    "chat_output_tokens": 0,
+    "embedding_calls": 30,
+    "embedding_tokens": 10696,
+    "estimated_cost_usd": 0.0002,
+    "note": "estimate for uncached calls only (tiktoken counts x list prices)"
+  },
+  "dataset": "synthetic_v1"
+}

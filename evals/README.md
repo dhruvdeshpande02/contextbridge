@@ -1,0 +1,126 @@
+# ContextBridge evals
+
+Measures how well the RAG pipeline performs, stage by stage, on a synthetic
+dataset whose right answers are known by construction.
+
+```
+transcript ──► extract_meeting_intelligence ──► decisions / actions / gaps     run_extraction.py
+          └──► chunk_text → embed_texts → retrieve_chunks (top-k)              run_retrieval.py, sweep.py
+                                             └──► answer_with_context          run_generation.py
+```
+
+Every runner calls the **production functions** in `app/services/` (no copies),
+so the numbers describe what the app actually does. Gemini plays two roles:
+it writes the synthetic test data, and it judges answers. The pipeline under
+test is GPT, so the judge comes from a different model family.
+
+## Setup
+
+Run from the repo root, with the Docker stack up (`db` on `127.0.0.1:5433`).
+
+```powershell
+python -m venv --system-site-packages .venv
+.venv\Scripts\python -m pip install -r requirements.txt -r evals\requirements.txt "httpx==0.27.2"
+```
+
+`httpx==0.27.2` matters: `google-genai` pulls in a newer httpx that breaks the
+pinned `openai==1.51` client (`unexpected keyword argument 'proxies'`).
+
+`.env` needs `OPENAI_API_KEY` (pipeline) and `GEMINI_API_KEY` (generator/judge).
+Optional overrides:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `EVAL_GENERATOR_MODEL` | `gemini-3.6-flash` | writes the synthetic dataset |
+| `EVAL_JUDGE_MODEL` | `gemini-3.6-flash` | grades answers and unplanted gaps |
+| `EVAL_MATCHER_MODEL` | `gemini-3.6-flash` | confirms borderline extraction matches |
+| `EVAL_DATABASE_URL` | `...@127.0.0.1:5433/contextbridge_eval` | throwaway DB, recreated every run |
+
+Gemini Pro has no free-tier quota, hence Flash. With a paid key, set the
+judge to a Pro model for stricter grading.
+
+## Commands
+
+```powershell
+.venv\Scripts\python -m evals.generate_dataset           # build datasets/synthetic_v1.jsonl (+ _review.md)
+.venv\Scripts\python -m evals.run_retrieval              # Hit/Recall/Precision@k, MRR, nDCG
+.venv\Scripts\python -m evals.run_extraction             # P/R/F1 per item type, field accuracy, calibration
+.venv\Scripts\python -m evals.run_generation             # accuracy, faithfulness, refusals, failure causes
+.venv\Scripts\python -m evals.sweep                      # chunk size × overlap × k grid
+.venv\Scripts\python -m pytest evals/tests               # metric unit tests (no API calls)
+```
+
+Each run writes `results/<kind>-<timestamp>.json` (everything, per question)
+and a `.md` summary. Pipeline outputs, embeddings and judge verdicts are
+cached in `.cache/`, so reruns are nearly free. Pass `--refresh` to re-run the
+pipeline (needed after changing a prompt or model). A prompt or model change
+already invalidates the cache key automatically. `--refresh` is for measuring
+run-to-run variance.
+
+## What each metric means
+
+**Retrieval.** For each answerable question, a chunk counts as *relevant* if
+it contains at least half of one of the question's gold evidence quotes.
+- `hit@k`: any relevant chunk in the top k.
+- `recall@k`: share of the evidence quotes covered by the top k. Multi-hop
+  questions need every quote.
+- `precision@k`: relevant chunks ÷ k. Short meetings with fewer than k chunks
+  cap this, by design.
+- `mrr`: 1 / rank of the first relevant chunk.
+- `ndcg@k`: ranking quality against the ideal ordering.
+- Modes: `scoped` searches one meeting (`/meetings/{id}/ask`). `global`
+  searches all meetings (`/meetings/query`), so the other transcripts act as
+  distractors.
+
+**Extraction.** Predictions are matched one-to-one to gold items by embedding
+similarity: ≥ 0.85 counts as a match, 0.55–0.85 goes to the Gemini matcher to
+confirm, and anything lower never matches.
+- Precision, recall and F1 are micro-averaged over the dataset.
+- Field accuracy is computed on matched pairs: owner, assignee, `due_date`
+  (exact ISO), `depends_on` present or absent, `risk_level`.
+- ECE (expected calibration error) checks whether a decision's `confidence`
+  matches how often such decisions are actually right.
+- Gaps get two precisions. *Strict* counts only planted gaps. *Lenient* also
+  counts unplanted gaps that the judge finds supported by the transcript.
+
+**Answers.** The judge sees the question, gold answer, retrieved excerpts and
+the answer it's grading.
+- `accuracy` scores correct as 1 and partial as 0.5. `strict_accuracy` counts
+  only fully correct answers.
+- `faithfulness`: no claims beyond the excerpts.
+- `refusal accuracy`: answering "not in the meeting" for unanswerable questions.
+- `false refusal rate`: refusing questions that *are* answerable.
+- Failure causes:
+  - `retrieval_miss`: no evidence was retrieved.
+  - `partial_retrieval`: some of the evidence was retrieved.
+  - `generation_miss`: all the evidence was retrieved and the answer was still wrong.
+  - `hallucinated_answer`: an unanswerable question got an invented answer.
+  - `false_refusal`: the evidence was there but the model refused.
+- `--judge-repeat N` re-judges N answers to check the judge agrees with itself.
+
+## Dataset
+
+`specs.py` defines 10 scenarios (1:1s through 4,500-word working sessions,
+`.txt` and `.vtt`) and the facts to plant in each. `generate_dataset.py` has
+Gemini write the transcript and gold labels, then validates every case
+automatically:
+- every evidence quote must appear verbatim,
+- dates must be ISO and not before the meeting,
+- each case must have the exact mix of question types,
+- unanswerable questions must have no evidence.
+
+A case that fails is regenerated with the errors fed back. `.vtt` cases are
+rendered to WebVTT and parsed back through the production `parse_transcript`.
+
+Automatic checks can't catch a wrong label. **Read
+`datasets/synthetic_v1_review.md` and fix or drop bad cases** before trusting
+small differences in scores. To add cases, add a spec and run
+`generate_dataset --only <id>`.
+
+## Pipeline settings the evals rely on
+
+These live in `app/core/config.py`; defaults keep production behaviour unchanged.
+- `OPENAI_TEMPERATURE`: unset in production. The eval harness forces 0.
+- `CHUNK_TOKENS` (300), `CHUNK_OVERLAP_TOKENS` (50), `RETRIEVAL_TOP_K` (5).
+- `extract_meeting_intelligence(..., reference_date=)` pins "today" so
+  relative dates resolve the same way on every run.

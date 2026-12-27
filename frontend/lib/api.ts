@@ -140,11 +140,22 @@ async function* streamSSE(path: string, body: unknown): AsyncGenerator<StreamEve
   }
 }
 
-export const streamAskMeeting = (id: string, question: string) =>
-  streamSSE(`/meetings/${id}/ask/stream`, { question });
+// One earlier message of a conversation; sent so follow-ups ("and Carol's?")
+// can be understood. The backend uses only the most recent few.
+export interface ChatTurn { role: "user" | "assistant"; content: string; }
 
-export const streamQueryMeetings = (question: string) =>
-  streamSSE("/meetings/query/stream", { question });
+export const streamAskMeeting = (id: string, question: string, history: ChatTurn[] = []) =>
+  streamSSE(`/meetings/${id}/ask/stream`, { question, history });
+
+export const streamQueryMeetings = (question: string, history: ChatTurn[] = []) =>
+  streamSSE("/meetings/query/stream", { question, history });
+
+// Turn a list of finished Q&A exchanges into the history the API expects.
+export const toHistory = (turns: { question: string; answer: string }[]): ChatTurn[] =>
+  turns.filter(t => t.answer).flatMap(t => [
+    { role: "user" as const, content: t.question },
+    { role: "assistant" as const, content: t.answer },
+  ]);
 
 export const getCalendar = (start: string, end: string) =>
   request<{ events: CalendarEvent[] }>(`/meetings/calendar?start=${start}&end=${end}`);

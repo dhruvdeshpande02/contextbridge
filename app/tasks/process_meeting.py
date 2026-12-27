@@ -23,7 +23,20 @@ def process_meeting_task(meeting_id: str):
         db.commit()
 
         try:
-            result = extract_meeting_intelligence(meeting.raw_transcript)
+            # A user-supplied meeting date is the best anchor for relative deadlines.
+            result = extract_meeting_intelligence(meeting.raw_transcript, reference_date=meeting.meeting_date)
+
+            chunks = chunk_text(meeting.raw_transcript)
+            embeddings = embed_texts(chunks) if chunks else []
+
+            # Replace, never append: this task can run more than once for a
+            # meeting (reprocess-dates, retries). The row lock makes a second
+            # run of the same meeting wait here, so it sees and clears the rows
+            # the first one wrote. Everything below commits together, so a
+            # failure keeps the old rows.
+            db.refresh(meeting, with_for_update=True)
+            for model in (Decision, ActionItem, Gap, MeetingChunk):
+                db.query(model).filter(model.meeting_id == meeting.id).delete(synchronize_session=False)
 
             # Only overwrite meeting_date if the user didn't supply one manually
             if meeting.meeting_date is None:
@@ -56,11 +69,8 @@ def process_meeting_task(meeting_id: str):
             for g in result["gaps"]:
                 db.add(Gap(meeting_id=meeting.id, description=g["description"], risk_level=g["risk_level"]))
 
-            chunks = chunk_text(meeting.raw_transcript)
-            if chunks:
-                embeddings = embed_texts(chunks)
-                for idx, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
-                    db.add(MeetingChunk(meeting_id=meeting.id, chunk_index=idx, text=chunk, embedding=embedding))
+            for idx, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
+                db.add(MeetingChunk(meeting_id=meeting.id, chunk_index=idx, text=chunk, embedding=embedding))
 
             meeting.status = MeetingStatus.completed
             db.commit()

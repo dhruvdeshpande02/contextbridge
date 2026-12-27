@@ -240,6 +240,8 @@ Full interactive docs at `/docs` when the server is running.
 | POST | `/meetings/query` | yes | Q&A across all meetings |
 | POST | `/meetings/query/stream` | yes | Same, streamed token-by-token over SSE |
 
+The four Q&A routes take `{"question": "...", "history": [{"role": "user"|"assistant", "content": "..."}]}`. `history` holds the earlier turns of the conversation, oldest first, and is optional; only the last 8 messages are used. A follow-up such as "And Carol's?" is rewritten into a standalone question before the vector search. The answer model sees labelled excerpts (meeting title and date), the decisions, action items and gaps already extracted, and today's date.
+
 All routes are rate limited (100/minute default; 10/minute on auth, 30/hour on uploads, 20/minute on the Q&A endpoints) — a 429 comes back with `{"error": "Rate limit exceeded: ..."}` once a client exceeds its limit.
 
 ---

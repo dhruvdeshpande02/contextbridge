@@ -9,3 +9,6 @@ venv/
 .pytest_cache/
 postgres_data/
 .claude/
+
+# eval harness cache (embeddings, model outputs)
+evals/.cache/
