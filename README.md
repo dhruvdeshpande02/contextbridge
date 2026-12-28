@@ -82,15 +82,14 @@ POST /meetings/query, /meetings/query/stream
 
 ```
 POST /meetings/{id}/ask
-  -> embed_texts([question])
-  -> cosine similarity search on meeting_chunks via pgvector
-  -> answer_with_context(question, top_5_chunks)   <- GPT with grounding
-  -> return answer
+  -> condense_question(history, question)          <- a follow-up becomes a full question
+  -> transcript up to 90,000 characters: send all of it
+     longer: embed the question, take the 15 closest chunks, in spoken order,
+     and mark the answer `partial`
+  -> answer_with_context(question, text, extracted summary)
 
 POST /meetings/{id}/ask/stream
-  -> same retrieval as above
-  -> stream_answer_with_context(...) opens the OpenAI call with stream=True
-  -> tokens are forwarded to the client as Server-Sent Events as they arrive
+  -> the same, streamed token by token; a `partial` event comes first for a long meeting
 ```
 
 ---
@@ -112,7 +111,10 @@ POST /meetings/{id}/ask/stream
 ### Key design decisions
 
 **Why an agent for questions across meetings?**
-Vector search returns the *closest* excerpts, so it can't promise a complete list, and the answer to "who is handling the blocker?" is often in a different meeting from the question. On a 24-meeting test set, one search plus one prompt got 50% right and the agent got 96%; see [evals](evals/README.md#agent). It takes about two seconds longer per answer. Questions about a single meeting still use plain RAG, which is enough there.
+Vector search returns the *closest* excerpts, so it can't promise a complete list, and the answer to "who is handling the blocker?" is often in a different meeting from the question. On a 24-meeting test set, one search plus one prompt got 50% right and the agent got 100% (after tuning on it); see [evals](evals/README.md#agent). It takes about two seconds longer per answer. Questions about a single meeting do not need it: there is nowhere else to look.
+
+**Why send the whole transcript for one meeting?**
+A vector search on a 13,000-word test meeting found 41% of the facts that hard questions needed with 5 chunks and 56% with 15; sending the whole transcript found 88%, in the same 2 seconds. Most meetings are short enough. Longer ones are searched, and the page says the answer may have missed something. Uploads over 400,000 characters are refused, because extraction sends the whole transcript to the model at once. The limits are in `app/core/config.py`.
 
 **How is the agent kept safe?**
 Its tools only read. The user id comes from the login, never from the model, so no argument it invents can reach someone else's meetings. Rounds and lookups are capped.

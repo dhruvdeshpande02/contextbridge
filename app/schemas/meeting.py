@@ -74,6 +74,8 @@ class MeetingQueryOut(BaseModel):
 
 class MeetingAskOut(BaseModel):
     answer: str
+    # True for a long meeting, answered from the closest excerpts only.
+    partial: bool = False
 
 
 class CalendarEvent(BaseModel):

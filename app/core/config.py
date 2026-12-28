@@ -18,6 +18,14 @@ class Settings(BaseSettings):
     chunk_tokens: int = 300
     chunk_overlap_tokens: int = 50
     retrieval_top_k: int = 5
+    # Size limits, in characters (about 900 per minute of talk).
+    # Questions about one meeting get its whole transcript up to this size.
+    whole_transcript_max_chars: int = 90_000
+    # Above it they get this many of the closest excerpts instead.
+    long_meeting_top_k: int = 15
+    # Longer uploads are refused: processing sends the whole transcript to the
+    # model at once, and it has to fit.
+    transcript_max_chars: int = 400_000
     rate_limit_enabled: bool = True
     cors_origins: str = "http://localhost:3000"
 

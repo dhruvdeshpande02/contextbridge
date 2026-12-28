@@ -142,7 +142,8 @@ def _upload_completed(client, auth_headers, db_session, title="Terraform meet"):
     return mid
 
 
-def test_ask_condenses_follow_up_for_search_and_sends_context(client, auth_headers, db_session):
+def test_ask_condenses_follow_up_for_search_and_sends_context(client, auth_headers, db_session, monkeypatch):
+    monkeypatch.setattr("app.api.meetings.settings.whole_transcript_max_chars", 0)   # long enough to need a search
     mid = _upload_completed(client, auth_headers, db_session)
     with patch("app.api.meetings.condense_question", return_value="What is Carol's deadline?") as condense, \
          patch("app.api.meetings.embed_texts", return_value=[[0.0] * 1536]) as embed, \

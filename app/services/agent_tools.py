@@ -13,6 +13,7 @@ Rules:
 from __future__ import annotations
 
 import logging
+import re
 import uuid
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -40,6 +41,8 @@ MAX_ROWS = 50   # the same, for the other lists
 # so a broad list doesn't drag in excerpts nobody asked about.
 MAX_BLOCKERS = 3
 BLOCKER_EXCERPTS = 3
+BLOCKER_TASKS = 3
+SEARCH_BLOCKED_TASKS = 2   # blocked tasks shown with a search
 
 
 class ToolError(Exception):
@@ -81,9 +84,8 @@ class SearchTranscripts(BaseModel):
 
 class ListActionItems(BaseModel):
     assignee: str | None = Field(description="Full or partial name of the person. Null means anyone.")
-    due_from: str | None = Field(description="Earliest due date, YYYY-MM-DD. Null means no lower limit.")
-    due_to: str | None = Field(description="Latest due date, YYYY-MM-DD. Null means no upper limit.")
-    past_due_only: bool = Field(description="True returns only items whose due date is before today.")
+    due_from: str | None = Field(description="Earliest due date, YYYY-MM-DD. Null, meaning no lower limit, unless the question gives dates.")
+    due_to: str | None = Field(description="Latest due date, YYYY-MM-DD. Null, meaning no upper limit, unless the question gives dates.")
 
     _dates = field_validator("due_from", "due_to")(_check_date)
 
@@ -131,6 +133,21 @@ def _owned_meeting(db: Session, user_id: uuid.UUID, meeting_id: str) -> Meeting:
     return meeting
 
 
+def _key_words(text: str) -> set[str]:
+    """Word beginnings, so "approval" and "approved" count as the same word."""
+    return {w[:5] for w in re.findall(r"\w{4,}", text.lower())}
+
+
+def _tasks_like(blocker: str, tasks: list[ActionItem]) -> list[dict]:
+    """The action items sharing the most words with a blocker. One of them is
+    often the blocker itself, with the owner and date the blocker lacks."""
+    wanted = _key_words(blocker)
+    scored = [(len(wanted & _key_words(t.text)), t) for t in tasks if t.depends_on != blocker]
+    best = sorted((s for s in scored if s[0]), key=lambda s: -s[0])[:BLOCKER_TASKS]
+    return [{"text": t.text, "assignee": t.assignee, "due_date": t.due_date.isoformat() if t.due_date else None,
+             **_meeting_ref(t.meeting)} for _, t in best]
+
+
 def _blocker_mentions(db: Session, user_id: uuid.UUID, items: list[ActionItem]) -> dict:
     """What was said, in any meeting, about whatever these items are waiting for.
 
@@ -146,14 +163,36 @@ def _blocker_mentions(db: Session, user_id: uuid.UUID, items: list[ActionItem]) 
     except Exception:
         logger.exception("Could not look up blockers")   # the items are still worth returning
         return {}
+    tasks = (db.query(ActionItem).join(ActionItem.meeting).options(contains_eager(ActionItem.meeting))
+             .filter(Meeting.user_id == user_id, Meeting.status == MeetingStatus.completed)
+             .order_by(Meeting.created_at.desc()).all())
     return {"blockers": [
         {"blocked_by": blocker,
+         "possible_matching_tasks": _tasks_like(blocker, tasks),
          "note": "If asked about this blocker, say who has it, by when, and why it is delayed, as far as is known.",
          "mentions": [
             {**_meeting_ref(c.meeting), "text": c.text}
             for c in retrieve_chunks(db, embedding, user_id=user_id, k=BLOCKER_EXCERPTS)]}
         for blocker, embedding in zip(blockers, embeddings)
     ]}
+
+
+def _blocked_tasks(db: Session, user_id: uuid.UUID, query: str, chunks) -> dict:
+    """Blocked tasks a search is about, with what is known about each blocker.
+
+    An excerpt saying "I'm waiting for the photos" looks like a full answer, so
+    the model stops there. Bring the photos' owner, date and reason along.
+    """
+    wanted = _key_words(query)
+    items = (db.query(ActionItem).join(ActionItem.meeting).options(contains_eager(ActionItem.meeting))
+             .filter(Meeting.user_id == user_id, ActionItem.depends_on.isnot(None),
+                     ActionItem.meeting_id.in_({c.meeting_id for c in chunks})).order_by(ActionItem.id).all())
+    scored = [(len(wanted & _key_words(f"{i.assignee or ''} {i.text} {i.depends_on}")), i) for i in items]
+    best = [i for score, i in sorted(scored, key=lambda s: -s[0]) if score][:SEARCH_BLOCKED_TASKS]
+    if not best:
+        return {}
+    return {"blocked_tasks": [{**_action_item(i), **_meeting_ref(i.meeting)} for i in best],
+            **_blocker_mentions(db, user_id, best)}
 
 
 def _search_transcripts(db: Session, user_id: uuid.UUID, args: SearchTranscripts, today: date) -> dict:
@@ -164,11 +203,12 @@ def _search_transcripts(db: Session, user_id: uuid.UUID, args: SearchTranscripts
     [embedding] = embed_texts([args.query])
     everywhere = retrieve_chunks(db, embedding, user_id=user_id)
     if meeting is None:
-        return {"excerpts": excerpts(everywhere)}
+        return {"excerpts": excerpts(everywhere), **_blocked_tasks(db, user_id, args.query, everywhere)}
     # The model often searches only the meeting that raised a topic, when the
     # answer was given in a later one. Show it the best matches from elsewhere too.
     return {"excerpts": excerpts(retrieve_chunks(db, embedding, meeting_id=meeting.id)),
-            "from_other_meetings": excerpts(c for c in everywhere if c.meeting_id != meeting.id)}
+            "from_other_meetings": excerpts(c for c in everywhere if c.meeting_id != meeting.id),
+            **_blocked_tasks(db, user_id, args.query, everywhere)}
 
 
 def _list_action_items(db: Session, user_id: uuid.UUID, args: ListActionItems, today: date) -> dict:
@@ -180,12 +220,12 @@ def _list_action_items(db: Session, user_id: uuid.UUID, args: ListActionItems, t
     )
     if args.assignee:
         query = query.filter(ActionItem.assignee.icontains(args.assignee.strip(), autoescape=True))
+    any_date = query.count()
+    everything = query
     if args.due_from:
         query = query.filter(ActionItem.due_date >= date.fromisoformat(args.due_from))
     if args.due_to:
         query = query.filter(ActionItem.due_date <= date.fromisoformat(args.due_to))
-    if args.past_due_only:
-        query = query.filter(ActionItem.due_date < today)
 
     total = query.count()
     # Counted here because the model miscounts long lists.
@@ -193,15 +233,23 @@ def _list_action_items(db: Session, user_id: uuid.UUID, args: ListActionItems, t
     for assignee, n in query.with_entities(ActionItem.assignee, func.count()).group_by(ActionItem.assignee):
         per_person[assignee or "unassigned"] += n
     items = query.order_by(ActionItem.due_date.asc().nulls_last(), ActionItem.id).limit(MAX_ACTION_ITEMS).all()
+    # The model often adds a date limit nobody asked for, which would silently hide some of a person's tasks.
+    left_out = []
+    if args.assignee and total < any_date:
+        shown = {i.id for i in items}
+        left_out = [i for i in everything.order_by(ActionItem.id).limit(MAX_ACTION_ITEMS).all() if i.id not in shown]
     return {
         "today": today.isoformat(),
         "total": total,
+        **({"total_without_the_date_limits": any_date} if args.due_from or args.due_to else {}),
         "returned": len(items),
         "total_per_assignee": dict(per_person.most_common()),
         # Without this the model reports past-due items as unfinished.
         "note": "Completion is not tracked: a past due date does not mean the item was late, postponed or not done.",
         "action_items": [{**_action_item(i), **_meeting_ref(i.meeting)} for i in items],
-        **_blocker_mentions(db, user_id, items),
+        **({"outside_these_dates": [{**_action_item(i), **_meeting_ref(i.meeting)} for i in left_out]}
+           if left_out else {}),
+        **_blocker_mentions(db, user_id, items + left_out),
     }
 
 

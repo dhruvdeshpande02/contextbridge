@@ -1,0 +1,547 @@
+{
+  "kind": "agent-handover-agent",
+  "created_at": "20261228-163927",
+  "mode": "agent",
+  "set": "handover",
+  "summary": {
+    "passed": 1.0,
+    "by_kind": {
+      "follow the trail": 1.0,
+      "follow-up": 1.0,
+      "complete list": 1.0
+    },
+    "seconds": 5.814285714285715,
+    "calls": 2.8857142857142857,
+    "tokens_in": 4468.5142857142855,
+    "tokens_out": 174.82857142857142,
+    "cost_per_1000": 0.7751742857142857
+  },
+  "rows": [
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 1,
+      "answer": "Kabir hasn't booked the movers because he is blocked by \"legal clearing the lease.\" Anita is responsible for this task and stated that she will be done by December 30, 2026. The delay was caused because the landlord changed the exit clause, requiring her to start the review again. This information is from the \"Office move\" meeting on November 23, 2026, and the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.5,
+      "calls": 2,
+      "tokens_in": 2976,
+      "tokens_out": 122
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 2,
+      "answer": "Kabir hasn't booked the movers due to a blockage related to legal clearing the lease. Anita is holding this up; she is reviewing the lease because the landlord changed the exit clause, causing a delay. Anita is expected to complete this by December 30, 2026. Kabir plans to book the movers by January 11, 2027, after the legal issues are resolved. This information comes from the \"Office move\" meeting on November 23, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.5,
+      "calls": 2,
+      "tokens_in": 2976,
+      "tokens_out": 125
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 3,
+      "answer": "Kabir hasn't booked the movers because he is blocked by the legal review of the lease. This task is being handled by Anita, who is expected to complete it by December 30, 2026. The delay is due to the landlord changing the exit clause, which required Anita to start her review process again.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2976,
+      "tokens_out": 91
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 4,
+      "answer": "Kabir hasn't booked the movers because he is waiting for legal clearance of the lease. This task is being held up by Anita, who is reviewing the lease due to changes in the exit clause. She expects to be done by December 30, 2026. Once the lease is cleared, Kabir will book the movers by January 11, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 2976,
+      "tokens_out": 102
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 5,
+      "answer": "Kabir hasn't booked the movers because he is waiting for the legal team to clear the lease. This blockage is caused by Anita, who is reviewing the lease. She had to start again due to changes in the exit clause, and she expects to finish this task by December 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})",
+        "search_transcripts({\"query\":\"legal clearing the lease\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.4,
+      "calls": 3,
+      "tokens_in": 5818,
+      "tokens_out": 112
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 1,
+      "answer": "Anita has two action items on her plate:\n\n1. Review the lease, due on December 30, 2026.\n2. Update the visitor policy, due on January 12, 2027.\n\nBoth tasks were discussed in the meeting on November 30.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.4,
+      "calls": 4,
+      "tokens_in": 5852,
+      "tokens_out": 201
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 2,
+      "answer": "Anita has two action items pending:\n\n1. Review the lease - Due by December 30, 2026.\n2. Update the visitor policy - Due by January 12, 2027. \n\nBoth items were discussed in the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.3,
+      "calls": 4,
+      "tokens_in": 5792,
+      "tokens_out": 178
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 3,
+      "answer": "Anita is currently working on two action items:\n\n1. Reviewing the lease, which is due by December 30, 2026. This task is directly related to the legal clearing of the lease.\n2. Updating the visitor policy, which is due by January 12, 2027.\n\nBoth tasks were discussed in the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.7,
+      "calls": 4,
+      "tokens_in": 5802,
+      "tokens_out": 201
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 4,
+      "answer": "Anita has two action items on her plate:\n\n1. Review the lease, which is due on December 30, 2026. This is part of the \"Legal sync\" meeting from November 30, 2026.\n2. Update the visitor policy, which is due on January 12, 2027, also from the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.9,
+      "calls": 4,
+      "tokens_in": 5816,
+      "tokens_out": 211
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 5,
+      "answer": "Anita also has the following tasks on her plate:\n\n1. Review the lease, due by December 30, 2026. This was discussed in the \"Legal sync\" meeting on November 30, 2026.\n2. Update the visitor policy, due by January 12, 2027, also from the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.5,
+      "calls": 4,
+      "tokens_in": 5866,
+      "tokens_out": 233
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 1,
+      "answer": "Farhan's desk setup is late because he is waiting for new cabling to be installed. He needs this from Leena, who is expected to finish the cabling by January 22, 2027. The delay was caused because the contractor double-booked her schedule. Farhan plans to get the desks set up by January 29, 2027, once the cabling is completed. This information comes from the IT planning meeting held on December 7, 2026, and the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3092,
+      "tokens_out": 140
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 2,
+      "answer": "Farhan's desk setup is late because he is waiting for new cabling to be installed. He needs this from Leena, who is responsible for finishing the cabling by January 22, 2027. The delay happened because the contractor double-booked them. Farhan intends to set up the desks by January 29, 2027, once the cabling is completed (from the IT planning meeting on December 7, 2026).",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 3092,
+      "tokens_out": 120
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 3,
+      "answer": "Farhan is currently waiting on new cabling to be installed before he can set up the desks. He needs this from Leena, who is responsible for finishing the cabling by January 22, 2027. The delay is due to the contractor double-booking their work schedule. Farhan has a deadline to set up the desks by January 29, 2027, but can only do so after the cabling is completed. This information is from the IT planning meeting on December 7, 2026, and the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3092,
+      "tokens_out": 147
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 4,
+      "answer": "Farhan needs the completion of new cabling from Leena, which is due by January 22, 2027. The delay occurred because the contractor double-booked the schedule. Farhan cannot set up the desks until the cabling is finished. He plans to set up the desks by January 29, 2027, as stated in the \"IT planning\" meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3092,
+      "tokens_out": 113
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 5,
+      "answer": "Farhan's setup for the desks is late because he is waiting for new cabling to be installed. He needs this from Leena, who is expected to finish the cabling by January 22, 2027. The delay was caused by the contractor double-booking the job.\n\nHe also has another action item to replace the printers by February 5, 2027, which is not blocked by anything. This information comes from the IT planning meeting held on December 7, 2026, and the Facilities meeting held on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":\"2023-12-27\",\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3107,
+      "tokens_out": 149
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 1,
+      "answer": "After finishing the cabling on January 22, 2027, Leena will start on the kitchen fit-out, which is due by February 10, 2027. This was mentioned in the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena January 2027\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.3,
+      "calls": 4,
+      "tokens_in": 6175,
+      "tokens_out": 214
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 2,
+      "answer": "After completing the cabling work on January 22, 2027, Leena will start on the kitchen fit-out, which is due by February 10, 2027. This information comes from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.4,
+      "calls": 4,
+      "tokens_in": 6199,
+      "tokens_out": 225
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 3,
+      "answer": "After finishing the cabling on January 22, 2027, Leena will start on the kitchen fit-out, which is due by February 10, 2027. This information comes from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.7,
+      "calls": 4,
+      "tokens_in": 6129,
+      "tokens_out": 189
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 4,
+      "answer": "After completing the cabling work by January 22, 2027, Leena will start on the kitchen fit-out, which is due by February 10, 2027. This information is from the \"Facilities\" meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.5,
+      "calls": 4,
+      "tokens_in": 6137,
+      "tokens_out": 196
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 5,
+      "answer": "After completing the cabling on January 22, 2027, Leena will start working on the kitchen fit-out, which is due by February 10, 2027. This information comes from the \"Facilities\" meeting held on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.1,
+      "calls": 4,
+      "tokens_in": 6195,
+      "tokens_out": 226
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 1,
+      "answer": "Farhan has two action items to complete:\n\n1. Set up the desks, due by January 29, 2027. This task is currently blocked by the installation of new cabling, which is being handled by Leena.\n2. Replace the printers, due by February 5, 2027. This task is not blocked.\n\nBoth items were mentioned in the \"IT planning\" meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":\"2026-12-27\",\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.6,
+      "calls": 4,
+      "tokens_in": 6450,
+      "tokens_out": 257
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 2,
+      "answer": "Farhan has two action items to complete:\n\n1. Set up the desks, which is due by January 29, 2027. This task is currently blocked by the installation of new cabling, which is expected to be completed by January 22, 2027, due to the contractor's double-booking.\n\n2. Replace the printers, which is due by February 5, 2027. There are no blockers noted for this task. \n\nBoth tasks were discussed in the IT planning meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.1,
+      "calls": 4,
+      "tokens_in": 6380,
+      "tokens_out": 249
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 3,
+      "answer": "Farhan has two action items:\n\n1. Set up the desks, which is due by January 29, 2027, but is blocked by the new cabling being installed.\n2. Replace the printers, which is due by February 5, 2027, and is not currently blocked.\n\nThe information about these tasks comes from the IT planning meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.3,
+      "calls": 4,
+      "tokens_in": 6710,
+      "tokens_out": 238
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 4,
+      "answer": "Farhan has two tasks to complete:\n\n1. **Set up the desks** - Due by January 29, 2027. This task is blocked by the new cabling being installed.\n2. **Replace the printers** - Due by February 5, 2027. There are no blockers mentioned for this task.\n\nBoth tasks were mentioned in the IT planning meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.4,
+      "calls": 4,
+      "tokens_in": 6396,
+      "tokens_out": 230
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 5,
+      "answer": "Farhan has two action items to complete:\n\n1. Set up the desks, due by January 29, 2027. This task is blocked by the installation of new cabling, which is under Leena's responsibility and will be finished by January 22, 2027.\n\n2. Replace the printers, due by February 5, 2027. This task is not currently blocked. \n\nBoth items were discussed in the IT planning meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.0,
+      "calls": 4,
+      "tokens_in": 6402,
+      "tokens_out": 249
+    },
+    {
+      "id": "overdue",
+      "kind": "complete list",
+      "question": "What was due before Christmas 2026?",
+      "try": 1,
+      "answer": "There were no action items due before Christmas 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-01-01\",\"due_to\":\"2026-12-24\"})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2429,
+      "tokens_out": 49
+    },
+    {
+      "id": "overdue",
+      "kind": "complete list",
+      "question": "What was due before Christmas 2026?",
+      "try": 2,
+      "answer": "There were no action items due before Christmas 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-01-01\",\"due_to\":\"2026-12-24\"})"
+      ],
+      "problems": [],
+      "seconds": 2.6,
+      "calls": 2,
+      "tokens_in": 2429,
+      "tokens_out": 49
+    },
+    {
+      "id": "overdue",
+      "kind": "complete list",
+      "question": "What was due before Christmas 2026?",
+      "try": 3,
+      "answer": "There were no action items due before Christmas 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-01-01\",\"due_to\":\"2026-12-24\"})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2429,
+      "tokens_out": 49
+    },
+    {
+      "id": "overdue",
+      "kind": "complete list",
+      "question": "What was due before Christmas 2026?",
+      "try": 4,
+      "answer": "There were no action items due before Christmas 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-01-01\",\"due_to\":\"2026-12-24\"})"
+      ],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 2,
+      "tokens_in": 2429,
+      "tokens_out": 49
+    },
+    {
+      "id": "overdue",
+      "kind": "complete list",
+      "question": "What was due before Christmas 2026?",
+      "try": 5,
+      "answer": "There were no action items due before Christmas 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-01-01\",\"due_to\":\"2026-12-24\"})"
+      ],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 2,
+      "tokens_in": 2429,
+      "tokens_out": 49
+    },
+    {
+      "id": "due-january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 1,
+      "answer": "In January 2027, the following action items are due:\n\n1. **Book the movers**\n   - Assignee: Kabir\n   - Due Date: January 11, 2027\n   - Blocked by: Legal clearing the lease (Anita will finish reviewing the lease by December 30, 2026)\n\n2. **Update the visitor policy**\n   - Assignee: Anita\n   - Due Date: January 12, 2027\n   - Blocked by: None\n\n3. **Finish the cabling**\n   - Assignee: Leena\n   - Due Date: January 22, 2027\n   - Blocked by: None\n\n4. **Set up the desks**\n   - Assignee: Farhan\n   - Due Date: January 29, 2027\n   - Blocked by: New cabling being installed (Leena will finish cabling by January 22, 2027) \n\nThese details are extracted from meetings held on specific dates leading to the due dates.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 3751,
+      "tokens_out": 251
+    },
+    {
+      "id": "due-january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 2,
+      "answer": "In January 2027, the following action items are due:\n\n1. **Book the movers** \n   - Assignee: Kabir \n   - Due Date: January 11 \n   - Blocked by: Legal clearing the lease \n   - Meeting Title: Office move (Meeting Date: November 23, 2026)\n\n2. **Update the visitor policy** \n   - Assignee: Anita \n   - Due Date: January 12 \n   - Blocked by: None \n   - Meeting Title: Legal sync (Meeting Date: November 30, 2026)\n\n3. **Finish the cabling** \n   - Assignee: Leena \n   - Due Date: January 22 \n   - Blocked by: None \n   - Meeting Title: Facilities (Meeting Date: December 14, 2026)\n\n4. **Set up the desks** \n   - Assignee: Farhan \n   - Due Date: January 29 \n   - Blocked by: New cabling being installed \n   - Meeting Title: IT planning (Meeting Date: December 7, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 3751,
+      "tokens_out": 266
+    },
+    {
+      "id": "due-january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 3,
+      "answer": "In January 2027, the following action items are due:\n\n1. **Book the movers**\n   - **Assignee:** Kabir\n   - **Due Date:** January 11, 2027\n   - **Blocked By:** Legal clearing the lease (Anita is reviewing the lease, which should be done by December 30, 2026, due to a change in the exit clause).\n\n2. **Update the visitor policy**\n   - **Assignee:** Anita\n   - **Due Date:** January 12, 2027\n   - **Blocked By:** None\n\n3. **Finish the cabling**\n   - **Assignee:** Leena\n   - **Due Date:** January 22, 2027\n   - **Blocked By:** None\n\n4. **Set up the desks**\n   - **Assignee:** Farhan\n   - **Due Date:** January 29, 2027\n   - **Blocked By:** New cabling being installed (Leena is expected to finish the cabling by January 22, 2027). \n\nThese details were extracted from the meetings on November 23, 2026, November 30, 2026, December 7, 2026, and December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.6,
+      "calls": 2,
+      "tokens_in": 3751,
+      "tokens_out": 300
+    },
+    {
+      "id": "due-january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 4,
+      "answer": "In January 2027, the following tasks are due:\n\n1. **Book the movers**\n   - Assignee: Kabir\n   - Due Date: January 11, 2027\n   - Blocked by: Legal clearing the lease (Anita is expected to finish reviewing the lease by December 30, 2026, as the landlord changed the exit clause).\n\n2. **Update the visitor policy**\n   - Assignee: Anita\n   - Due Date: January 12, 2027\n   - Blocked by: None\n\n3. **Finish the cabling**\n   - Assignee: Leena\n   - Due Date: January 22, 2027\n   - Blocked by: None\n\n4. **Set up the desks**\n   - Assignee: Farhan\n   - Due Date: January 29, 2027\n   - Blocked by: New cabling being installed (Leena expects the cabling to finish by January 22, 2027). \n\nThese details are based on action items from meetings held on November 23, 2026, November 30, 2026, December 7, 2026, and December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.3,
+      "calls": 2,
+      "tokens_in": 3751,
+      "tokens_out": 290
+    },
+    {
+      "id": "due-january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 5,
+      "answer": "In January 2027, the following tasks are due:\n\n1. **Book the movers**  \n   - Assignee: Kabir  \n   - Due Date: January 11  \n   - Blocked by: legal clearing the lease  \n   - Meeting: Office move (November 23, 2026)\n\n2. **Update the visitor policy**  \n   - Assignee: Anita  \n   - Due Date: January 12  \n   - Blocked by: None  \n   - Meeting: Legal sync (November 30, 2026)\n\n3. **Finish the cabling**  \n   - Assignee: Leena  \n   - Due Date: January 22  \n   - Blocked by: None  \n   - Meeting: Facilities (December 14, 2026)\n\n4. **Set up the desks**  \n   - Assignee: Farhan  \n   - Due Date: January 29  \n   - Blocked by: new cabling being installed  \n   - Meeting: IT planning (December 7, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 3751,
+      "tokens_out": 249
+    }
+  ]
+}

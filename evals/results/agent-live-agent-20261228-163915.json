@@ -1,0 +1,327 @@
+{
+  "kind": "agent-live-agent",
+  "created_at": "20261228-163915",
+  "mode": "agent",
+  "set": "live",
+  "summary": {
+    "passed": 1.0,
+    "by_kind": {
+      "follow the trail": 1.0,
+      "follow-up": 1.0
+    },
+    "seconds": 6.58,
+    "calls": 3.4,
+    "tokens_in": 5018.8,
+    "tokens_out": 163.8,
+    "cost_per_1000": 0.8511
+  },
+  "rows": [
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 1,
+      "answer": "Ravi can't publish the pages yet because he is waiting on Sara, who is responsible for finalizing the brand photos. Sara expects to have the photos ready by January 8, 2027. The delay is due to the photographer falling ill, which set them back by a week. This information is from the meeting titled \"Design weekly\" on December 18, 2026. Ravi plans to publish the pages by January 15, 2027, but he cannot start until the photos are ready, as discussed in the \"Website launch\" meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.5,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 149
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 2,
+      "answer": "Ravi cannot publish the pages because he is waiting for Sara to finalize the brand photos. Sara expects to have them ready by January 8, 2027. The delay is due to the photographer falling ill, which caused them to lose a week.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 79
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 3,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos, which she expects to have ready by January 8, 2027. The delay is due to the photographer falling ill, which caused them to lose a week. This information comes from the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.2,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 92
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 4,
+      "answer": "Ravi can't publish the pages because he is waiting on Sara, who is finalizing the brand photos. She expects to have them ready by January 8, 2027. The delay is due to the photographer falling ill, which caused them to lose a week. This information comes from the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 101
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 5,
+      "answer": "Ravi can't publish the pages yet because he is waiting for the brand photos to be ready. Sara has the responsibility for this and has stated that she will have them ready by January 8, 2027. The delay is due to the photographer falling ill, which caused a lost week. This information comes from the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 106
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 6,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos. They are expected to be ready by January 8, 2027. The delay is due to the photographer falling ill, which caused a week-long setback. Ravi's task to publish the pages is due on January 15, 2027, but he cannot start until the photos are ready. This information was discussed during the \"Website launch\" meeting on December 14, 2026, and the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 136
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 7,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos. Sara has indicated that she will have them ready by January 8, 2027. The delay is due to the photographer falling ill, which caused them to lose a week. This information comes from the \"Design weekly\" meeting on December 18, 2026. Ravi cannot publish the pages until the brand photos are ready, which he plans to do by January 15, 2027, ahead of the website launch on January 20, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 135
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 8,
+      "answer": "Ravi can't publish the pages because he is waiting on Sara to finalize the brand photos. She expects to have them ready by January 8, 2027. The delay is due to the photographer falling ill, which caused a week of lost time. This information was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 99
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 9,
+      "answer": "Ravi is waiting for Sara to finalize the brand photos, which she expects to have ready by January 8, 2027. The delay is due to the photographer falling ill, resulting in the loss of a week. Ravi cannot publish the pages until these brand photos are ready, which are necessary for the website launch planned for January 20, 2027. This information comes from the \"Design weekly\" meeting on December 18, 2026, and the \"Website launch\" meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 137
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 10,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos by January 8, 2027. The delay is due to the photographer falling ill, which caused a loss of a week. This information comes from the \"Design weekly\" meeting on December 18, 2026. Ravi plans to publish the pages by January 15, 2027, but cannot start until the photos are ready, as discussed in the \"Website launch\" meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2910,
+      "tokens_out": 127
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 1,
+      "answer": "Sara is currently working on finalizing the brand photos, which is due by January 8, 2027. This task was discussed in the \"Design weekly\" meeting on December 18, 2026. There are no other action items assigned to her at this time.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.3,
+      "calls": 4,
+      "tokens_in": 5725,
+      "tokens_out": 226
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 2,
+      "answer": "Sara is working on finalizing the brand photos, which are due by January 8, 2027. This was discussed in the \"Design weekly\" meeting on December 18, 2026. \n\nAdditionally, there was a mention of concerns about image licenses in the same meeting, although no specific actions regarding that were assigned to her. In the \"Website launch\" meeting on December 14, it was noted that the new website is set to launch on January 20, 2027.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})",
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.7,
+      "calls": 5,
+      "tokens_in": 7395,
+      "tokens_out": 250
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 3,
+      "answer": "Sara is currently working on finalizing the brand photos, which are due by January 8, 2027. This task was discussed during the \"Design weekly\" meeting on December 18, 2026. No other specific tasks or projects were mentioned in the meetings about her work beyond the brand photos.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})",
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":\"2026-12-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 10.2,
+      "calls": 5,
+      "tokens_in": 7346,
+      "tokens_out": 198
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 4,
+      "answer": "Sara is currently working on finalizing the brand photos, which is due on January 8, 2027. This was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 5629,
+      "tokens_out": 164
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 5,
+      "answer": "In the meetings, Sara mentioned that she is working on the brand photos, which she will have ready by January 8, 2027. Additionally, Neha highlighted that nobody owns the image licenses yet, which is a concern.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.9,
+      "calls": 4,
+      "tokens_in": 5610,
+      "tokens_out": 137
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 6,
+      "answer": "In addition to the brand photos, Sara is working on securing the image licenses. There was a concern raised by Neha in the design meeting that nobody has taken ownership of the licenses yet, which could pose a problem. This information comes from the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":\"66d09b48-88c7-47a0-8ce5-0cfd3f4e4b13\"})"
+      ],
+      "problems": [],
+      "seconds": 8.8,
+      "calls": 5,
+      "tokens_in": 7456,
+      "tokens_out": 231
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 7,
+      "answer": "Sara is currently working on finalizing the brand photos, which is due by January 8, 2027. This task was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.4,
+      "calls": 5,
+      "tokens_in": 7533,
+      "tokens_out": 186
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 8,
+      "answer": "The meetings do not mention any other specific tasks that Sara is currently working on aside from the brand photos. The focus in the discussions primarily revolves around the brand photos, which need to be finalized for the website launch.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":\"e99c6bdd-6f11-4d15-9499-188319689801\"})",
+        "search_transcripts({\"query\":\"Sara's tasks\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 12.3,
+      "calls": 6,
+      "tokens_in": 9642,
+      "tokens_out": 268
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 9,
+      "answer": "The meetings do not mention any other specific tasks that Sara is currently working on, apart from finalizing the brand photos. However, there is a concern raised by Neha regarding image licenses, as nobody currently owns them, which is problematic. This was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara is working on\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.3,
+      "calls": 5,
+      "tokens_in": 7545,
+      "tokens_out": 250
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 10,
+      "answer": "Sara is currently working on finalizing the brand photos, which are due by January 8, 2027. She does not have any other action items listed at this time.\n\nThis information was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})",
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.7,
+      "calls": 5,
+      "tokens_in": 7395,
+      "tokens_out": 205
+    }
+  ]
+}

@@ -60,7 +60,7 @@ def _call(data, name, **args):
 
 
 def _actions(data, **overrides):
-    args = {"assignee": None, "due_from": None, "due_to": None, "past_due_only": False, **overrides}
+    args = {"assignee": None, "due_from": None, "due_to": None, **overrides}
     return _call(data, "list_action_items", **args)
 
 
@@ -94,8 +94,19 @@ def test_action_items_are_only_mine_and_soonest_first(data):
 
 def test_action_item_filters(data):
     assert set(_texts(_actions(data, assignee="priya"))) == {"Write docs", "Book venue"}
-    assert _texts(_actions(data, past_due_only=True)) == ["Write docs"]
+    assert _texts(_actions(data, due_to="2026-12-26")) == ["Write docs"]
     assert _texts(_actions(data, due_from="2027-01-01", due_to="2027-01-05")) == ["Fix login"]
+
+
+def test_a_date_limit_does_not_hide_a_persons_other_items(data):
+    data["mine"].action_items.append(ActionItem(text="Call the vendor", assignee="Bob", depends_on="Contract"))
+    data["db"].flush()
+    with patch.object(agent_tools, "embed_texts", return_value=[_vector(0)]):
+        r = _actions(data, assignee="Bob", due_from="2026-12-27")
+    assert "Call the vendor" not in _texts(r)
+    assert "Call the vendor" in [i["text"] for i in r["outside_these_dates"]]
+    assert r["blockers"][0]["blocked_by"] == "Contract"
+    assert "outside_these_dates" not in _actions(data, due_from="2026-12-27")
 
 
 def test_assignee_wildcards_are_taken_literally(data):
@@ -167,7 +178,7 @@ def test_search_scoped_to_another_users_meeting_is_refused_before_embedding(data
     ("get_meeting", '{"meeting_id": "123"}', "meeting_id"),
     ("search_transcripts", '{"query": "  ", "meeting_id": null}', "query"),
     ("list_action_items",
-     '{"assignee": null, "due_from": "next week", "due_to": null, "past_due_only": false}', "due_from"),
+     '{"assignee": null, "due_from": "next week", "due_to": null}', "due_from"),
 ])
 def test_bad_calls_return_an_error(data, name, arguments, expected):
     assert expected in run_tool(data["db"], data["me"], name, arguments)["error"]
@@ -187,7 +198,9 @@ def blocked(data):
     """My "Fix login" waits on the audit, which another of my meetings explains."""
     fix_login = next(a for a in data["mine"].action_items if a.text == "Fix login")
     fix_login.depends_on = "Security audit"
-    _meeting(data["db"], data["user"], "Audit weekly", chunks=[("Meera owns the audit, due Friday.", 0)])
+    _meeting(data["db"], data["user"], "Audit weekly", chunks=[("Meera owns the audit, due Friday.", 0)],
+             actions=[("Finish the security audit", "Meera", date(2027, 1, 1))])
+    data["theirs"].action_items.append(ActionItem(text="Pass the security audit", assignee="Eve"))
     data["db"].flush()
     return data
 
@@ -200,13 +213,26 @@ def _with_blockers(data, name, **args):
 @pytest.mark.parametrize("tool", ["list_action_items", "get_meeting"])
 def test_blocked_items_bring_what_my_other_meetings_say_about_the_blocker(blocked, tool):
     args = ({"meeting_id": str(blocked["mine"].id)} if tool == "get_meeting"
-            else {"assignee": "Bob", "due_from": None, "due_to": None, "past_due_only": False})
+            else {"assignee": "Bob", "due_from": None, "due_to": None})
     result, _ = _with_blockers(blocked, tool, **args)
     [blocker] = result["blockers"]
     assert blocker["blocked_by"] == "Security audit"
+    [task] = blocker["possible_matching_tasks"]   # mine only, with the owner and date
+    assert (task["assignee"], task["due_date"], task["meeting_title"]) == ("Meera", "2027-01-01", "Audit weekly")
     said = [m["text"] for m in blocker["mentions"]]
     assert "Meera owns the audit, due Friday." in said
     assert not any("merger" in t for t in said)   # another user's meeting
+
+
+def test_a_search_that_finds_a_blocked_task_explains_the_blocker(blocked):
+    result, _ = _with_blockers(blocked, "search_transcripts", query="Who fixes the login?", meeting_id=None)
+    assert [t["text"] for t in result["blocked_tasks"]] == ["Fix login"]
+    assert result["blockers"][0]["possible_matching_tasks"][0]["assignee"] == "Meera"
+
+
+def test_a_search_about_something_else_brings_no_blocked_tasks(blocked):
+    result, _ = _with_blockers(blocked, "search_transcripts", query="catering menu", meeting_id=None)
+    assert result["excerpts"] and "blocked_tasks" not in result and "blockers" not in result
 
 
 def test_nothing_is_embedded_when_no_item_is_blocked(data):

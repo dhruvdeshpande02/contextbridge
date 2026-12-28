@@ -76,7 +76,7 @@ def test_stops_after_the_round_limit_with_tools_off_in_the_last_round(model):
     model.replies = [tools(("list_action_items", {}))]
     result = ask()
     assert len(model.sent) == agent.MAX_ROUNDS
-    assert [s["tool_choice"] for s in model.sent] == ["auto"] * (agent.MAX_ROUNDS - 1) + ["none"]
+    assert [s["tool_choice"] for s in model.sent] == ["required"] + ["auto"] * (agent.MAX_ROUNDS - 2) + ["none"]
     assert result.answer
 
 

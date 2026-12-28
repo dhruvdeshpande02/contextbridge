@@ -7,7 +7,7 @@ import { ErrorNote } from "@/components/ui/error-note";
 import { Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-interface Turn { question: string; answer: string; sources: string[]; error?: string; }
+interface Turn { question: string; answer: string; sources: string[]; partial?: boolean; error?: string; }
 
 /** The model writes **bold**; show it as bold instead of asterisks. */
 const withBold = (text: string) =>
@@ -56,6 +56,8 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
       for await (const event of ask(q, history)) {
         if (event.type === "sources") {
           updateLast(t => ({ ...t, sources: event.sources ?? [] }));
+        } else if (event.type === "partial") {
+          updateLast(t => ({ ...t, partial: true }));
         } else if (event.type === "step") {
           setStep(STEP_TEXT[event.tool ?? ""] ?? "");
         } else if (event.type === "token") {
@@ -98,6 +100,9 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
                       </span>
                     ))}
                   </p>
+                )}
+                {t.answer && t.partial && !(last && busy) && (
+                  <p className="mt-3 max-w-[68ch] text-sm text-muted">This is a long meeting, so the answer comes from the parts closest to your question. It may have missed something.</p>
                 )}
                 {t.error && <div className="mt-3"><ErrorNote>{t.error}</ErrorNote></div>}
               </div>

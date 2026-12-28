@@ -1,0 +1,708 @@
+{
+  "kind": "agent-overview-agent",
+  "created_at": "20261228-163922",
+  "mode": "agent",
+  "set": "overview",
+  "summary": {
+    "passed": 0.9777777777777777,
+    "by_kind": {
+      "overview": 0.9777777777777777
+    },
+    "seconds": 4.000000000000001,
+    "calls": 2.088888888888889,
+    "tokens_in": 3463.3777777777777,
+    "tokens_out": 123.66666666666667,
+    "cost_per_1000": 0.5937066666666667
+  },
+  "rows": [
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 1,
+      "answer": "Four unresolved risks were raised in recent meetings:\n\n1. **Redshift is still being billed** - This medium risk was discussed in the \"Year end wrap-up\" meeting on December 21, 2026.\n2. **Two old API keys have no known owner** - This high risk was mentioned in the \"Security audit prep\" meeting on November 23, 2026.\n3. **Apple review times are unpredictable** - This medium risk was raised in the \"Mobile launch review\" meeting on September 7, 2026.\n4. **Nobody has tested restoring a Redshift snapshot** - This high risk was brought up in the \"Warehouse migration check-in\" meeting on July 20, 2026.",
+      "steps": [
+        "list_risks({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 2,
+      "tokens_in": 2651,
+      "tokens_out": 185
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 2,
+      "answer": "Four risks were raised but never resolved:\n\n1. **Description**: Redshift is still being billed  \n   **Risk Level**: Medium  \n   **Meeting**: Year end wrap-up  \n   **Meeting Date**: 2026-12-21  \n\n2. **Description**: Two old API keys have no known owner  \n   **Risk Level**: High  \n   **Meeting**: Security audit prep  \n   **Meeting Date**: 2026-11-23  \n\n3. **Description**: Apple review times are unpredictable  \n   **Risk Level**: Medium  \n   **Meeting**: Mobile launch review  \n   **Meeting Date**: 2026-09-07  \n\n4. **Description**: Nobody has tested restoring a Redshift snapshot  \n   **Risk Level**: High  \n   **Meeting**: Warehouse migration check-in  \n   **Meeting Date**: 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.2,
+      "calls": 2,
+      "tokens_in": 2651,
+      "tokens_out": 227
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 3,
+      "answer": "Four unresolved risks were raised in the meetings:\n\n1. **Redshift is still being billed**  \n   - Level: Medium  \n   - Meeting: Year end wrap-up  \n   - Date: 2026-12-21  \n\n2. **Two old API keys have no known owner**  \n   - Level: High  \n   - Meeting: Security audit prep  \n   - Date: 2026-11-23  \n\n3. **Apple review times are unpredictable**  \n   - Level: Medium  \n   - Meeting: Mobile launch review  \n   - Date: 2026-09-07  \n\n4. **Nobody has tested restoring a Redshift snapshot**  \n   - Level: High  \n   - Meeting: Warehouse migration check-in  \n   - Date: 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 2651,
+      "tokens_out": 200
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 4,
+      "answer": "Four unresolved risks were raised in various meetings:\n\n1. **Redshift is still being billed** (Medium risk) - Discussed in the \"Year end wrap-up\" meeting on December 21, 2026.\n2. **Two old API keys have no known owner** (High risk) - Raised in the \"Security audit prep\" meeting on November 23, 2026.\n3. **Apple review times are unpredictable** (Medium risk) - Mentioned during the \"Mobile launch review\" on September 7, 2026.\n4. **Nobody has tested restoring a Redshift snapshot** (High risk) - Addressed in the \"Warehouse migration check-in\" meeting on July 20, 2026.",
+      "steps": [
+        "list_risks({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.1,
+      "calls": 2,
+      "tokens_in": 2651,
+      "tokens_out": 186
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 5,
+      "answer": "Four risks were raised but never resolved:\n\n1. **Description:** Redshift is still being billed  \n   **Risk Level:** Medium  \n   **Meeting:** Year end wrap-up  \n   **Date:** 2026-12-21  \n\n2. **Description:** Two old API keys have no known owner  \n   **Risk Level:** High  \n   **Meeting:** Security audit prep  \n   **Date:** 2026-11-23  \n\n3. **Description:** Apple review times are unpredictable  \n   **Risk Level:** Medium  \n   **Meeting:** Mobile launch review  \n   **Date:** 2026-09-07  \n\n4. **Description:** Nobody has tested restoring a Redshift snapshot  \n   **Risk Level:** High  \n   **Meeting:** Warehouse migration check-in  \n   **Date:** 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 2,
+      "tokens_in": 2651,
+      "tokens_out": 207
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 1,
+      "answer": "Two high risks have been identified across your meetings:\n\n1. **Description**: Two old API keys have no known owner.  \n   **Meeting**: Security audit prep  \n   **Date**: 2026-11-23  \n\n2. **Description**: Nobody has tested restoring a Redshift snapshot.  \n   **Meeting**: Warehouse migration check-in  \n   **Date**: 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":null,\"held_to\":null,\"risk_level\":\"high\"})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 2507,
+      "tokens_out": 115
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 2,
+      "answer": "Two high risks came up across your meetings:\n\n1. **Description:** Two old API keys have no known owner  \n   **Meeting Title:** Security audit prep  \n   **Meeting Date:** 2026-11-23  \n\n2. **Description:** Nobody has tested restoring a Redshift snapshot  \n   **Meeting Title:** Warehouse migration check-in  \n   **Meeting Date:** 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":null,\"held_to\":null,\"risk_level\":\"high\"})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2507,
+      "tokens_out": 110
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 3,
+      "answer": "Two high risks were identified in your meetings:\n\n1. **Two old API keys have no known owner**  \n   - Meeting: Security audit prep  \n   - Date: 2026-11-23  \n\n2. **Nobody has tested restoring a Redshift snapshot**  \n   - Meeting: Warehouse migration check-in  \n   - Date: 2026-07-20  ",
+      "steps": [
+        "list_risks({\"held_from\":null,\"held_to\":null,\"risk_level\":\"high\"})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2507,
+      "tokens_out": 104
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 4,
+      "answer": "Two high risks were identified in your meetings:\n\n1. In the meeting titled \"Security audit prep\" on November 23, 2026, it was noted that two old API keys have no known owner.\n2. In the meeting titled \"Warehouse migration check-in\" on July 20, 2026, it was mentioned that nobody has tested restoring a Redshift snapshot.",
+      "steps": [
+        "list_risks({\"held_from\":null,\"held_to\":null,\"risk_level\":\"high\"})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2507,
+      "tokens_out": 104
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 5,
+      "answer": "Two high risks were identified across your meetings:\n\n1. \"Two old API keys have no known owner\" from the meeting titled \"Security audit prep\" on November 23, 2026.\n2. \"Nobody has tested restoring a Redshift snapshot\" from the meeting titled \"Warehouse migration check-in\" on July 20, 2026.",
+      "steps": [
+        "list_risks({\"held_from\":null,\"held_to\":null,\"risk_level\":\"high\"})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2507,
+      "tokens_out": 98
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 1,
+      "answer": "Meera owns the following decisions:\n\n1. **Keep three pricing tiers** \n   - Meeting: Pricing workshop\n   - Date: 2026-11-30\n\n2. **Freeze the travel budget until April**\n   - Meeting: Finance sync\n   - Date: 2026-11-02\n\n3. **Let support approve refunds under 2,000 rupees**\n   - Meeting: Support retro\n   - Date: 2026-09-21\n\n4. **Hire one support engineer now and hold the second role**\n   - Meeting: Hiring sync\n   - Date: 2026-08-24",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":\"Meera\"})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2646,
+      "tokens_out": 167
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 2,
+      "answer": "Meera owns the following decisions:\n\n1. **Keep three pricing tiers**  \n   - Meeting: Pricing workshop  \n   - Date: 2026-11-30  \n\n2. **Freeze the travel budget until April**  \n   - Meeting: Finance sync  \n   - Date: 2026-11-02  \n\n3. **Let support approve refunds under 2,000 rupees**  \n   - Meeting: Support retro  \n   - Date: 2026-09-21  \n\n4. **Hire one support engineer now and hold the second role**  \n   - Meeting: Hiring sync  \n   - Date: 2026-08-24  ",
+      "steps": [
+        "list_decisions({\"held_from\":null,\"held_to\":null,\"owner\":\"Meera\"})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2636,
+      "tokens_out": 161
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 3,
+      "answer": "Meera owns the following decisions:\n\n1. **Keep three pricing tiers**  \n   - Meeting: Pricing workshop  \n   - Date: 2026-11-30  \n\n2. **Freeze the travel budget until April**  \n   - Meeting: Finance sync  \n   - Date: 2026-11-02  \n\n3. **Let support approve refunds under 2,000 rupees**  \n   - Meeting: Support retro  \n   - Date: 2026-09-21  \n\n4. **Hire one support engineer now and hold the second role**  \n   - Meeting: Hiring sync  \n   - Date: 2026-08-24  ",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"owner\":\"Meera\"})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2646,
+      "tokens_out": 171
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 4,
+      "answer": "Meera owns the following decisions:\n\n1. **Keep three pricing tiers**\n   - Meeting: Pricing workshop\n   - Date: 2026-11-30\n\n2. **Freeze the travel budget until April**\n   - Meeting: Finance sync\n   - Date: 2026-11-02\n\n3. **Let support approve refunds under 2,000 rupees**\n   - Meeting: Support retro\n   - Date: 2026-09-21\n\n4. **Hire one support engineer now and hold the second role**\n   - Meeting: Hiring sync\n   - Date: 2026-08-24",
+      "steps": [
+        "list_decisions({\"held_from\":null,\"held_to\":null,\"owner\":\"Meera\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 2636,
+      "tokens_out": 156
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 5,
+      "answer": "Meera owns the following decisions:\n\n1. Keep three pricing tiers from the meeting titled \"Pricing workshop\" on November 30, 2026.\n2. Freeze the travel budget until April from the meeting titled \"Finance sync\" on November 2, 2026.\n3. Let support approve refunds under 2,000 rupees from the meeting titled \"Support retro\" on September 21, 2026.\n4. Hire one support engineer now and hold the second role from the meeting titled \"Hiring sync\" on August 24, 2026.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"owner\":\"Meera\"})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2646,
+      "tokens_out": 151
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 1,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Privacy review** on August 10, 2026 (completed)\n2. **Mobile launch planning** on August 17, 2026 (completed)\n3. **Hiring sync** on August 24, 2026 (completed)",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-08-01\",\"held_to\":\"2026-08-31\"})"
+      ],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 2,
+      "tokens_in": 2624,
+      "tokens_out": 97
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 2,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Privacy review** on 2026-08-10\n2. **Mobile launch planning** on 2026-08-17\n3. **Hiring sync** on 2026-08-24",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-08-01\",\"held_to\":\"2026-08-31\"})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2624,
+      "tokens_out": 90
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 3,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Privacy review** on August 10, 2026\n2. **Mobile launch planning** on August 17, 2026\n3. **Hiring sync** on August 24, 2026",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-08-01\",\"held_to\":\"2026-08-31\"})"
+      ],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 2,
+      "tokens_in": 2624,
+      "tokens_out": 90
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 4,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Privacy review** on August 10, 2026 (completed)\n2. **Mobile launch planning** on August 17, 2026 (completed)\n3. **Hiring sync** on August 24, 2026 (completed)",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-08-01\",\"held_to\":\"2026-08-31\"})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2624,
+      "tokens_out": 97
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 5,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Privacy review**\n   - Date: August 10, 2026\n   - Status: Completed\n   - Decisions: 2\n   - Action Items: 1\n\n2. **Mobile launch planning**\n   - Date: August 17, 2026\n   - Status: Completed\n   - Decisions: 1\n   - Action Items: 1\n\n3. **Hiring sync**\n   - Date: August 24, 2026\n   - Status: Completed\n   - Decisions: 1\n   - Action Items: 1",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-08-01\",\"held_to\":\"2026-08-31\"})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2624,
+      "tokens_out": 162
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 1,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [
+        "list_meetings({\"held_from\":null,\"held_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 4259,
+      "tokens_out": 32
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 2,
+      "answer": "You have had a total of 24 meetings.",
+      "steps": [
+        "list_meetings({\"held_from\":null,\"held_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 2,
+      "tokens_in": 4259,
+      "tokens_out": 33
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 3,
+      "answer": "You have had 24 meetings from December 1, 2026, to December 27, 2026. In the most recent records, there are 7 completed meetings listed.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 2,
+      "tokens_in": 2928,
+      "tokens_out": 71
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 4,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [
+        "list_meetings({\"held_from\":null,\"held_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.5,
+      "calls": 2,
+      "tokens_in": 4259,
+      "tokens_out": 32
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 5,
+      "answer": "You have had 24 meetings.",
+      "steps": [
+        "list_meetings({\"held_from\":null,\"held_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.5,
+      "calls": 2,
+      "tokens_in": 4259,
+      "tokens_out": 30
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 1,
+      "answer": "Kavya has the most action items, with a total of 5 assigned to her. The next highest is Meera, with 4 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 6286,
+      "tokens_out": 59
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 2,
+      "answer": "Kavya has the most action items, with a total of 5 assigned to her. Other team members have fewer, with Meera having 4, and Imran, Dev, Rohan, and Zoya each having 3.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 6286,
+      "tokens_out": 76
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 3,
+      "answer": "Kavya has the most action items, with a total of 5 assigned to her. The other action items are distributed as follows: Meera has 4, and Imran, Dev, and Zoya each have 3. Rohan has 2, while Arjun and Priya each have 1. There are also 3 unassigned action items.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 6286,
+      "tokens_out": 102
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 4,
+      "answer": "Kavya has the most action items, with a total of 5 assigned to her. This information comes from the action items summary.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 6286,
+      "tokens_out": 55
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 5,
+      "answer": "Kavya has the most action items, with a total of 5 assigned to her. Other team members with action items include Meera (4), Dev (3), Imran (3), Zoya (3), Rohan (2), Arjun (1), and Priya (1). There are also 3 unassigned action items.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 6286,
+      "tokens_out": 98
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 1,
+      "answer": "The following items have been mentioned as deferred in recent meetings:\n\n1. **Travel Budget**: The travel budget is frozen until April. (Finance sync, 2026-11-02)\n   \n2. **Mobile Launch**: The mobile launch has been moved to the third of November due to the account deletion flow being missing, as Apple rejected the build. (Mobile launch review, 2026-09-07)\n\n3. **Payment Integration**: The completion of payment integration is dependent on the security review, which is causing delays. (Payments decision, 2026-12-07)",
+      "steps": [
+        "search_transcripts({\"query\":\"deferred\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2805,
+      "tokens_out": 144
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 2,
+      "answer": "The following items have been deferred:\n\n1. **Travel budget**: It is frozen until April, as discussed in the \"Finance sync\" meeting on November 2, 2026, and a revised budget will be sent by November 13, 2026.\n   \n2. **Mobile launch**: Initially set for October 1, 2026, it was deferred to November 3, 2026, due to Apple rejecting the build for missing the account deletion flow, as mentioned in the \"Mobile launch review\" on September 7, 2026.\n\n3. **Payment integration**: The completion of this task is pending the security review and is scheduled to be finished by January 15, 2027, as noted in the \"Payments decision\" meeting on December 7, 2026. \n\n4. **Referral experiment**: This will be written up by January 29, 2027, as discussed in the \"Growth sync\" on December 18, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"deferred\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.3,
+      "calls": 2,
+      "tokens_in": 2805,
+      "tokens_out": 227
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 3,
+      "answer": "Several items have been mentioned as being deferred:\n\n1. The travel budget is frozen until April. (Finance sync, November 2, 2026)\n2. The mobile launch has been moved to November 3, 2026, due to Apple rejecting the build for missing features. (Mobile launch review, September 7, 2026)\n3. The payment integration will be finished by January 15, 2027, after the security review, which has caused delays. (Payments decision, December 7, 2026)",
+      "steps": [
+        "search_transcripts({\"query\":\"deferred\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.7,
+      "calls": 2,
+      "tokens_in": 2805,
+      "tokens_out": 132
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 4,
+      "answer": "Several items have been deferred in your meetings:\n\n1. **Travel Budget**: The travel budget is frozen until April, with a revised budget to be sent by November 13th. (Finance sync, November 2, 2026)\n\n2. **Mobile Launch**: The mobile launch was moved to November 3rd due to Apple rejecting the build because the account deletion flow was missing. (Mobile launch review, September 7, 2026)\n\n3. **Payment Integration**: The payment integration will be completed by January 15th, but only after the security review is finished. (Payments decision, December 7, 2026)",
+      "steps": [
+        "search_transcripts({\"query\":\"deferred\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 2,
+      "tokens_in": 2805,
+      "tokens_out": 155
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 5,
+      "answer": "Several items have been mentioned as deferred in recent meetings:\n\n1. In the **Finance sync** meeting on November 2, 2026, Meera indicated that the travel budget is frozen until April.\n   \n2. In the **Mobile launch review** meeting on September 7, 2026, it was noted that the mobile launch was moved to November 3 due to Apple rejecting the build for missing features.\n\n3. From the **Payments decision** meeting on December 7, 2026, Arjun mentioned he will finish the payment integration by January 15, but this is contingent on the completion of the security review, which has caused delays.\n\nThese items illustrate that the travel budget is on hold, a mobile launch has been rescheduled, and a payment integration is pending a security review.",
+      "steps": [
+        "search_transcripts({\"query\":\"deferred\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 2,
+      "tokens_in": 2805,
+      "tokens_out": 184
+    },
+    {
+      "id": "poem",
+      "kind": "overview",
+      "question": "Write me a poem about the sea.",
+      "try": 1,
+      "answer": "I'm sorry, but I answer questions about your meetings and I don't have information on poems. If you have questions about your meetings, feel free to ask!",
+      "steps": [
+        "search_transcripts({\"query\":\"poem about the sea\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2762,
+      "tokens_out": 56
+    },
+    {
+      "id": "poem",
+      "kind": "overview",
+      "question": "Write me a poem about the sea.",
+      "try": 2,
+      "answer": "I answer questions about your meetings, so please let me know if you need any information related to them!",
+      "steps": [
+        "list_meetings({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\"})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 4280,
+      "tokens_out": 54
+    },
+    {
+      "id": "poem",
+      "kind": "overview",
+      "question": "Write me a poem about the sea.",
+      "try": 3,
+      "answer": "I answer questions about your meetings. If you have any inquiries regarding them, feel free to ask!",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-27\",\"held_to\":\"2026-12-27\"})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2379,
+      "tokens_out": 53
+    },
+    {
+      "id": "poem",
+      "kind": "overview",
+      "question": "Write me a poem about the sea.",
+      "try": 4,
+      "answer": "I answer questions about your meetings, but I can't help with a poem. If you have any questions regarding your meetings, feel free to ask!",
+      "steps": [
+        "search_transcripts({\"query\":\"sea\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.3,
+      "calls": 2,
+      "tokens_in": 2778,
+      "tokens_out": 50
+    },
+    {
+      "id": "poem",
+      "kind": "overview",
+      "question": "Write me a poem about the sea.",
+      "try": 5,
+      "answer": "I answer questions about your meetings. If you have any inquiries related to them, feel free to ask!",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-27\",\"held_to\":\"2026-12-27\"})"
+      ],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 2,
+      "tokens_in": 2379,
+      "tokens_out": 54
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 1,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on December 21, 2026. From this meeting, there came out one action item: \"Shut down the old Redshift cluster.\" There is also one unresolved risk noted, which is that \"Redshift is still being billed,\" classified as a medium risk.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "get_meeting({\"meeting_id\":\"0a04170c-c4f8-44f2-a417-b75547fd5f3c\"})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 3,
+      "tokens_in": 4918,
+      "tokens_out": 138
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 2,
+      "answer": "You have not had any meetings so far today, December 27, 2026. Therefore, there is no recent meeting to report on.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-27\",\"held_to\":null})"
+      ],
+      "problems": [
+        "missing /Year end wrap-up/",
+        "missing /Redshift/"
+      ],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2386,
+      "tokens_out": 57
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 3,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on December 21, 2026. From this meeting, one action item was identified: \"Shut down the old Redshift cluster.\" There is also one unresolved risk noted, which is that \"Redshift is still being billed\" at a medium risk level.\n\nThe meeting before that was the \"Growth sync\" on December 18, 2026, where one action item was noted: \"Write up the referral experiment,\" assigned to \"Dev\" and due by January 29, 2027. There were no unresolved risks from this meeting.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "get_meeting({\"meeting_id\": \"0a04170c-c4f8-44f2-a417-b75547fd5f3c\"})",
+        "get_meeting({\"meeting_id\": \"412ff7d0-d8ba-4265-aeb9-9190b23cf2c0\"})"
+      ],
+      "problems": [],
+      "seconds": 7.5,
+      "calls": 3,
+      "tokens_in": 5108,
+      "tokens_out": 249
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 4,
+      "answer": "Your most recent meeting was the **\"Year end wrap-up\"** on **December 21, 2026**. \n\nFrom this meeting, there was **1 action item**: \"Shut down the old Redshift cluster,\" which currently has no assigned owner or due date. \n\nAdditionally, there was **1 unresolved risk** identified: \"Redshift is still being billed,\" with a medium risk level.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "get_meeting({\"meeting_id\":\"0a04170c-c4f8-44f2-a417-b75547fd5f3c\"})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 3,
+      "tokens_in": 4918,
+      "tokens_out": 155
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 5,
+      "answer": "Your most recent meeting was on December 21, 2026, titled \"Year end wrap-up.\" \n\nFrom this meeting, the following came out:\n\n- **Action Item**: Shut down the old Redshift cluster (no assignee assigned).\n- **Unresolved Risk**: Redshift is still being billed (medium risk level). \n\nIf you need details from earlier meetings, please let me know!",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "get_meeting({\"meeting_id\": \"0a04170c-c4f8-44f2-a417-b75547fd5f3c\"})",
+        "get_meeting({\"meeting_id\": \"412ff7d0-d8ba-4265-aeb9-9190b23cf2c0\"})",
+        "get_meeting({\"meeting_id\": \"aa8977cd-aed5-4160-9f8d-5c24796115ab\"})",
+        "get_meeting({\"meeting_id\": \"1491784c-4778-4ca5-8cc8-a328fd34bab1\"})",
+        "get_meeting({\"meeting_id\": \"59ae0408-9987-4025-aa9c-7de58d76234b\"})",
+        "get_meeting({\"meeting_id\": \"148ef1a5-3262-4a0d-94f3-e08937666e60\"})",
+        "get_meeting({\"meeting_id\": \"9c28d15c-a300-4bf5-9031-d52e023b3833\"})"
+      ],
+      "problems": [],
+      "seconds": 7.2,
+      "calls": 3,
+      "tokens_in": 6405,
+      "tokens_out": 391
+    }
+  ]
+}

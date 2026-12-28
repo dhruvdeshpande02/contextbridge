@@ -1,0 +1,631 @@
+{
+  "kind": "agent-trail-agent",
+  "created_at": "20261228-164030",
+  "mode": "agent",
+  "set": "trail",
+  "summary": {
+    "passed": 0.95,
+    "by_kind": {
+      "follow the trail": 0.9166666666666666,
+      "complete list": 1.0,
+      "simple": 1.0
+    },
+    "seconds": 4.115,
+    "calls": 2.125,
+    "tokens_in": 3581.075,
+    "tokens_out": 109.675,
+    "cost_per_1000": 0.6029662499999999
+  },
+  "rows": [
+    {
+      "id": "tara-speakers",
+      "kind": "follow the trail",
+      "question": "Tara can't announce the speakers yet. Who is she waiting on, and what date did they give?",
+      "try": 1,
+      "answer": "Tara is waiting on Joseph to provide the speaker contracts. He stated that he would have all the contracts back by the thirteenth of November, but there was a delay due to two authors wanting the recording rights clause removed.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara can't announce the speakers yet\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.2,
+      "calls": 2,
+      "tokens_in": 3867,
+      "tokens_out": 73
+    },
+    {
+      "id": "tara-speakers",
+      "kind": "follow the trail",
+      "question": "Tara can't announce the speakers yet. Who is she waiting on, and what date did they give?",
+      "try": 2,
+      "answer": "Tara is waiting on Joseph to finalize the speaker contracts. He mentioned he would have all the contracts back by the thirteenth of November. This delay is caused by two authors wanting the recording rights clause removed. This information comes from the \"Legal catch-up\" meeting on October 5, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara can't announce the speakers\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 3866,
+      "tokens_out": 89
+    },
+    {
+      "id": "tara-speakers",
+      "kind": "follow the trail",
+      "question": "Tara can't announce the speakers yet. Who is she waiting on, and what date did they give?",
+      "try": 3,
+      "answer": "Tara is waiting on Joseph to finalize the speaker contracts. He mentioned he would have all the contracts back by November 13, 2026. This information comes from the \"Legal catch-up\" meeting on October 5, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara can't announce the speakers\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.4,
+      "calls": 2,
+      "tokens_in": 3866,
+      "tokens_out": 76
+    },
+    {
+      "id": "tara-speakers",
+      "kind": "follow the trail",
+      "question": "Tara can't announce the speakers yet. Who is she waiting on, and what date did they give?",
+      "try": 4,
+      "answer": "Tara is waiting on Joseph to finalize the speaker contracts. He mentioned that he would have all the contracts back by the thirteenth of November. This was discussed in the meeting titled \"Legal catch-up\" on October 5, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara can't announce the speakers\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 3866,
+      "tokens_out": 77
+    },
+    {
+      "id": "speakers-why",
+      "kind": "follow the trail",
+      "question": "What is slowing down the thing Tara needs before she can announce the speakers?",
+      "try": 1,
+      "answer": "Tara is unable to announce the speakers due to delays with the speaker contracts. The contracts are currently with Joseph, who is responsible for getting them signed. The reason for the delay is that two authors want to remove the recording rights clause. Joseph expects to have all the contracts back by November 13, 2026.\n\nAdditionally, she is also waiting on final sponsor logos, which currently have no assigned owner for collection. This is related to her task of printing the banners, which is due by January 18, 2027. However, without the sponsor logos, she cannot proceed with that either.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.7,
+      "calls": 2,
+      "tokens_in": 3454,
+      "tokens_out": 150
+    },
+    {
+      "id": "speakers-why",
+      "kind": "follow the trail",
+      "question": "What is slowing down the thing Tara needs before she can announce the speakers?",
+      "try": 2,
+      "answer": "Tara is facing two blockers before she can announce the speakers.\n\n1. **Speaker contracts**:\n   - **Owner**: Joseph\n   - **Expected completion**: By November 13, 2026\n   - **Cause for delay**: Two authors want the recording rights clause removed, which is holding up the process. (From the \"Legal catch-up\" meeting on October 5, 2026).\n\n2. **Final sponsor logos**:\n   - **Owner**: No one; it has not been assigned to anyone yet.\n   - **Expected resolution**: Not specified; they need ownership clarified in future discussions.\n   - **Cause for delay**: The logos have no assigned owner, which was identified during the \"Marketing weekly\" meeting on November 23, 2026.\n\nThese two factors are what's slowing down Tara's ability to announce the speakers.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})",
+        "search_transcripts({\"query\": \"Get the speaker contracts signed\", \"meeting_id\": \"29533c49-cac8-4624-bf01-d679269ba1b4\"})",
+        "search_transcripts({\"query\": \"Collect the final sponsor logos\", \"meeting_id\": \"348b634c-8ca6-43bd-9be5-52db13f5c7d7\"})"
+      ],
+      "problems": [],
+      "seconds": 10.3,
+      "calls": 3,
+      "tokens_in": 7824,
+      "tokens_out": 314
+    },
+    {
+      "id": "speakers-why",
+      "kind": "follow the trail",
+      "question": "What is slowing down the thing Tara needs before she can announce the speakers?",
+      "try": 3,
+      "answer": "Tara's ability to announce the speakers is slowed down by the following:\n\n1. **Speaker contracts**: Joseph has the speaker contracts, which are delayed because two authors want the recording rights clause removed. Joseph expects to have all the contracts back by November 13, 2026 (as mentioned in the \"Legal catch-up\" meeting on October 5, 2026).\n\n2. **Final sponsor logos**: These logos are needed before Tara can print the banners. Currently, it is unclear who is responsible for collecting the final sponsor logos, as mentioned in the \"Marketing weekly\" meeting on November 23, 2026. \n\nBoth of these issues are blocking her from making the announcements.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 3454,
+      "tokens_out": 170
+    },
+    {
+      "id": "speakers-why",
+      "kind": "follow the trail",
+      "question": "What is slowing down the thing Tara needs before she can announce the speakers?",
+      "try": 4,
+      "answer": "Tara needs the final sponsor logos and the signed speaker contracts before she can announce the speakers.\n\n1. **Final sponsor logos**: This is being handled by no one specifically, as noted in the *Marketing weekly* meeting on November 23, where it was mentioned that \"the logos have no owner.\" There isn't an estimated date for when this will be ready.\n   \n2. **Speaker contracts**: Joseph has these, and they are delayed because two authors want the recording rights clause removed, as discussed in the *Legal catch-up* meeting on October 5. He stated that he would have all the contracts back by November 13.\n\nBoth delays are impacting Tara's ability to proceed with the announcements.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":\"2026-12-27\",\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 3476,
+      "tokens_out": 176
+    },
+    {
+      "id": "seating-next",
+      "kind": "follow the trail",
+      "question": "Lakshmi's seating plan depends on someone else's work. Whose, and when is that work due?",
+      "try": 1,
+      "answer": "Lakshmi's seating plan depends on Vikram's work on the stage design. Vikram is responsible for finishing the stage design, which was due on November 23, 2026. The delay in completing it is because he cannot draw it until the lighting rig is chosen, which Neha is handling.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Lakshmi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2957,
+      "tokens_out": 90
+    },
+    {
+      "id": "seating-next",
+      "kind": "follow the trail",
+      "question": "Lakshmi's seating plan depends on someone else's work. Whose, and when is that work due?",
+      "try": 2,
+      "answer": "Lakshmi's seating plan depends on the completion of the stage design, which is handled by Vikram. The stage design was due on November 23, 2026, but it was delayed because Vikram stated that he needed the lighting rig to be chosen before he could complete the design. As of now, there is no updated status on when the stage design will be completed. \n\nThis information was discussed in the following meetings:\n- **Creative review** on October 19, 2026\n- **Venue walk-through** on October 12, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":\"Lakshmi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2957,
+      "tokens_out": 143
+    },
+    {
+      "id": "seating-next",
+      "kind": "follow the trail",
+      "question": "Lakshmi's seating plan depends on someone else's work. Whose, and when is that work due?",
+      "try": 3,
+      "answer": "Lakshmi's seating plan depends on Vikram's work, specifically the stage design, which was due on November 23, 2026. The delay is because Vikram cannot complete the stage design until the lighting rig is chosen. Neha mentioned she's selecting the lighting rig, and she expected to finalize it by November 16, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Lakshmi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2957,
+      "tokens_out": 99
+    },
+    {
+      "id": "seating-next",
+      "kind": "follow the trail",
+      "question": "Lakshmi's seating plan depends on someone else's work. Whose, and when is that work due?",
+      "try": 4,
+      "answer": "Lakshmi's seating plan depends on Vikram's work on the stage design. Vikram is expected to finish the stage design by November 23, 2026. The delay is due to needing to finalize the lighting rig first, as mentioned in the Creative Review meeting on October 19, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Lakshmi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.2,
+      "calls": 2,
+      "tokens_in": 2957,
+      "tokens_out": 91
+    },
+    {
+      "id": "seating-root",
+      "kind": "follow the trail",
+      "question": "The seating plan is stuck behind the stage design. What is the stage design itself stuck behind, who has that, and why is it delayed?",
+      "try": 1,
+      "answer": "The stage design is stuck behind the choice of the lighting rig. Neha has the task of choosing the lighting rig, which she aims to complete by November 16, 2026. The delay is caused by her needing to start over after the first supplier went bust.",
+      "steps": [
+        "search_transcripts({\"query\":\"stage design\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 3870,
+      "tokens_out": 77
+    },
+    {
+      "id": "seating-root",
+      "kind": "follow the trail",
+      "question": "The seating plan is stuck behind the stage design. What is the stage design itself stuck behind, who has that, and why is it delayed?",
+      "try": 2,
+      "answer": "The stage design is stuck behind the choice of the lighting rig. Neha has the task of choosing the lighting rig, which was delayed because the first supplier went bust. She plans to complete this task by November 16, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"stage design\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 3870,
+      "tokens_out": 71
+    },
+    {
+      "id": "seating-root",
+      "kind": "follow the trail",
+      "question": "The seating plan is stuck behind the stage design. What is the stage design itself stuck behind, who has that, and why is it delayed?",
+      "try": 3,
+      "answer": "The stage design is currently stuck behind the choice of lighting rig. Neha is responsible for choosing the lighting rig, and it is delayed because the first supplier went bust, requiring her to start over. She expects to make a choice by November 16, 2026. This information comes from the \"Production call\" meeting on November 2, 2026, and the \"Creative review\" meeting on October 19, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"stage design\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 3870,
+      "tokens_out": 112
+    },
+    {
+      "id": "seating-root",
+      "kind": "follow the trail",
+      "question": "The seating plan is stuck behind the stage design. What is the stage design itself stuck behind, who has that, and why is it delayed?",
+      "try": 4,
+      "answer": "The stage design is currently stuck because it depends on the choice of the lighting rig. Vikram is in charge of the stage design and cannot proceed with it until the lighting rig is selected. Neha is responsible for choosing the lighting rig, but she faced delays as the first supplier went bust, and she is starting over. Neha expects to finalize the lighting rig by November 16, 2026. This delay has caused a hold-up in finalizing the stage design, which was due on November 23, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"stage design\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 3870,
+      "tokens_out": 130
+    },
+    {
+      "id": "banners",
+      "kind": "follow the trail",
+      "question": "Who is getting Tara what she needs to print the banners?",
+      "try": 1,
+      "answer": "Tara is waiting for the final sponsor logos to print the banners by January 18, 2027. There isn't a specific owner for collecting these logos yet, as mentioned in the \"Marketing weekly\" meeting on November 23, 2026, where Ishaan stated they should sort out the logos next time.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara needs to print the banners\",\"meeting_id\":null})"
+      ],
+      "problems": [
+        "missing /no ?(?:body|[- ]one)|not (?:been |yet )*(?:assigned|clear|specified)|unassigned|no (?:assigned |clear )?owner|not (?:currently )?have an (?:assigned )?owner|n['’]t (?:been )?(?:assigned|have an owner)|without an owner/"
+      ],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3833,
+      "tokens_out": 91
+    },
+    {
+      "id": "banners",
+      "kind": "follow the trail",
+      "question": "Who is getting Tara what she needs to print the banners?",
+      "try": 2,
+      "answer": "Tara is waiting for the final sponsor logos in order to print the banners. There are no current owners for the logo collection tasks, as it was noted in the Marketing weekly meeting on November 23, 2026, where Tara asked if anyone had requested the logos, and Joseph indicated he had not. Ishaan then stated that the logos have no owner and suggested sorting that out in the next meeting. \n\nRegarding the timeline, Tara plans to print the banners by January 18, 2027, contingent on receiving these logos.",
+      "steps": [
+        "search_transcripts({\"query\":\"getting Tara what she needs to print the banners\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 3830,
+      "tokens_out": 137
+    },
+    {
+      "id": "banners",
+      "kind": "follow the trail",
+      "question": "Who is getting Tara what she needs to print the banners?",
+      "try": 3,
+      "answer": "Tara is waiting for the final sponsor logos to print the banners by January 18, 2027. The responsibility for collecting these logos currently has no assigned owner, as mentioned by Ishaan in the Marketing Weekly meeting on November 23, 2026, where he noted that nobody had taken ownership of that task.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara needs to print the banners\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 3833,
+      "tokens_out": 92
+    },
+    {
+      "id": "banners",
+      "kind": "follow the trail",
+      "question": "Who is getting Tara what she needs to print the banners?",
+      "try": 4,
+      "answer": "Tara needs the final sponsor logos to print the banners. This task is currently owned by no one, as noted in the \"Marketing weekly\" meeting on November 23, 2026, where Tara asked if anyone had requested the logos and Joseph confirmed that he had not. Ishaan suggested sorting it out in the next meeting. \n\nIshaan is responsible for ensuring Tara gets the logos, but it's unclear when this will be resolved. The delay is due to no one currently owning the task of collecting the final sponsor logos.",
+      "steps": [
+        "search_transcripts({\"query\":\"Tara print banners\",\"meeting_id\":null})"
+      ],
+      "problems": [
+        "should not mention /(?:Joseph|Ishaan|Neha|Vikram|Lakshmi) (?:is|will be) (?:getting|collecting|providing|responsible|handling)/"
+      ],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 3837,
+      "tokens_out": 131
+    },
+    {
+      "id": "festival-date",
+      "kind": "follow the trail",
+      "question": "When is the book festival now, and what happened to the first date?",
+      "try": 1,
+      "answer": "The book festival is now scheduled for the thirteenth of March 2027. It was originally set for the twentieth of February 2027, but that date was canceled due to a double booking of the hall. This was discussed in the \"Festival check-in\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"book festival\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2813,
+      "tokens_out": 86
+    },
+    {
+      "id": "festival-date",
+      "kind": "follow the trail",
+      "question": "When is the book festival now, and what happened to the first date?",
+      "try": 2,
+      "answer": "The book festival is now scheduled for the thirteenth of March, as the original date of the twentieth of February was cancelled due to a double-booking of the venue. This information was discussed in the \"Festival check-in\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"book festival\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2813,
+      "tokens_out": 78
+    },
+    {
+      "id": "festival-date",
+      "kind": "follow the trail",
+      "question": "When is the book festival now, and what happened to the first date?",
+      "try": 3,
+      "answer": "The book festival is now scheduled for the thirteenth of March. The original date of the twentieth of February was canceled because the hall double-booked the event. This information was discussed during the \"Festival check-in\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"book festival\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2813,
+      "tokens_out": 76
+    },
+    {
+      "id": "festival-date",
+      "kind": "follow the trail",
+      "question": "When is the book festival now, and what happened to the first date?",
+      "try": 4,
+      "answer": "The book festival is now scheduled for the thirteenth of March. Originally, it was set for the twentieth of February, but that date has been canceled due to a double booking of the venue. This was discussed in the \"Festival check-in\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"book festival\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 2,
+      "tokens_in": 2813,
+      "tokens_out": 82
+    },
+    {
+      "id": "tara-all",
+      "kind": "complete list",
+      "question": "What has Tara agreed to do, and by when?",
+      "try": 1,
+      "answer": "Tara has agreed to:\n\n1. **Print the banners** by **January 18, 2027**. This task is blocked by the final sponsor logos, which currently have no owner.\n2. **Announce the speakers** by **November 27, 2026**. This task is blocked by the speaker contracts, which Joseph is expected to return by **November 13, 2026**, due to delays related to recording rights clauses. \n\nThese details come from the meetings titled \"Sponsorship update\" (for the banners) and \"Festival kickoff\" (for the speakers).",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 3446,
+      "tokens_out": 150
+    },
+    {
+      "id": "tara-all",
+      "kind": "complete list",
+      "question": "What has Tara agreed to do, and by when?",
+      "try": 2,
+      "answer": "Tara has two action items:\n\n1. **Announce the speakers** - Due by **November 27, 2026**. This task is currently blocked by the speaker contracts, which Joseph is handling and expects to finalize by **November 13, 2026** due to a delay caused by two authors requesting changes to the recording rights clause.\n\n2. **Print the banners** - Due by **January 18, 2027**. This task is blocked by the final sponsor logos, which currently do not have an assigned owner, as discussed in the meeting on **November 23, 2026**. Tara mentioned she would proceed once those logos are available.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 3446,
+      "tokens_out": 166
+    },
+    {
+      "id": "tara-all",
+      "kind": "complete list",
+      "question": "What has Tara agreed to do, and by when?",
+      "try": 3,
+      "answer": "Tara has agreed to do the following tasks:\n\n1. **Announce the speakers**  \n   - Due date: November 27, 2026  \n   - Blocked by: Speaker contracts  \n   - Related meeting: Festival kickoff on September 28, 2026\n\n2. **Print the banners**  \n   - Due date: January 18, 2027  \n   - Blocked by: Final sponsor logos  \n   - Related meeting: Sponsorship update on November 9, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 3446,
+      "tokens_out": 132
+    },
+    {
+      "id": "tara-all",
+      "kind": "complete list",
+      "question": "What has Tara agreed to do, and by when?",
+      "try": 4,
+      "answer": "Tara has agreed to:\n\n1. Announce the speakers by November 27, 2026. This task is blocked by the completion of speaker contracts, which Joseph is handling. He expects to have the contracts signed by November 13, 2026, as there are delays due to requested changes to the contracts.\n\n2. Print the banners by January 18, 2027. This task is blocked by the final sponsor logos, which currently have no assigned owner. Tara is waiting for these logos to proceed.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 3446,
+      "tokens_out": 133
+    },
+    {
+      "id": "february",
+      "kind": "complete list",
+      "question": "Which tasks are due in February 2027?",
+      "try": 1,
+      "answer": "There are two tasks due in February 2027:\n\n1. **Run the volunteer training**\n   - **Assignee:** Vikram\n   - **Due Date:** February 6, 2027\n   - **Meeting:** Volunteers on December 14, 2026\n\n2. **Set up the ticket scanner**\n   - **Assignee:** Neha\n   - **Due Date:** February 8, 2027\n   - **Meeting:** Ticketing on December 7, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-02-01\",\"due_to\":\"2027-02-28\"})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2668,
+      "tokens_out": 141
+    },
+    {
+      "id": "february",
+      "kind": "complete list",
+      "question": "Which tasks are due in February 2027?",
+      "try": 2,
+      "answer": "Two tasks are due in February 2027:\n\n1. \"Run the volunteer training\" assigned to Vikram, due on February 6, 2027 (from the \"Volunteers\" meeting on December 14, 2026).\n2. \"Set up the ticket scanner\" assigned to Neha, due on February 8, 2027 (from the \"Ticketing\" meeting on December 7, 2026).",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-02-01\",\"due_to\":\"2027-02-28\"})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2668,
+      "tokens_out": 126
+    },
+    {
+      "id": "february",
+      "kind": "complete list",
+      "question": "Which tasks are due in February 2027?",
+      "try": 3,
+      "answer": "The tasks due in February 2027 are:\n\n1. **Run the volunteer training**\n   - Assignee: Vikram\n   - Due date: February 6, 2027\n   - From meeting: \"Volunteers\" on December 14, 2026\n\n2. **Set up the ticket scanner**\n   - Assignee: Neha\n   - Due date: February 8, 2027\n   - From meeting: \"Ticketing\" on December 7, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-02-01\",\"due_to\":\"2027-02-28\"})"
+      ],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 2,
+      "tokens_in": 2668,
+      "tokens_out": 141
+    },
+    {
+      "id": "february",
+      "kind": "complete list",
+      "question": "Which tasks are due in February 2027?",
+      "try": 4,
+      "answer": "Two tasks are due in February 2027:\n\n1. \"Run the volunteer training\"\n   - Assignee: Vikram\n   - Due Date: February 6, 2027\n   - Meeting: Volunteers (December 14, 2026)\n\n2. \"Set up the ticket scanner\"\n   - Assignee: Neha\n   - Due Date: February 8, 2027\n   - Meeting: Ticketing (December 7, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-02-01\",\"due_to\":\"2027-02-28\"})"
+      ],
+      "problems": [],
+      "seconds": 3.3,
+      "calls": 2,
+      "tokens_in": 2668,
+      "tokens_out": 135
+    },
+    {
+      "id": "ticket-price",
+      "kind": "simple",
+      "question": "How much are early tickets?",
+      "try": 1,
+      "answer": "Early tickets go on sale on the fourth of January for five hundred rupees. This was mentioned in the \"Ticketing\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"early tickets\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 2,
+      "tokens_in": 2794,
+      "tokens_out": 57
+    },
+    {
+      "id": "ticket-price",
+      "kind": "simple",
+      "question": "How much are early tickets?",
+      "try": 2,
+      "answer": "Early tickets go on sale on January 4th for five hundred rupees, as mentioned in the \"Ticketing\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"early tickets\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2794,
+      "tokens_out": 56
+    },
+    {
+      "id": "ticket-price",
+      "kind": "simple",
+      "question": "How much are early tickets?",
+      "try": 3,
+      "answer": "Early tickets go on sale on January 4th for five hundred rupees. This information is from the \"Ticketing\" meeting held on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"early tickets\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 2,
+      "tokens_in": 2794,
+      "tokens_out": 58
+    },
+    {
+      "id": "ticket-price",
+      "kind": "simple",
+      "question": "How much are early tickets?",
+      "try": 4,
+      "answer": "Early tickets go on sale on January 4th for five hundred rupees. This was mentioned in the \"Ticketing\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"early tickets\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2794,
+      "tokens_out": 57
+    },
+    {
+      "id": "not-there-3",
+      "kind": "simple",
+      "question": "What did we decide about catering?",
+      "try": 1,
+      "answer": "There are no decisions noted about catering in the meeting transcripts. The meetings seem to focus on venue details and other logistics such as lighting and sponsorship. If there's a specific aspect of catering to explore further, I can look again with different terms.",
+      "steps": [
+        "search_transcripts({\"query\":\"catering\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"catering decision\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"catering\",\"meeting_id\":\"d65e3be0-d06e-4ca4-a74f-0e9eb509a91e\"})"
+      ],
+      "problems": [],
+      "seconds": 8.5,
+      "calls": 4,
+      "tokens_in": 7525,
+      "tokens_out": 137
+    },
+    {
+      "id": "not-there-3",
+      "kind": "simple",
+      "question": "What did we decide about catering?",
+      "try": 2,
+      "answer": "There are no specific decisions mentioned about catering in the meetings. The discussions mainly focused on venue setup, sponsor updates, and event planning.",
+      "steps": [
+        "search_transcripts({\"query\":\"catering\",\"meeting_id\":null})",
+        "list_decisions({\"held_from\":\"2026-01-01\",\"held_to\":\"2026-12-27\",\"owner\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 3,
+      "tokens_in": 4836,
+      "tokens_out": 84
+    },
+    {
+      "id": "not-there-3",
+      "kind": "simple",
+      "question": "What did we decide about catering?",
+      "try": 3,
+      "answer": "The meetings do not mention any decisions or discussions about catering.",
+      "steps": [
+        "search_transcripts({\"query\":\"catering\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2783,
+      "tokens_out": 34
+    },
+    {
+      "id": "not-there-3",
+      "kind": "simple",
+      "question": "What did we decide about catering?",
+      "try": 4,
+      "answer": "There are no specific decisions mentioned about catering in the meetings. The transcripts reviewed did not contain any relevant information regarding catering decisions.",
+      "steps": [
+        "search_transcripts({\"query\":\"catering\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"catering decision\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.3,
+      "calls": 3,
+      "tokens_in": 4901,
+      "tokens_out": 69
+    }
+  ]
+}

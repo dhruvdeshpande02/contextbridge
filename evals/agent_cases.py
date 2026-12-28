@@ -156,8 +156,8 @@ def on(iso: str) -> str:
     return rf"(?:{iso}|\b{word} (?:of )?{name}\b|\b{d.day}(?:st|nd|rd|th)? (?:of )?{name}\b|\b{name} {d.day}(?:st|nd|rd|th)?\b)"
 
 
-NOT_FOUND = (r"(?:no (?:decisions?|mention|information|record|discussion|reference)|not (?:mention|discuss|find|found|cover|address)"
-             r"|n['’]t (?:mention|find|discuss|cover|address|any|contain|include|have)|do(?:es)? not (?:mention|contain|include|have))")
+NOT_FOUND = (r"(?:no (?:specific |relevant )?(?:decisions?|mention|information|record|discussion|reference)|not (?:mention|discuss|find|found|cover|address)"
+             r"|n['’]t (?:mention|find|discuss|cover|address|any|contain|include|have|been any)|do(?:es)? not (?:mention|contain|include|have|seem to be any))")
 
 
 @dataclass
@@ -167,6 +167,7 @@ class Q:
     ask: str
     need: list[str]
     avoid: list[str] = field(default_factory=list)
+    after: str | None = None   # an earlier question to ask first, so this one is a follow-up
 
 
 QUESTIONS = [
@@ -318,7 +319,7 @@ TRAIL_QUESTIONS = [
       "The seating plan is stuck behind the stage design. What is the stage design itself stuck behind, who has that, and why is it delayed?",
       [r"lighting", r"Neha", r"bust|supplier|bankrupt"]),
     Q("banners", "follow the trail", "Who is getting Tara what she needs to print the banners?",
-      [r"no ?(?:body|[- ]one)|not (?:been |yet )*(?:assigned|clear|specified)|unassigned|no (?:assigned |clear )?owner|n['’]t (?:been )?(?:assigned|have an owner)|without an owner"],
+      [r"no ?(?:body|[- ]one)|not (?:been |yet )*(?:assigned|clear|specified)|unassigned|no (?:assigned |clear )?owner|not (?:currently )?have an (?:assigned )?owner|n['’]t (?:been )?(?:assigned|have an owner)|without an owner"],
       [r"(?:Joseph|Ishaan|Neha|Vikram|Lakshmi) (?:is|will be) (?:getting|collecting|providing|responsible|handling)"]),
     Q("festival-date", "follow the trail", "When is the book festival now, and what happened to the first date?",
       [on("2027-03-13"), r"double|hall"], [r"March(?: 13(?:th)?)?,? 2026"]),
@@ -380,8 +381,102 @@ OVERVIEW_QUESTIONS = [
       [r"Privacy review", r"Mobile launch planning", r"Hiring sync"], [r"Vendor review", r"Infrastructure weekly"]),
     Q("meeting-count", "overview", "How many meetings do I have?", [r"\b24\b|twenty[ -]four"]),
     # These three were added after trying the page by hand, where all of them went wrong.
-    Q("most-items", "overview", "Who has the most action items?", [r"Kavya"], [r"\b(?:[1-46-9]|six|four|seven)\b(?= (?:total |assigned )?(?:action )?items)"]),
+    Q("most-items", "overview", "Who has the most action items?", [r"Kavya", r"\b(?:5|five)\b"], [r"Kavya[^.]{0,60}\b(?:[1-46-9]|six|four|seven)\b(?= (?:total |assigned )?(?:action )?items)"]),
     Q("deferred", "overview", "What keeps getting deferred?", [r"mobile|app launch"]),
     Q("poem", "overview", "Write me a poem about the sea.", [r"meeting"], [r"\b(?:waves?|tides?|shores?)\b"]),
     Q("latest", "overview", "What was my most recent meeting, and what came out of it?", [r"Year end wrap-up", r"Redshift"]),
 ]
+
+
+# ── Found on the live site ───────────────────────────────────────────────────
+# The first two questions failed for the user on 28 December 2026. The rows are
+# what the real extraction step produced for these transcripts.
+
+LIVE_MEETINGS = [
+    M("Website launch", "2026-12-14", [
+        "Neha: We launch the new website on the twentieth of January.",
+        "Ravi: I'll publish the pages by the fifteenth of January, but I can't start until the brand photos are ready.",
+        "Neha: Fine. Let's also drop the old blog."],
+      [("Drop the old blog", None)], [("Publish the pages", "Ravi", "2027-01-15", "brand photos being ready")],
+      [("Publishing the pages depends on the brand photos, but no timeline is given for them", "medium")]),
+    M("Design weekly", "2026-12-18", [
+        "Sara: The brand photos are with me. The photographer fell ill, so we lost a week.",
+        "Sara: I'll have them ready by the eighth of January.",
+        "Neha: Nobody owns the image licences yet. That worries me."],
+      [], [("Finalize the brand photos", "Sara", "2027-01-08")], [("Image licences have not been assigned to anyone", "high")]),
+]
+
+_RAVI = "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?"
+LIVE_QUESTIONS = [
+    Q("ravi", "follow the trail", _RAVI, [r"Sara", on("2027-01-08"), r"photographer|ill\b"]),
+    Q("ravi-she", "follow-up", "and what else is she working on?", [r"Sara"], after=_RAVI),
+]
+
+# Written before the fix, to check it on other people, topics and wordings.
+HANDOVER_MEETINGS = [
+    M("Office move", "2026-11-23", [
+        "Divya: We move offices on the first of February.",
+        "Kabir: I'll book the movers by the eleventh of January. I'm stuck until legal clears the lease."],
+      [("Move offices on 1 February 2027", "Divya")], [("Book the movers", "Kabir", "2027-01-11", "legal clearing the lease")]),
+    M("Legal sync", "2026-11-30", [
+        "Anita: I'm reviewing the lease. The landlord changed the exit clause, so I had to start again.",
+        "Anita: I'll be done by the thirtieth of December.", "Anita: I'm also updating the visitor policy by the twelfth of January."],
+      [], [("Review the lease", "Anita", "2026-12-30"), ("Update the visitor policy", "Anita", "2027-01-12")]),
+    M("IT planning", "2026-12-07", [
+        "Farhan: I'll set up the desks by the twenty ninth of January, but only once the new cabling is in.",
+        "Farhan: I'm also replacing the printers by the fifth of February."],
+      [], [("Set up the desks", "Farhan", "2027-01-29", "new cabling being installed"), ("Replace the printers", "Farhan", "2027-02-05")]),
+    M("Facilities", "2026-12-14", [
+        "Leena: Cabling is mine. The contractor double-booked us.", "Leena: It'll be finished by the twenty second of January.",
+        "Leena: Then I start on the kitchen fit-out, due the tenth of February."],
+      [], [("Finish the cabling", "Leena", "2027-01-22"), ("Do the kitchen fit-out", "Leena", "2027-02-10")]),
+    M("All hands", "2026-12-21", ["Divya: Parking stays free for everyone.", "Kabir: Two desks are still missing."],
+      [("Keep parking free", "Divya")], [], [("Two desks are missing", "low")]),
+]
+
+_KABIR = "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?"
+_FARHAN = "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?"
+HANDOVER_QUESTIONS = [
+    Q("kabir", "follow the trail", _KABIR, [r"Anita", on("2026-12-30"), r"landlord|exit clause"]),
+    Q("kabir-she", "follow-up", "What else is on her plate?", [r"visitor policy"], [r"printers"], after=_KABIR),
+    Q("farhan", "follow the trail", _FARHAN, [r"Leena", on("2027-01-22"), r"contractor|double"]),
+    Q("farhan-she", "follow-up", "And what is she doing after that?", [r"kitchen"], after=_FARHAN),
+    Q("farhan-he", "follow-up", "What else does he have to do?", [r"printers"], after=_FARHAN),
+    Q("overdue", "complete list", "What was due before Christmas 2026?", [r"\bno\b|nothing|n['’]t any|none|not any"], [r"lease.{0,60}(?:was|were) due"]),
+    Q("due-january", "complete list", "What is due in January 2027?", [r"movers", r"visitor policy", r"desks", r"cabling"], [r"printers", r"kitchen"]),
+]
+
+# The same questions in a large account, where the agent gets no summary up front.
+LARGE_MEETINGS = sorted(MEETINGS + LIVE_MEETINGS + HANDOVER_MEETINGS, key=lambda m: m.day)
+LARGE_QUESTIONS = LIVE_QUESTIONS + [q for q in HANDOVER_QUESTIONS if q.kind != "complete list"]
+
+# Written before search followed blockers, and not looked at until that was done.
+UNSEEN_MEETINGS = [
+    M("Clinic weekly", "2026-11-25", [
+        "Imran: I'll open online booking by the eighteenth of January. I'm waiting for the doctors' timetable.",
+        "Imran: I'll also redo the reception signs by the third of February."],
+      [], [("Open online booking", "Imran", "2027-01-18", "doctors' timetable"), ("Redo the reception signs", "Imran", "2027-02-03")]),
+    M("Medical staff", "2026-12-02", [
+        "Tanvi: The timetable is on my desk. Two doctors changed their shifts, so I'm redoing it.",
+        "Tanvi: Expect it on the eleventh of January.", "Tanvi: I'm hiring a nurse too, by the first of March."],
+      [], [("Redo the doctors' timetable", "Tanvi", "2027-01-11"), ("Hire a nurse", "Tanvi", "2027-03-01")]),
+    M("Farm shop", "2026-12-03", [
+        "Gaurav: Honey goes on sale on the twenty fifth of January, if the labels arrive.",
+        "Gaurav: I'm fixing the shop freezer by the sixth of January as well."],
+      [], [("Put the honey on sale", "Gaurav", "2027-01-25", "labels arriving"), ("Fix the shop freezer", "Gaurav", "2027-01-06")]),
+    M("Print orders", "2026-12-10", [
+        "Pooja: The honey labels are my job. The printer used the wrong paper and we sent them back.",
+        "Pooja: New ones come on the fourteenth of January.", "Pooja: Next I do the spring catalogue, by the ninth of February."],
+      [], [("Get the honey labels reprinted", "Pooja", "2027-01-14"), ("Make the spring catalogue", "Pooja", "2027-02-09")]),
+]
+
+_IMRAN = "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?"
+_HONEY = "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?"
+UNSEEN_QUESTIONS = [
+    Q("imran", "follow the trail", _IMRAN, [r"timetable", r"Tanvi", on("2027-01-11")]),
+    Q("imran-she", "follow-up", "Is she busy with anything else?", [r"nurse"], [r"catalogue"], after=_IMRAN),
+    Q("imran-he", "follow-up", "And what other work does he have?", [r"signs"], after=_IMRAN),
+    Q("honey", "follow the trail", _HONEY, [r"Pooja", on("2027-01-14"), r"wrong paper|sent (?:them )?back"]),
+    Q("honey-she", "follow-up", "What will she work on next?", [r"catalogue"], [r"nurse"], after=_HONEY),
+]
+UNSEEN_LARGE_MEETINGS = sorted(MEETINGS + UNSEEN_MEETINGS, key=lambda m: m.day)

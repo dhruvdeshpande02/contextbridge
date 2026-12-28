@@ -105,7 +105,8 @@ prompt) and of the agent, and marks answers with fixed patterns instead of a
 judge model. The meetings, questions and pass marks are in `agent_cases.py`.
 
 ```powershell
-.venv\Scripts\python -m evals.run_agent agent --set main --repeats 5   # or before; sets: main, fresh, trail, final, overview
+.venv\Scripts\python -m evals.run_agent agent --set main --repeats 5   # or before; sets: main, fresh, trail, final, overview,
+# live, handover, large, unseen, unseen-large
 .venv\Scripts\python -m evals.run_agent compare A.json B.json
 ```
 
@@ -125,8 +126,33 @@ How to read this:
 - `main` and `fresh` had 3 tries per question for the original route, 5 for the agent.
   `overview` gained one question (declining to write a poem) after the original was scored.
 - On small accounts nearly everything fits in one prompt and there is little to gain.
-- Known weak spot: questions with three parts about a blocker (who, when, why)
-  sometimes come back with one part missing.
+
+### After the first live test
+
+The first real questions asked on the site failed: "Ravi can't publish the pages
+yet. Who is he waiting on, by when, and why is it late?" left out who, and the
+follow-up "what else is she working on?" then picked the wrong person. Both are
+now the `live` set. "First release" is the agent in the table above.
+
+| Set | First release | Now |
+|---|---|---|
+| live: the two questions that failed | 30% | 100% |
+| handover: the same kind of question, other people | 89% | 100% |
+| large: live and handover hidden among 24 other meetings | 46% | 100% |
+| unseen: written before the main fix | 88% | 96% |
+| unseen-large: unseen among 24 other meetings | not run | 96% |
+| main / overview / fresh / trail / final | 96 / 100 / 98 / 98 / 100% | 100 / 98 / 100 / 95 / 100% |
+
+What changed: a search that finds a blocked task now brings the blocker's owner,
+date and reason along; a date limit no longer hides a person's other tasks; the
+first round must look something up; the prompt says what an answer about a
+blocker has to contain.
+
+- 3 to 10 tries per question, so a few points either way is chance.
+- `unseen` results were read while later fixes were made, so it is no longer unseen.
+- Tried and dropped: giving small accounts a summary up front. The agent then
+  answered from it without looking anything up. A larger model (gpt-4.1-mini)
+  cost about 2.5 times as much and did no better once search followed blockers.
 
 ## Dataset
 

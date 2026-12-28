@@ -1,0 +1,397 @@
+{
+  "kind": "agent-unseen-agent",
+  "created_at": "20261228-164027",
+  "mode": "agent",
+  "set": "unseen",
+  "summary": {
+    "passed": 0.96,
+    "by_kind": {
+      "follow the trail": 1.0,
+      "follow-up": 0.9333333333333333
+    },
+    "seconds": 6.268000000000001,
+    "calls": 3.2,
+    "tokens_in": 5117.72,
+    "tokens_out": 172.48,
+    "cost_per_1000": 0.871146
+  },
+  "rows": [
+    {
+      "id": "imran",
+      "kind": "follow the trail",
+      "question": "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?",
+      "try": 1,
+      "answer": "Imran is unable to open online booking because he is waiting for the doctors' timetable. Tanvi is handling the timetable, and it is expected to be sorted by January 11, 2027. The online booking is due to be opened by January 18, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.1,
+      "calls": 2,
+      "tokens_in": 3125,
+      "tokens_out": 86
+    },
+    {
+      "id": "imran",
+      "kind": "follow the trail",
+      "question": "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?",
+      "try": 2,
+      "answer": "Imran is unable to open online booking because it is blocked by the doctors' timetable. Tanvi is responsible for resolving this issue, and it is expected to be sorted by January 11, 2027. The delay is caused by changes in the shifts of two doctors, which requires Tanvi to redo the timetable. Imran intends to open online booking by January 18, 2027, once the timetable is ready. This information comes from the \"Clinic weekly\" meeting on November 25, 2026, and the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 3125,
+      "tokens_out": 150
+    },
+    {
+      "id": "imran",
+      "kind": "follow the trail",
+      "question": "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?",
+      "try": 3,
+      "answer": "Imran is unable to open online booking because he is waiting for the doctors' timetable. Tanvi is handling the timetable and she expects it to be sorted by January 11, 2027. The delay is caused by two doctors changing their shifts.",
+      "steps": [
+        "search_transcripts({\"query\":\"opening online booking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 2,
+      "tokens_in": 3347,
+      "tokens_out": 74
+    },
+    {
+      "id": "imran",
+      "kind": "follow the trail",
+      "question": "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?",
+      "try": 4,
+      "answer": "Imran is unable to open online booking because he is waiting for the doctors' timetable to be completed. Tanvi is responsible for finalizing this timetable, and it is expected to be ready by January 11, 2027. The delay is caused by two doctors changing their shifts, which requires the timetable to be redone. The target date for Imran to open online booking is January 18, 2027. This information comes from the \"Clinic weekly\" meeting on November 25, 2026, and the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Imran online booking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.1,
+      "calls": 2,
+      "tokens_in": 3348,
+      "tokens_out": 145
+    },
+    {
+      "id": "imran",
+      "kind": "follow the trail",
+      "question": "What is stopping Imran from opening online booking, who is dealing with it, and when should it be sorted?",
+      "try": 5,
+      "answer": "Imran is unable to open online booking because he is waiting for the doctors' timetable. This timetable is being managed by Tanvi, who is expected to complete it by January 11, 2027. The delay is due to two doctors changing their shifts, which requires Tanvi to redo the timetable. Once the timetable is ready, Imran plans to open online booking by January 18, 2027.",
+      "steps": [
+        "search_transcripts({\"query\":\"Imran online booking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 3348,
+      "tokens_out": 108
+    },
+    {
+      "id": "imran-she",
+      "kind": "follow-up",
+      "question": "Is she busy with anything else?",
+      "try": 1,
+      "answer": "Yes, Tanvi is currently busy with two action items. She needs to redo the doctors' timetable, which is due by January 11, 2027, and she also needs to hire a nurse, with a due date of March 1, 2027. Both tasks are discussed in the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tanvi\",\"due_from\":\"2026-12-27\",\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.5,
+      "calls": 4,
+      "tokens_in": 6068,
+      "tokens_out": 250
+    },
+    {
+      "id": "imran-she",
+      "kind": "follow-up",
+      "question": "Is she busy with anything else?",
+      "try": 2,
+      "answer": "Tanvi is currently busy with two action items. She is tasked with:\n\n1. Redoing the doctors' timetable, due by January 11, 2027.\n2. Hiring a nurse, due by March 1, 2027.\n\nBoth tasks were discussed in the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tanvi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.2,
+      "calls": 4,
+      "tokens_in": 6246,
+      "tokens_out": 222
+    },
+    {
+      "id": "imran-she",
+      "kind": "follow-up",
+      "question": "Is she busy with anything else?",
+      "try": 3,
+      "answer": "Tanvi is currently busy with two action items. She needs to redo the doctors' timetable, which is due on January 11, 2027, and she is also responsible for hiring a nurse, with a due date of March 1, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tanvi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.4,
+      "calls": 4,
+      "tokens_in": 6176,
+      "tokens_out": 170
+    },
+    {
+      "id": "imran-she",
+      "kind": "follow-up",
+      "question": "Is she busy with anything else?",
+      "try": 4,
+      "answer": "Tanvi is currently occupied with two action items: \n\n1. Redoing the doctors' timetable, due on January 11, 2027.\n2. Hiring a nurse, due on March 1, 2027. \n\nBoth tasks were discussed in the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tanvi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.2,
+      "calls": 4,
+      "tokens_in": 6150,
+      "tokens_out": 171
+    },
+    {
+      "id": "imran-she",
+      "kind": "follow-up",
+      "question": "Is she busy with anything else?",
+      "try": 5,
+      "answer": "Tanvi is currently busy with two action items. She needs to redo the doctors' timetable, which is due by January 11, 2027, and she is also responsible for hiring a nurse, with a due date of March 1, 2027. Both tasks were discussed in the \"Medical staff\" meeting on December 2, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Tanvi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.0,
+      "calls": 4,
+      "tokens_in": 5945,
+      "tokens_out": 190
+    },
+    {
+      "id": "imran-he",
+      "kind": "follow-up",
+      "question": "And what other work does he have?",
+      "try": 1,
+      "answer": "Imran has two tasks assigned to him:\n\n1. **Open online booking** - Due by January 18, 2027. This task is blocked by the doctors' timetable.\n2. **Redo the reception signs** - Due by February 3, 2027. This task is not currently blocked.\n\nBoth tasks were discussed in the \"Clinic weekly\" meeting on November 25, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.3,
+      "calls": 4,
+      "tokens_in": 6705,
+      "tokens_out": 235
+    },
+    {
+      "id": "imran-he",
+      "kind": "follow-up",
+      "question": "And what other work does he have?",
+      "try": 2,
+      "answer": "Imran has two action items currently:\n\n1. Open online booking, due by January 18, 2027. This is blocked by the doctors' timetable.\n2. Redo the reception signs, due by February 3, 2027. This task is not blocked and is independent of other issues.\n\nBoth tasks were discussed in the \"Clinic weekly\" meeting on November 25, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.7,
+      "calls": 4,
+      "tokens_in": 6661,
+      "tokens_out": 213
+    },
+    {
+      "id": "imran-he",
+      "kind": "follow-up",
+      "question": "And what other work does he have?",
+      "try": 3,
+      "answer": "Imran currently has two tasks:\n\n1. Open online booking, due by January 18, 2027. This task is blocked by the need for the doctors' timetable to be finalized.\n2. Redo the reception signs, due by February 3, 2027. This task is not currently blocked.\n\nBoth tasks were discussed in the \"Clinic weekly\" meeting on November 25, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.0,
+      "calls": 4,
+      "tokens_in": 6446,
+      "tokens_out": 222
+    },
+    {
+      "id": "imran-he",
+      "kind": "follow-up",
+      "question": "And what other work does he have?",
+      "try": 4,
+      "answer": "Imran has two action items currently:\n\n1. Open online booking, which is due by January 18, 2027. This task is blocked by the doctors' timetable.\n2. Redo the reception signs, which is due by February 3, 2027. This task is not currently blocked.\n\nBoth tasks were discussed in the \"Clinic weekly\" meeting on November 25, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.0,
+      "calls": 4,
+      "tokens_in": 6451,
+      "tokens_out": 221
+    },
+    {
+      "id": "imran-he",
+      "kind": "follow-up",
+      "question": "And what other work does he have?",
+      "try": 5,
+      "answer": "Imran has two action items:\n\n1. Open online booking, due by January 18, 2027. This task is blocked by the doctors' timetable.\n2. Redo the reception signs, due by February 3, 2027. There are no blockers for this task.\n\nBoth tasks were discussed in the \"Clinic weekly\" meeting on November 25, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Imran\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.0,
+      "calls": 4,
+      "tokens_in": 6734,
+      "tokens_out": 246
+    },
+    {
+      "id": "honey",
+      "kind": "follow the trail",
+      "question": "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?",
+      "try": 1,
+      "answer": "The honey isn't on sale yet because it is waiting for the labels to arrive. Gaurav is responsible for putting the honey on sale, and he plans to do this by January 25, 2027, if the labels arrive in time. \n\nThe labels are being handled by Pooja, who mentioned that her job is to get the honey labels reprinted. The new labels are expected to arrive on January 14, 2027, following a delay caused by the printer using the wrong paper.",
+      "steps": [
+        "search_transcripts({\"query\":\"honey on sale\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 3336,
+      "tokens_out": 127
+    },
+    {
+      "id": "honey",
+      "kind": "follow the trail",
+      "question": "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?",
+      "try": 2,
+      "answer": "The honey isn't on sale yet because it is waiting for the labels to arrive. Gaurav is responsible for putting the honey on sale, which is scheduled for January 25, 2027, if the labels are received on time. The labels are being handled by Pooja, who expects the new labels to arrive on January 14, 2027, after a delay caused by using the wrong paper for printing. This information comes from the \"Farm shop\" meeting held on December 3, 2026, and the \"Print orders\" meeting held on December 10, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"honey on sale\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.2,
+      "calls": 2,
+      "tokens_in": 3336,
+      "tokens_out": 147
+    },
+    {
+      "id": "honey",
+      "kind": "follow the trail",
+      "question": "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?",
+      "try": 3,
+      "answer": "The honey isn't on sale yet because it's waiting for the labels to arrive. Gaurav is responsible for putting the honey on sale, and he plans to do so by January 25, 2027, if the labels arrive on time. \n\nPooja is in charge of getting the honey labels reprinted, which she mentioned will be completed by January 14, 2027. The delay is due to the printer using the wrong paper.",
+      "steps": [
+        "search_transcripts({\"query\":\"honey on sale\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 3336,
+      "tokens_out": 115
+    },
+    {
+      "id": "honey",
+      "kind": "follow the trail",
+      "question": "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?",
+      "try": 4,
+      "answer": "The honey is not on sale yet because it is waiting for the labels to arrive. Gaurav is responsible for putting the honey on sale, and this is scheduled for January 25, 2027. The labels, which are being reprinted by Pooja, are expected to arrive on January 14, 2027. The delay is because the printer used the wrong paper, so the labels had to be sent back.",
+      "steps": [
+        "search_transcripts({\"query\":\"honey on sale\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 3336,
+      "tokens_out": 112
+    },
+    {
+      "id": "honey",
+      "kind": "follow the trail",
+      "question": "Why isn't the honey on sale yet? Whose job is the missing piece and when does it come?",
+      "try": 5,
+      "answer": "The honey isn't on sale yet because it is waiting for the labels to arrive, which are crucial for the sale. Gaurav is responsible for putting the honey on sale, and this task is due on January 25th, 2027. The labels are being handled by Pooja, who is expected to have the new labels ready by January 14th, 2027. The delay was caused because the printer used the wrong paper for the labels. \n\nThis information comes from the \"Farm shop\" meeting on December 3, 2026, and the \"Print orders\" meeting on December 10, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"honey on sale\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 3336,
+      "tokens_out": 154
+    },
+    {
+      "id": "honey-she",
+      "kind": "follow-up",
+      "question": "What will she work on next?",
+      "try": 1,
+      "answer": "Pooja will next work on getting the honey labels reprinted, which is due on January 14, 2027. Following that, she will also work on making the spring catalog, which is due on February 9, 2027. Both tasks were discussed in the \"Print orders\" meeting on December 10, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [
+        "missing /catalogue/"
+      ],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 6204,
+      "tokens_out": 204
+    },
+    {
+      "id": "honey-she",
+      "kind": "follow-up",
+      "question": "What will she work on next?",
+      "try": 2,
+      "answer": "After Pooja finishes with the honey labels, she will work on the spring catalogue, which is due by February 9, 2027. This information comes from the \"Print orders\" meeting on December 10, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"What will Pooja work on next?\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.5,
+      "calls": 4,
+      "tokens_in": 6336,
+      "tokens_out": 198
+    },
+    {
+      "id": "honey-she",
+      "kind": "follow-up",
+      "question": "What will she work on next?",
+      "try": 3,
+      "answer": "After Pooja completes the honey labels, she will work on the spring catalogue, which is due by February 9, 2027.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pooja's next tasks\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.0,
+      "calls": 4,
+      "tokens_in": 6319,
+      "tokens_out": 168
+    },
+    {
+      "id": "honey-she",
+      "kind": "follow-up",
+      "question": "What will she work on next?",
+      "try": 4,
+      "answer": "After the honey labels, Pooja will work on the spring catalogue, which is due by February 9, 2027, according to the meeting on December 10, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"next tasks for Pooja\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.9,
+      "calls": 4,
+      "tokens_in": 6325,
+      "tokens_out": 182
+    },
+    {
+      "id": "honey-she",
+      "kind": "follow-up",
+      "question": "What will she work on next?",
+      "try": 5,
+      "answer": "Next, Pooja will work on getting the honey labels reprinted, due on January 14, 2027. After that, she is scheduled to make the spring catalogue, which is due on February 9, 2027. Both tasks were discussed in the \"Print orders\" meeting on December 10, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.9,
+      "calls": 4,
+      "tokens_in": 6204,
+      "tokens_out": 202
+    }
+  ]
+}
