@@ -116,7 +116,7 @@ export default function UploadPage() {
               <Textarea aria-label="Transcript" rows={15} value={transcript} onChange={e => setTranscript(e.target.value)}
                 placeholder={"Alice: We decided to ship the onboarding flow on Friday.\nBob: I'll handle the backend changes.\nAlice: We still haven't settled the rate limits."} />
             ) : <FilePicker file={file} onFile={setFile} />}
-            <p className="mt-2 text-sm text-muted">Keep the speakers&apos; names in. That&apos;s how tasks get matched to people.</p>
+            <p className="mt-2 text-sm text-muted">Keep the speakers&apos; names in. That&apos;s how tasks get matched to people. The limit is 400,000 characters, about 7 hours of talk.</p>
           </div>
 
           {error && <ErrorNote>{error}</ErrorNote>}

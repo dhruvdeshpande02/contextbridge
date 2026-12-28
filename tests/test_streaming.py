@@ -89,7 +89,8 @@ def test_ask_stream_rejects_unprocessed_meeting(client, auth_headers):
     assert res.status_code == 400
 
 
-def test_ask_stream_no_chunks_returns_fallback_message(client, auth_headers, db_session):
+def test_ask_stream_no_chunks_returns_fallback_message(client, auth_headers, db_session, monkeypatch):
+    monkeypatch.setattr("app.api.meetings.settings.whole_transcript_max_chars", 0)   # long enough to need a search
     from app.models.meeting import Meeting, MeetingStatus
 
     mid = _upload(client, auth_headers)

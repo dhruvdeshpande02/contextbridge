@@ -8,6 +8,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session, contains_eager, selectinload
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.core.rate_limit import limiter
@@ -53,6 +54,14 @@ def _get_owned_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meetin
     return meeting
 
 
+def _check_length(transcript: str) -> None:
+    limit = settings.transcript_max_chars
+    if len(transcript) > limit:
+        raise HTTPException(status_code=413, detail=(
+            f"This transcript is too long: {len(transcript):,} characters, and the limit is {limit:,}. "
+            "Split it into parts and upload each one as its own meeting."))
+
+
 @router.post("/reprocess-dates", status_code=202)
 def reprocess_dates(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """Re-queue all completed meetings that have no meeting_date so the Celery
@@ -76,6 +85,7 @@ def reprocess_dates(db: Session = Depends(get_db), user: User = Depends(get_curr
 def upload_meeting(
     request: Request, payload: MeetingUpload, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ):
+    _check_length(payload.raw_transcript)
     meeting = Meeting(
         user_id=user.id,
         title=payload.title,
@@ -112,6 +122,7 @@ async def upload_meeting_file(
 
     if not transcript.strip():
         raise HTTPException(status_code=400, detail="Parsed transcript is empty. Check the file contents.")
+    _check_length(transcript)
 
     meeting = Meeting(user_id=user.id, title=title, raw_transcript=transcript, meeting_date=meeting_date)
     db.add(meeting)
@@ -269,21 +280,28 @@ def get_meeting(meeting_id: uuid.UUID, db: Session = Depends(get_db), user: User
 
 # ── Q&A (RAG) ────────────────────────────────────────────────────────────────
 #
-# A question about one meeting goes:  history + question --condense_question--> standalone
-# question --embed--> vector search --> labelled excerpts + extracted summary
-# --> answer. The ORIGINAL question and the history go to the answer model;
-# the standalone rewrite is only used to search.
+# A question about one meeting is answered from its extracted summary plus:
+#   - the whole transcript, when it is short enough to send, or
+#   - for a longer one, the closest excerpts from a vector search. That can miss
+#     things, so the answer is marked `partial` and the page says so.
+# A follow-up is first rewritten as a standalone question (condense_question),
+# used for the search and to tell the answer model what the follow-up means.
 
 
 def _history(payload: MeetingQuery) -> list[dict]:
     return [t.model_dump() for t in payload.history]
 
 
-def _search(db: Session, payload: MeetingQuery, meeting_id: uuid.UUID) -> tuple[str, list[MeetingChunk]]:
-    """Returns (standalone question, top chunks)."""
+def _meeting_context(db: Session, payload: MeetingQuery, meeting: Meeting) -> tuple[str, list[str], bool]:
+    """Returns (standalone question, labelled text to answer from, whether that is only part of the meeting)."""
     standalone = condense_question(payload.question, _history(payload))
+    transcript = meeting.raw_transcript or ""
+    if len(transcript) <= settings.whole_transcript_max_chars:
+        return standalone, [label_chunk(transcript, meeting)] if transcript.strip() else [], False
     [query_embedding] = embed_texts([standalone])
-    return standalone, retrieve_chunks(db, query_embedding, meeting_id=meeting_id)
+    chunks = retrieve_chunks(db, query_embedding, meeting_id=meeting.id, k=settings.long_meeting_top_k)
+    chunks.sort(key=lambda c: c.chunk_index)   # as spoken, so a changed plan reads in the right order
+    return standalone, [label_chunk(c.text, meeting) for c in chunks], True
 
 
 def _completed_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meeting:
@@ -291,10 +309,6 @@ def _completed_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meetin
     if meeting.status != "completed":
         raise HTTPException(status_code=400, detail="Meeting is not yet processed")
     return meeting
-
-
-def _labelled(chunks: list[MeetingChunk], meetings_by_id: dict) -> list[str]:
-    return [label_chunk(c.text, meetings_by_id[c.meeting_id]) for c in chunks]
 
 
 @router.post("/{meeting_id}/ask", response_model=MeetingAskOut)
@@ -307,14 +321,14 @@ def ask_meeting(
     user: User = Depends(get_current_user),
 ):
     meeting = _completed_meeting(meeting_id, db, user)
-    standalone, chunks = _search(db, payload, meeting.id)
-    if not chunks:
+    standalone, context, partial = _meeting_context(db, payload, meeting)
+    if not context:
         return MeetingAskOut(answer="No content found for this meeting.")
 
-    answer = answer_with_context(payload.question, _labelled(chunks, {meeting.id: meeting}),
+    answer = answer_with_context(payload.question, context,
                                  metadata=meeting_digest(meeting), history=_history(payload),
                                  interpreted=standalone)
-    return MeetingAskOut(answer=answer)
+    return MeetingAskOut(answer=answer, partial=partial)
 
 
 @router.post("/{meeting_id}/ask/stream")
@@ -327,16 +341,17 @@ def ask_meeting_stream(
     user: User = Depends(get_current_user),
 ):
     meeting = _completed_meeting(meeting_id, db, user)
-    standalone, chunks = _search(db, payload, meeting.id)
-    context = _labelled(chunks, {meeting.id: meeting})
+    standalone, context, partial = _meeting_context(db, payload, meeting)
     metadata = meeting_digest(meeting)
     history = _history(payload)
 
     def event_stream():
-        if not chunks:
+        if not context:
             yield _sse({"type": "token", "text": "No content found for this meeting."})
             yield _sse({"type": "done"})
             return
+        if partial:
+            yield _sse({"type": "partial"})
         try:
             for token in stream_answer_with_context(payload.question, context, metadata=metadata,
                                                     history=history, interpreted=standalone):
