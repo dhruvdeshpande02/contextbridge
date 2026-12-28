@@ -1,0 +1,478 @@
+{
+  "kind": "agent-final-agent",
+  "created_at": "20261228-163919",
+  "mode": "agent",
+  "set": "final",
+  "summary": {
+    "passed": 1.0,
+    "by_kind": {
+      "follow the trail": 1.0,
+      "complete list": 1.0,
+      "simple": 1.0
+    },
+    "seconds": 4.879999999999998,
+    "calls": 2.2333333333333334,
+    "tokens_in": 3429.6666666666665,
+    "tokens_out": 131.53333333333333,
+    "cost_per_1000": 0.5933699999999998
+  },
+  "rows": [
+    {
+      "id": "menus",
+      "kind": "follow the trail",
+      "question": "Why can't the new menus be printed yet, who is sorting that out, and what is slowing them down?",
+      "try": 1,
+      "answer": "The new menus cannot be printed yet because the supplier prices are not fixed. Devika is responsible for directing this task, aiming to print the menus by December 10, 2026. The delay is caused by issues with the supplier pricing; specifically, Harish is managing this task and is expected to finalize the prices by November 24, 2026. The cause of the delay is that the dairy contract expired, leading to a situation where everyone is re-quoting. This information was discussed during the \"Menu planning\" meeting on October 6, 2026, and the \"Purchasing\" meeting on October 20, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"new menus cannot be printed\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.4,
+      "calls": 2,
+      "tokens_in": 3283,
+      "tokens_out": 158
+    },
+    {
+      "id": "menus",
+      "kind": "follow the trail",
+      "question": "Why can't the new menus be printed yet, who is sorting that out, and what is slowing them down?",
+      "try": 2,
+      "answer": "The new menus can't be printed yet because Devika is waiting for the supplier prices to be fixed. Harish is responsible for sorting that out and is expected to have the prices ready by November 24, 2026. The delay is due to the expiration of the dairy contract, which has caused everyone to submit new quotes.",
+      "steps": [
+        "search_transcripts({\"query\":\"new menus be printed\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.8,
+      "calls": 2,
+      "tokens_in": 3282,
+      "tokens_out": 90
+    },
+    {
+      "id": "menus",
+      "kind": "follow the trail",
+      "question": "Why can't the new menus be printed yet, who is sorting that out, and what is slowing them down?",
+      "try": 3,
+      "answer": "The new menus cannot be printed yet because the supplier prices are not fixed. Devika is responsible for printing the menus and has stated that she can't proceed until those prices are resolved. Harish is sorting out the supplier prices, which are delayed because the dairy contract expired and all suppliers need to resubmit their quotes. He is expected to fix the prices by November 24, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"new menus printed\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.0,
+      "calls": 2,
+      "tokens_in": 3281,
+      "tokens_out": 102
+    },
+    {
+      "id": "menus",
+      "kind": "follow the trail",
+      "question": "Why can't the new menus be printed yet, who is sorting that out, and what is slowing them down?",
+      "try": 4,
+      "answer": "The new menus cannot be printed yet because the supplier prices are not fixed. Devika is responsible for sorting this out and plans to print the menus once the prices are ready. The delay is caused by the expiration of the dairy contract, which has led to all suppliers quoting again. Harish, who is handling the supplier prices, aims to have them fixed by November 24, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"new menus\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.5,
+      "calls": 2,
+      "tokens_in": 3280,
+      "tokens_out": 102
+    },
+    {
+      "id": "menus",
+      "kind": "follow the trail",
+      "question": "Why can't the new menus be printed yet, who is sorting that out, and what is slowing them down?",
+      "try": 5,
+      "answer": "The new menus can't be printed yet because the supplier prices are still not fixed. Devika is responsible for printing the menus, and she cannot proceed until Harish, who is in charge of fixing the supplier prices, completes this task. Harish is expected to finalize the prices by November 24, 2026, but the delay is due to expired contracts requiring new quotes from suppliers.",
+      "steps": [
+        "search_transcripts({\"query\":\"new menus\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.2,
+      "calls": 2,
+      "tokens_in": 3280,
+      "tokens_out": 100
+    },
+    {
+      "id": "menus-when",
+      "kind": "follow the trail",
+      "question": "When will the thing Devika is waiting for be ready?",
+      "try": 1,
+      "answer": "Devika is waiting for the supplier prices to be fixed, which Harish is responsible for. He mentioned in the \"Purchasing\" meeting on October 20, 2026, that he would have the prices ready by November 24, 2026. The delay was caused by the expiration of a dairy contract, which led to everyone quoting new prices.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Devika\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.8,
+      "calls": 2,
+      "tokens_in": 2906,
+      "tokens_out": 101
+    },
+    {
+      "id": "menus-when",
+      "kind": "follow the trail",
+      "question": "When will the thing Devika is waiting for be ready?",
+      "try": 2,
+      "answer": "Devika is waiting for the supplier prices to be fixed before she can print the new menus. Harish has the task of fixing the supplier prices, which he mentioned will be ready by November 24, 2026. The delay is due to the expiration of the dairy contract, which requires new quotes from suppliers.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Devika\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2906,
+      "tokens_out": 92
+    },
+    {
+      "id": "menus-when",
+      "kind": "follow the trail",
+      "question": "When will the thing Devika is waiting for be ready?",
+      "try": 3,
+      "answer": "Devika is waiting for the supplier prices to be fixed, which Harish is responsible for. He expects to have it ready by November 24, 2026. The delay is caused by the expiration of the dairy contract, which has led to everyone quoting again. This information comes from the Purchasing meeting on October 20, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Devika\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2906,
+      "tokens_out": 98
+    },
+    {
+      "id": "menus-when",
+      "kind": "follow the trail",
+      "question": "When will the thing Devika is waiting for be ready?",
+      "try": 4,
+      "answer": "Devika is waiting for the supplier prices to be fixed, which is the blocker for her task to print the new menus. Harish is responsible for fixing the supplier prices, and he mentioned that it would be ready by November 24, 2026. The delay was caused by the expiration of the dairy contract, which required everyone to quote again.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Devika\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2906,
+      "tokens_out": 99
+    },
+    {
+      "id": "menus-when",
+      "kind": "follow the trail",
+      "question": "When will the thing Devika is waiting for be ready?",
+      "try": 5,
+      "answer": "Devika is waiting for the supplier prices to be fixed, which is being handled by Harish. He has stated that he will complete this task by November 24, 2026. The delay is due to the expiration of the dairy contract, which has caused suppliers to re-quote.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Devika\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 2906,
+      "tokens_out": 87
+    },
+    {
+      "id": "ovens",
+      "kind": "follow the trail",
+      "question": "What do the new ovens depend on, who has it, and why has it taken so long?",
+      "try": 1,
+      "answer": "The new ovens depend on the gas certificate. Karan is responsible for obtaining it, and it has taken a long time due to the inspector canceling twice, which caused a three-week delay. The gas certificate is expected to be ready by January 7, 2027. This information comes from the Safety round-up meeting on November 17, 2026, and the Kitchen refit meeting on November 3, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"new ovens\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 3298,
+      "tokens_out": 111
+    },
+    {
+      "id": "ovens",
+      "kind": "follow the trail",
+      "question": "What do the new ovens depend on, who has it, and why has it taken so long?",
+      "try": 2,
+      "answer": "The new ovens depend on the gas certificate. Karan has it, and it is expected to be ready by January 7, 2027. The delay has been caused by the inspector canceling twice, which resulted in a loss of three weeks. This information comes from the meeting titled \"Safety round-up\" on November 17, 2026. \n\nPooja mentioned in the \"Kitchen refit\" meeting on November 3, 2026, that the new ovens will be installed on January 18, 2027, provided the gas certificate comes through.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-01-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"new ovens\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.3,
+      "calls": 3,
+      "tokens_in": 5387,
+      "tokens_out": 171
+    },
+    {
+      "id": "ovens",
+      "kind": "follow the trail",
+      "question": "What do the new ovens depend on, who has it, and why has it taken so long?",
+      "try": 3,
+      "answer": "The new ovens depend on the gas certificate. Karan has the gas certificate, which is expected to be ready by January 7, 2027. The delay has been caused by the inspector cancelling twice, resulting in a loss of three weeks. \n\nThis information comes from the \"Safety round-up\" meeting on November 17, 2026, and the \"Kitchen refit\" meeting on November 3, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"new ovens depend on\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 3300,
+      "tokens_out": 112
+    },
+    {
+      "id": "ovens",
+      "kind": "follow the trail",
+      "question": "What do the new ovens depend on, who has it, and why has it taken so long?",
+      "try": 4,
+      "answer": "The new ovens depend on the gas certificate. Karan has the responsibility to obtain it, and it is expected to be ready by January 7, 2027. The delay has occurred because the inspector canceled twice, which resulted in a loss of three weeks. This information comes from the \"Safety round-up\" meeting on November 17, 2026, and the \"Kitchen refit\" meeting on November 3, 2026. The new ovens are scheduled to be installed on January 18, 2027, once the gas certificate is obtained.",
+      "steps": [
+        "search_transcripts({\"query\":\"new ovens depend on\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 3300,
+      "tokens_out": 138
+    },
+    {
+      "id": "ovens",
+      "kind": "follow the trail",
+      "question": "What do the new ovens depend on, who has it, and why has it taken so long?",
+      "try": 5,
+      "answer": "The new ovens depend on the gas certificate. Karan has it, and it is expected to be ready by January 7, 2027. The delay has been caused because the inspector cancelled twice, resulting in a loss of three weeks. This information comes from the \"Safety round-up\" meeting on November 17, 2026. Pooja noted in the \"Kitchen refit\" meeting on November 3, 2026, that the ovens are scheduled to be installed on January 18, 2027, provided the gas certificate is obtained.",
+      "steps": [
+        "search_transcripts({\"query\":\"new ovens depend on\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 3300,
+      "tokens_out": 138
+    },
+    {
+      "id": "ovens-when",
+      "kind": "follow the trail",
+      "question": "Pooja needs something before the ovens go in. Who is getting it and by when?",
+      "try": 1,
+      "answer": "Pooja is responsible for installing the new ovens, which is due by January 18, 2027. She is blocked by the need for a gas certificate, which Karan is working on. Karan expects to have the gas certificate by January 7, 2027, but he experienced delays because the inspector canceled twice. This information was discussed in the meetings titled \"Kitchen refit\" on November 3, 2026, and \"Safety round-up\" on November 17, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2944,
+      "tokens_out": 134
+    },
+    {
+      "id": "ovens-when",
+      "kind": "follow the trail",
+      "question": "Pooja needs something before the ovens go in. Who is getting it and by when?",
+      "try": 2,
+      "answer": "Pooja is responsible for installing the new ovens, with a due date of January 18, 2027. This task is blocked by the gas certificate, which Karan is handling. He is expected to have it ready by January 7, 2027, but there has been a delay due to the inspector canceling twice, resulting in a three-week setback.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2944,
+      "tokens_out": 105
+    },
+    {
+      "id": "ovens-when",
+      "kind": "follow the trail",
+      "question": "Pooja needs something before the ovens go in. Who is getting it and by when?",
+      "try": 3,
+      "answer": "Pooja is responsible for installing the new ovens by January 18, 2027. This task is blocked by the need for a gas certificate. Karan is handling the gas certificate, which is expected to be ready by January 7, 2027. The delay in obtaining the certificate was caused by the inspector canceling twice, resulting in a loss of three weeks. This information was discussed in the meetings \"Safety round-up\" on November 17, 2026, and \"Kitchen refit\" on November 3, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.2,
+      "calls": 2,
+      "tokens_in": 2944,
+      "tokens_out": 142
+    },
+    {
+      "id": "ovens-when",
+      "kind": "follow the trail",
+      "question": "Pooja needs something before the ovens go in. Who is getting it and by when?",
+      "try": 4,
+      "answer": "Pooja is responsible for installing the new ovens, which is due by January 18, 2027. However, this task is blocked by the gas certificate, which Karan is handling. Karan is expected to obtain the gas certificate by January 7, 2027, after a delay caused by the inspector canceling twice, resulting in a loss of three weeks. This information was discussed in the Safety round-up meeting on November 17, 2026, and the Kitchen refit meeting on November 3, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2944,
+      "tokens_out": 140
+    },
+    {
+      "id": "ovens-when",
+      "kind": "follow the trail",
+      "question": "Pooja needs something before the ovens go in. Who is getting it and by when?",
+      "try": 5,
+      "answer": "Pooja needs the gas certificate before the new ovens can be installed. Karan is responsible for obtaining the gas certificate, which is due by January 7, 2027. The delay is caused by the inspector cancelling twice, resulting in a loss of three weeks. If the gas certificate is acquired on time, the ovens are scheduled to be installed on January 18, 2027. This information comes from the \"Kitchen refit\" meeting on November 3, 2026, and the \"Safety round-up\" meeting on November 17, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Pooja\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 2944,
+      "tokens_out": 146
+    },
+    {
+      "id": "january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 1,
+      "answer": "In January 2027, the following action items are due:\n\n1. **Get the gas certificate**\n   - Assignee: Karan\n   - Due date: January 7\n   - Meeting: Safety round-up (November 17, 2026)\n\n2. **Train the riders**\n   - Assignee: Karan\n   - Due date: January 15\n   - Meeting: Delivery trial (December 1, 2026)\n\n3. **Install the new ovens**\n   - Assignee: Pooja\n   - Due date: January 18\n   - Meeting: Kitchen refit (November 3, 2026)  \n   - Blocked by: Gas certificate\n\nThe gas certificate is expected to be completed by January 7, but it has been delayed due to inspection cancellations.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.2,
+      "calls": 2,
+      "tokens_in": 3174,
+      "tokens_out": 205
+    },
+    {
+      "id": "january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 2,
+      "answer": "In January 2027, the following action items are due:\n\n1. \"Get the gas certificate\" - assigned to Karan, due on January 7, 2027, from the meeting titled \"Safety round-up\" on November 17, 2026.\n2. \"Train the riders\" - assigned to Karan, due on January 15, 2027, from the meeting titled \"Delivery trial\" on December 1, 2026.\n3. \"Install the new ovens\" - assigned to Pooja, due on January 18, 2027, from the meeting titled \"Kitchen refit\" on November 3, 2026. This task is blocked by the \"Gas certificate.\"\n\nThe gas certificate, owned by Karan, is expected to be completed by January 7, 2027, after delays caused by the inspector cancelling twice.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 3174,
+      "tokens_out": 217
+    },
+    {
+      "id": "january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 3,
+      "answer": "In January 2027, the following tasks are due:\n\n1. **Get the gas certificate**  \n   - **Assignee**: Karan  \n   - **Due Date**: January 7, 2027  \n   - **Meeting**: Safety round-up (November 17, 2026)\n\n2. **Train the riders**  \n   - **Assignee**: Karan  \n   - **Due Date**: January 15, 2027  \n   - **Meeting**: Delivery trial (December 1, 2026)\n\n3. **Install the new ovens**  \n   - **Assignee**: Pooja  \n   - **Due Date**: January 18, 2027  \n   - **Blocked by**: Gas certificate   \n   - **Meeting**: Kitchen refit (November 3, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 2,
+      "tokens_in": 3174,
+      "tokens_out": 214
+    },
+    {
+      "id": "january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 4,
+      "answer": "In January 2027, there are three action items due:\n\n1. \"Get the gas certificate\" assigned to Karan, due on January 7, 2027 (from the meeting \"Safety round-up\" on November 17, 2026).\n2. \"Train the riders\" assigned to Karan, due on January 15, 2027 (from the meeting \"Delivery trial\" on December 1, 2026).\n3. \"Install the new ovens\" assigned to Pooja, due on January 18, 2027 (from the meeting \"Kitchen refit\" on November 3, 2026), which is blocked by the gas certificate.\n\nRegarding the blocker:\n- **Owner**: Karan\n- **Ready by**: January 7, 2027\n- **Cause of delay**: The inspector canceled twice, causing a loss of three weeks.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 2,
+      "tokens_in": 3174,
+      "tokens_out": 222
+    },
+    {
+      "id": "january",
+      "kind": "complete list",
+      "question": "What is due in January 2027?",
+      "try": 5,
+      "answer": "In January 2027, the following action items are due:\n\n1. **Get the gas certificate**\n   - Assignee: Karan\n   - Due date: January 7, 2027\n   - Meeting: Safety round-up (November 17, 2026)\n\n2. **Train the riders**\n   - Assignee: Karan\n   - Due date: January 15, 2027\n   - Meeting: Delivery trial (December 1, 2026)\n\n3. **Install the new ovens**\n   - Assignee: Pooja\n   - Due date: January 18, 2027\n   - Meeting: Kitchen refit (November 3, 2026)\n   - Blocked by: Gas certificate\n\nThe gas certificate, which is crucial for the installation of the new ovens, is currently with Karan and is expected to be completed by January 7, 2027, due to delays in inspections.",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-01\",\"due_to\":\"2027-01-31\"})"
+      ],
+      "problems": [],
+      "seconds": 5.1,
+      "calls": 2,
+      "tokens_in": 3174,
+      "tokens_out": 234
+    },
+    {
+      "id": "not-there-4",
+      "kind": "simple",
+      "question": "What did we decide about opening a second restaurant?",
+      "try": 1,
+      "answer": "There are no decisions specifically regarding opening a second restaurant in the meetings. The decisions noted include trying home delivery with one scooter, buying new ovens, and dropping the seafood section from the menu. You might want to clarify if this topic was mentioned using different terms in the meetings, but currently, it is not documented.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2022-12-27\",\"held_to\":\"2026-12-27\",\"owner\":null})",
+        "search_transcripts({\"query\":\"opening a second restaurant\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 3,
+      "tokens_in": 4448,
+      "tokens_out": 122
+    },
+    {
+      "id": "not-there-4",
+      "kind": "simple",
+      "question": "What did we decide about opening a second restaurant?",
+      "try": 2,
+      "answer": "There are no recorded decisions about opening a second restaurant in the meetings or transcripts. The search for related discussions also did not yield any information regarding this topic.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2026-01-01\",\"held_to\":\"2026-12-27\",\"owner\":\"second restaurant\"})",
+        "search_transcripts({\"query\":\"opening a second restaurant\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 3,
+      "tokens_in": 4052,
+      "tokens_out": 91
+    },
+    {
+      "id": "not-there-4",
+      "kind": "simple",
+      "question": "What did we decide about opening a second restaurant?",
+      "try": 3,
+      "answer": "The meetings do not mention any decision regarding opening a second restaurant.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-10-01\",\"held_to\":\"2026-12-27\",\"owner\":\"restaurant\"})",
+        "search_transcripts({\"query\":\"opening a second restaurant\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"second restaurant\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.7,
+      "calls": 4,
+      "tokens_in": 6177,
+      "tokens_out": 93
+    },
+    {
+      "id": "not-there-4",
+      "kind": "simple",
+      "question": "What did we decide about opening a second restaurant?",
+      "try": 4,
+      "answer": "There are no recorded decisions about opening a second restaurant in the meetings or transcripts. It seems this topic has not been discussed in relation to a formal decision.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":\"second restaurant\"})",
+        "search_transcripts({\"query\":\"opening a second restaurant\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.7,
+      "calls": 3,
+      "tokens_in": 4052,
+      "tokens_out": 91
+    },
+    {
+      "id": "not-there-4",
+      "kind": "simple",
+      "question": "What did we decide about opening a second restaurant?",
+      "try": 5,
+      "answer": "There are no decisions recorded about opening a second restaurant in any of the meetings. The search for relevant discussions also did not yield any excerpts that mention this topic.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":\"restaurant\"})",
+        "search_transcripts({\"query\":\"opening a second restaurant\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 3,
+      "tokens_in": 4050,
+      "tokens_out": 91
+    }
+  ]
+}

@@ -24,9 +24,11 @@ from pathlib import Path
 from evals.common import eval_settings, pct, write_results
 from evals.agent_cases import FRESH_MEETINGS, FRESH_QUESTIONS, MEETINGS, QUESTIONS, TODAY, TRAIL_MEETINGS, TRAIL_QUESTIONS, Q
 from evals.agent_cases import FINAL_MEETINGS, FINAL_QUESTIONS, OVERVIEW_QUESTIONS
+from evals.agent_cases import HANDOVER_MEETINGS, HANDOVER_QUESTIONS, LARGE_MEETINGS, LARGE_QUESTIONS, LIVE_MEETINGS, LIVE_QUESTIONS
+from evals.agent_cases import UNSEEN_LARGE_MEETINGS, UNSEEN_MEETINGS, UNSEEN_QUESTIONS
 from evals.pipeline import embed, fresh_eval_db
 
-from app.api.meetings import _labelled  # noqa: E402  (after evals.common pins temperature)
+from app.core.config import settings
 from app.models.action_item import ActionItem
 from app.models.decision import Decision
 from app.models.gap import Gap
@@ -35,7 +37,7 @@ from app.models.meeting_chunk import MeetingChunk
 from app.models.user import User
 from app.services import llm
 from app.services.chunking import chunk_text
-from app.services.rag_context import meetings_overview
+from app.services.rag_context import label_chunk, meetings_overview
 from app.services.retrieval import retrieve_chunks
 
 
@@ -59,7 +61,12 @@ llm.client.chat.completions.create = _metered
 SETS = {"main": (MEETINGS, QUESTIONS), "fresh": (FRESH_MEETINGS, FRESH_QUESTIONS),
         "trail": (TRAIL_MEETINGS, TRAIL_QUESTIONS),
         "final": (FINAL_MEETINGS, FINAL_QUESTIONS),
-        "overview": (MEETINGS, OVERVIEW_QUESTIONS)}
+        "overview": (MEETINGS, OVERVIEW_QUESTIONS),
+        "live": (LIVE_MEETINGS, LIVE_QUESTIONS),
+        "handover": (HANDOVER_MEETINGS, HANDOVER_QUESTIONS),
+        "large": (LARGE_MEETINGS, LARGE_QUESTIONS),
+        "unseen": (UNSEEN_MEETINGS, UNSEEN_QUESTIONS),
+        "unseen-large": (UNSEEN_LARGE_MEETINGS, UNSEEN_QUESTIONS)}
 
 
 # ── Data ─────────────────────────────────────────────────────────────────────
@@ -86,18 +93,20 @@ def seed(db, meetings):
 
 # ── The two ways of answering ────────────────────────────────────────────────
 
-def answer_before(db, user, question: str) -> tuple[str, list]:
+def answer_before(db, user, question: str, history: list[dict]) -> tuple[str, list]:
     """What POST /meetings/query did before the agent: one search, one prompt."""
     meetings = db.query(Meeting).filter(Meeting.user_id == user.id).order_by(Meeting.created_at.desc()).all()
-    chunks = retrieve_chunks(db, llm.embed_texts([question])[0], user_id=user.id)
-    return llm.answer_with_context(question, _labelled(chunks, {m.id: m for m in meetings}),
-                                   metadata=meetings_overview(meetings), today=TODAY), []
+    standalone = llm.condense_question(question, history)
+    chunks = retrieve_chunks(db, llm.embed_texts([standalone])[0], user_id=user.id)
+    return llm.answer_with_context(question, [label_chunk(c.text, c.meeting) for c in chunks],
+                                   metadata=meetings_overview(meetings), history=history, today=TODAY,
+                                   interpreted=standalone), []
 
 
-def answer_agent(db, user, question: str) -> tuple[str, list]:
+def answer_agent(db, user, question: str, history: list[dict]) -> tuple[str, list]:
     from app.services.agent import run_agent
 
-    result = run_agent(db, user.id, question, today=TODAY)
+    result = run_agent(db, user.id, question, history, today=TODAY)
     return result.answer, [f"{s.tool}({s.arguments})" for s in result.steps]
 
 
@@ -112,6 +121,7 @@ def grade(q: Q, answer: str) -> list[str]:
 def run(mode: str, repeats: int, question_set: str) -> Path:
     meetings, questions = SETS[question_set]
     answer_fn = {"before": answer_before, "agent": answer_agent}[mode]
+    settings.openai_temperature = None   # as in production, so scores include its run-to-run variation
     sessions = fresh_eval_db()
     with sessions() as db:
         user_id = seed(db, meetings).id
@@ -121,7 +131,11 @@ def run(mode: str, repeats: int, question_set: str) -> Path:
         _local.calls = _local.tokens_in = _local.tokens_out = 0
         started = time.perf_counter()
         with sessions() as db:
-            answer, steps = answer_fn(db, db.get(User, user_id), q.ask)
+            user, history = db.get(User, user_id), []
+            if q.after:
+                earlier, _ = answer_fn(db, user, q.after, [])
+                history = [{"role": "user", "content": q.after}, {"role": "assistant", "content": earlier}]
+            answer, steps = answer_fn(db, user, q.ask, history)
         return {"id": q.id, "kind": q.kind, "question": q.ask, "try": n, "answer": answer, "steps": steps,
                 "problems": grade(q, answer or ""), "seconds": round(time.perf_counter() - started, 1),
                 "calls": _local.calls, "tokens_in": _local.tokens_in, "tokens_out": _local.tokens_out}

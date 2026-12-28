@@ -1,0 +1,440 @@
+{
+  "kind": "agent-large-agent",
+  "created_at": "20261228-163930",
+  "mode": "agent",
+  "set": "large",
+  "summary": {
+    "passed": 1.0,
+    "by_kind": {
+      "follow the trail": 1.0,
+      "follow-up": 1.0
+    },
+    "seconds": 6.514285714285715,
+    "calls": 3.142857142857143,
+    "tokens_in": 4809.678571428572,
+    "tokens_out": 183.17857142857142,
+    "cost_per_1000": 0.8313589285714286
+  },
+  "rows": [
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 1,
+      "answer": "Ravi is waiting on Sara, who is responsible for finalizing the brand photos. She expects to have them ready by January 8, 2027. The delay is caused by the photographer falling ill, which resulted in a lost week. This information comes from the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 2998,
+      "tokens_out": 96
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 2,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos, which are due by January 8, 2027. The delay is caused by the photographer falling ill, which resulted in a lost week. This information is from the \"Design weekly\" meeting on December 18, 2026. Ravi cannot publish the pages until the brand photos are ready, which he plans to do by January 15, 2027, as discussed in the \"Website launch\" meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.3,
+      "calls": 2,
+      "tokens_in": 2998,
+      "tokens_out": 132
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 3,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos, which are needed for him to publish the pages. Sara said she would have the photos ready by January 8, 2027. The delay occurred because the photographer fell ill, resulting in a lost week. This information was discussed in the \"Design weekly\" meeting on December 18, 2026. Ravi's action item to publish the pages is due on January 15, 2027, but he can't start until the brand photos are complete, as mentioned in the \"Website launch\" meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.7,
+      "calls": 2,
+      "tokens_in": 2998,
+      "tokens_out": 150
+    },
+    {
+      "id": "ravi",
+      "kind": "follow the trail",
+      "question": "Ravi can't publish the pages yet. Who is he waiting on, by when, and why is it late?",
+      "try": 4,
+      "answer": "Ravi is waiting on Sara to finalize the brand photos. Sara expects to have them ready by January 8, 2027. The delay is because the photographer fell ill, which caused a loss of one week. This information was discussed in the \"Design weekly\" meeting on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Ravi\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2998,
+      "tokens_out": 92
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 1,
+      "answer": "The excerpts from the meetings do not provide additional information on other tasks that Sara is currently working on. Specifically, the meetings discuss various topics, but they do not mention any other work or responsibilities for Sara apart from the brand photos. Therefore, the meetings do not have information about what else Sara is working on.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.6,
+      "calls": 4,
+      "tokens_in": 6016,
+      "tokens_out": 202
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 2,
+      "answer": "Sara is currently working on finalizing the brand photos, which is due by January 8, 2027. This task was mentioned in the \"Design weekly\" meeting held on December 18, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Sara\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.5,
+      "calls": 4,
+      "tokens_in": 5840,
+      "tokens_out": 224
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 3,
+      "answer": "The meetings do not provide additional information about other tasks Sara is working on besides the brand photos. Only the \"Design weekly\" meeting on December 18, 2026, mentions the photos and their delay. There is no record of Sara being assigned to other projects or tasks in the available meeting transcripts.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 6050,
+      "tokens_out": 218
+    },
+    {
+      "id": "ravi-she",
+      "kind": "follow-up",
+      "question": "and what else is she working on?",
+      "try": 4,
+      "answer": "The meetings do not provide additional details about other specific tasks that Sara is working on. The only mention related to her workload is the brand photos, which she is finalizing after a delay due to the photographer's illness.",
+      "steps": [
+        "search_transcripts({\"query\":\"Sara\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.6,
+      "calls": 4,
+      "tokens_in": 5972,
+      "tokens_out": 162
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 1,
+      "answer": "Kabir hasn't booked the movers because he is blocked by the legal department clearing the lease. Anita is holding it up; she is reviewing the lease due to changes made by the landlord, specifically to the exit clause, and expects to be done by December 30, 2026. Once the legal clearance is obtained, Kabir will book the movers by January 11, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 2978,
+      "tokens_out": 107
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 2,
+      "answer": "Kabir hasn't booked the movers because he is waiting for the legal team to clear the lease. This task is being handled by Anita, who is expected to complete the lease review by December 30, 2026. The delay is caused by changes made to the exit clause by the landlord, which required Anita to start her review again.",
+      "steps": [
+        "search_transcripts({\"query\":\"Kabir booked the movers\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.2,
+      "calls": 2,
+      "tokens_in": 3404,
+      "tokens_out": 93
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 3,
+      "answer": "Kabir hasn't booked the movers because he is blocked by the legal team's need to clear the lease. This task is being handled by Anita, who is reviewing the lease after the landlord changed the exit clause. She stated she would be finished with her review by December 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2978,
+      "tokens_out": 87
+    },
+    {
+      "id": "kabir",
+      "kind": "follow the trail",
+      "question": "Why hasn't Kabir booked the movers? Who is holding it up, and when will they be done?",
+      "try": 4,
+      "answer": "Kabir hasn't booked the movers because he is blocked by the legal team clearing the lease. Anita is handling this task and is expected to finish by December 30, 2026. The delay is due to a change in the landlord's exit clause, which required her to start the review process again. Kabir plans to book the movers by January 11, 2027, once the lease is cleared. This information comes from the \"Office move\" meeting on November 23, 2026, and additional details from the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kabir\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2978,
+      "tokens_out": 149
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 1,
+      "answer": "Anita has two tasks on her plate:\n\n1. Review the lease, which is due on December 30, 2026. This task is related to the \"Legal sync\" meeting on November 30, 2026.\n2. Update the visitor policy, which is due on January 12, 2027. This task is also from the \"Legal sync\" meeting.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.1,
+      "calls": 4,
+      "tokens_in": 5905,
+      "tokens_out": 251
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 2,
+      "answer": "Anita currently has two action items:\n\n1. **Review the lease** - due by December 30, 2026. This task is related to her current review of the lease that is holding up Kabir's movers.\n   \n2. **Update the visitor policy** - due by January 12, 2027. \n\nBoth tasks are from the \"Legal sync\" meeting held on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.9,
+      "calls": 4,
+      "tokens_in": 5845,
+      "tokens_out": 230
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 3,
+      "answer": "Anita has two tasks on her plate:\n\n1. Review the lease, which is due by December 30, 2026. This task is discussed in the \"Legal sync\" meeting on November 30, 2026.\n2. Update the visitor policy, due by January 12, 2027, also mentioned in the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.7,
+      "calls": 4,
+      "tokens_in": 5895,
+      "tokens_out": 250
+    },
+    {
+      "id": "kabir-she",
+      "kind": "follow-up",
+      "question": "What else is on her plate?",
+      "try": 4,
+      "answer": "Anita is currently working on two action items:\n\n1. **Review the lease** - Due by December 30, 2026. This is part of the \"Legal sync\" meeting on November 30, 2026.\n2. **Update the visitor policy** - Due by January 12, 2027. This is also from the \"Legal sync\" meeting on November 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Anita\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 5795,
+      "tokens_out": 203
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 1,
+      "answer": "Farhan's desk setup is dependent on completing new cabling being installed. He needs this from Leena, who is expected to finish it by January 22, 2027. The delay is due to the contractor being double-booked. Farhan plans to set up the desks by January 29, 2027. This information comes from the IT planning meeting held on December 7, 2026, and the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 3098,
+      "tokens_out": 125
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 2,
+      "answer": "Farhan's desk setup is delayed due to the new cabling being installed. He needs this work from Leena, who is expected to complete it by January 22, 2027. The delay is caused by the contractor double-booking. \n\nFarhan plans to set up the desks by January 29, 2027, after the cabling is finished.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 3098,
+      "tokens_out": 103
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 3,
+      "answer": "Farhan needs the new cabling to be completed by Leena, who is expected to finish it by January 22, 2027. The delay was caused because the contractor double-booked their schedule. Farhan's setup for the desks is due by January 29, 2027, but it can't proceed until the cabling is installed. This information comes from the IT planning meeting on December 7, 2026, and the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 3098,
+      "tokens_out": 129
+    },
+    {
+      "id": "farhan",
+      "kind": "follow the trail",
+      "question": "Farhan's desk setup is late. Who does he need something from, by when, and what went wrong?",
+      "try": 4,
+      "answer": "Farhan's desk setup is late because he is waiting for the new cabling to be installed, which is being handled by Leena. The cabling is scheduled to be finished by January 22, 2027. The delay was caused by the contractor double-booking, which has pushed back the installation. \n\nFarhan aims to complete the desk setup by January 29, 2027, once the new cabling is in place.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 3098,
+      "tokens_out": 118
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 1,
+      "answer": "After finishing the cabling by January 22, 2027, Leena will start on the kitchen fit-out, which is due by February 10, 2027. This information is from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.5,
+      "calls": 4,
+      "tokens_in": 6223,
+      "tokens_out": 219
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 2,
+      "answer": "After finishing the cabling for Farhan's desk setup on January 22, 2027, Leena will start working on the kitchen fit-out, which is due by February 10, 2027. This information comes from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena after January 22, 2027\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.2,
+      "calls": 4,
+      "tokens_in": 6170,
+      "tokens_out": 202
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 3,
+      "answer": "After January 22, 2027, once Leena completes the cabling, she will start on the kitchen fit-out, which is due by February 10, 2027. This information is from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.8,
+      "calls": 4,
+      "tokens_in": 6181,
+      "tokens_out": 200
+    },
+    {
+      "id": "farhan-she",
+      "kind": "follow-up",
+      "question": "And what is she doing after that?",
+      "try": 4,
+      "answer": "After finishing the cabling on January 22, 2027, Leena will start work on the kitchen fit-out, which is due by February 10, 2027. This information is from the Facilities meeting on December 14, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Leena\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.3,
+      "calls": 4,
+      "tokens_in": 6219,
+      "tokens_out": 218
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 1,
+      "answer": "Farhan has two action items to complete:\n\n1. **Set up the desks**\n   - Due Date: January 29, 2027\n   - Blocked by: New cabling being installed (waiting for Leena to finish)\n   - Related Meeting: \"IT planning\" on December 7, 2026\n\n2. **Replace the printers**\n   - Due Date: February 5, 2027\n   - Not currently blocked by any task\n   - Related Meeting: \"IT planning\" on December 7, 2026\n\nHe needs to ensure the cabling is finished by January 22, 2027, to proceed with setting up the desks.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.5,
+      "calls": 4,
+      "tokens_in": 6464,
+      "tokens_out": 314
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 2,
+      "answer": "Farhan has two action items to complete:\n\n1. **Set up the desks** - Due by January 29, 2027. This is blocked by the new cabling being installed, which is expected to be finished by January 22, 2027. This information comes from the \"IT planning\" meeting on December 7, 2026.\n\n2. **Replace the printers** - Due by February 5, 2027. There is no blocker mentioned for this task, also discussed in the \"IT planning\" meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.9,
+      "calls": 4,
+      "tokens_in": 6464,
+      "tokens_out": 292
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 3,
+      "answer": "Farhan has two action items to complete:\n\n1. **Set up the desks** - Due by January 29, 2027. This task is currently blocked by the installation of new cabling, which is expected to be completed by January 22, 2027. This was discussed in the \"IT planning\" meeting on December 7, 2026.\n\n2. **Replace the printers** - Due by February 5, 2027. This task is not blocked by anything and is also from the \"IT planning\" meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.2,
+      "calls": 4,
+      "tokens_in": 6444,
+      "tokens_out": 283
+    },
+    {
+      "id": "farhan-he",
+      "kind": "follow-up",
+      "question": "What else does he have to do?",
+      "try": 4,
+      "answer": "Farhan has two action items to complete:\n\n1. Set up the desks, with a due date of January 29, 2027. This task is blocked by the installation of new cabling, which is expected to be completed by Leena on January 22, 2027.\n\n2. Replace the printers, with a due date of February 5, 2027. This task is not blocked by anything.\n\nBoth action items were discussed in the IT planning meeting on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Farhan\",\"due_from\":null,\"due_to\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.8,
+      "calls": 4,
+      "tokens_in": 6466,
+      "tokens_out": 280
+    }
+  ]
+}

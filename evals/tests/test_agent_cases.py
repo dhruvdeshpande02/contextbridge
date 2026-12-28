@@ -29,6 +29,6 @@ def test_not_found_pattern():
 def test_every_expected_answer_is_said_in_a_transcript(meetings, questions):
     said = "\n".join(line for m in meetings for line in m.said)
     for q in questions:
-        if q.id not in ("not-there", "not-there-2", "not-there-3", "not-there-4", "kavya-count", "banners", *OVERVIEW_IDS):   # an absence, and a total nobody says aloud
+        if q.id not in ("not-there", "not-there-2", "not-there-3", "not-there-4", "kavya-count", "banners", "overdue", "most-items", *OVERVIEW_IDS):   # an absence, and a total nobody says aloud
             for pattern in q.need:
                 assert re.search(pattern, said, re.I), (q.id, pattern)
