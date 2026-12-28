@@ -23,8 +23,9 @@ const STEP_TEXT: Record<string, string> = {
   get_meeting: "Reading one meeting closely…",
 };
 
-/** Question-and-answer thread, used for one meeting and for all of them. */
-export function Conversation({ ask, examples, placeholder, waitingText, titles, compact, tourId }: {
+/** Question-and-answer thread, used for one meeting and for all of them.
+    With `aside`, wide screens show the examples and that content in a second column. */
+export function Conversation({ ask, examples, placeholder, waitingText, titles, compact, tourId, aside }: {
   ask: (question: string, history: ChatTurn[]) => AsyncGenerator<StreamEvent>;
   examples: string[];
   placeholder: string;
@@ -32,6 +33,7 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
   titles?: Record<string, string>;   // meeting id -> title, for naming sources
   compact?: boolean;
   tourId?: string;
+  aside?: React.ReactNode;
 }) {
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -75,8 +77,8 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
     }
   };
 
-  return (
-    <div>
+  const thread = (
+    <div className="min-w-0">
       {turns.length > 0 && (
         <div className="mb-8 space-y-9" aria-live="polite" aria-busy={busy}>
           {turns.map((t, i) => {
@@ -118,7 +120,8 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
           placeholder={turns.length ? "Ask a follow-up" : placeholder}
           value={question}
           onChange={e => setQuestion(e.target.value)}
-          rows={turns.length || compact ? 2 : 3}
+          rows={turns.length || compact ? 2 : aside ? 8 : 3}
+          className={aside && !turns.length ? "max-lg:h-32" : undefined}
           onKeyDown={e => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); }
           }}
@@ -132,19 +135,31 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
         </div>
       </div>
 
-      {turns.length === 0 && (
-        <div className="mt-6">
-          <p className="mb-3 text-muted">Or try one of these</p>
+    </div>
+  );
+
+  const exampleList = (
+          <>
+          <p className="mb-3 text-muted">{aside ? "Try one of these" : "Or try one of these"}</p>
           <ul className="space-y-2">
             {examples.map(q => (
               <li key={q}>
-                <button onClick={() => send(q)}
-                  className={cn("w-full rounded-2xl bg-shade px-5 py-3.5 text-left font-semibold leading-snug transition-colors hover:bg-accent-soft", !compact && "text-lg")}>{q}</button>
+                <button onClick={() => send(q)} disabled={busy}
+                  className={cn("w-full rounded-2xl px-5 py-3.5 text-left font-semibold leading-snug transition-colors hover:bg-accent-soft disabled:opacity-50", aside ? "bg-paper" : "bg-shade")}>{q}</button>
               </li>
             ))}
           </ul>
-        </div>
-      )}
+          </>
+  );
+
+  if (!aside) return <>{thread}{turns.length === 0 && <div className="mt-6">{exampleList}</div>}</>;
+  return (
+    <div className="gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem]">
+      {thread}
+      <aside className={cn("mt-10 self-start rounded-3xl bg-shade p-7 lg:sticky lg:top-24 lg:mt-0", turns.length > 0 && "hidden lg:block")}>
+        {exampleList}
+        <div className="mt-8">{aside}</div>
+      </aside>
     </div>
   );
 }

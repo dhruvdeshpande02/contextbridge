@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Files, Calendar, MessageCircleQuestionMark, Ellipsis } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
-import { BridgeLogo } from "@/components/brain-illustration";
+import { BridgeLogo } from "@/components/bridge-logo";
 import { Button } from "@/components/ui/button";
 import { useWalkthrough } from "@/components/walkthrough/walkthrough-context";
 

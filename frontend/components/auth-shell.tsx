@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { login } from "@/lib/api";
 import { auth } from "@/lib/auth";
 import { Arches } from "@/components/arches";
-import { BridgeLogo } from "@/components/brain-illustration";
+import { BridgeLogo } from "@/components/bridge-logo";
 import { Button } from "@/components/ui/button";
 import { ErrorNote } from "@/components/ui/error-note";
 import { Input } from "@/components/ui/input";
