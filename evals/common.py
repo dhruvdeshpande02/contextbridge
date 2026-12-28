@@ -72,7 +72,13 @@ def cached(namespace: str, key: str, fn, *, refresh: bool = False):
         return json.loads(path.read_text(encoding="utf-8"))
     value = fn()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    # Written elsewhere and moved into place, so a parallel run never reads half a file.
+    part = path.with_suffix(f".{os.getpid()}.part")
+    part.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    try:
+        part.replace(path)
+    except PermissionError:  # Windows: another run is using the same entry, which holds the same value
+        part.unlink()
     return value
 
 

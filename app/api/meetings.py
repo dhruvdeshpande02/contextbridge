@@ -1,4 +1,5 @@
 import json
+import logging
 import uuid
 from datetime import date
 
@@ -28,11 +29,14 @@ from app.schemas.meeting import (
     MeetingQueryOut,
     MeetingUpload,
 )
+from app.services.agent import AgentResult, agent_events, run_agent
 from app.services.llm import answer_with_context, condense_question, embed_texts, stream_answer_with_context
-from app.services.rag_context import label_chunk, meeting_digest, meetings_overview
+from app.services.rag_context import label_chunk, meeting_digest
 from app.services.retrieval import retrieve_chunks
 from app.services.transcript_parser import parse_transcript
 from app.tasks.process_meeting import process_meeting_task
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/meetings", tags=["meetings"])
 
@@ -265,7 +269,7 @@ def get_meeting(meeting_id: uuid.UUID, db: Session = Depends(get_db), user: User
 
 # ── Q&A (RAG) ────────────────────────────────────────────────────────────────
 #
-# Each question goes:  history + question --condense_question--> standalone
+# A question about one meeting goes:  history + question --condense_question--> standalone
 # question --embed--> vector search --> labelled excerpts + extracted summary
 # --> answer. The ORIGINAL question and the history go to the answer model;
 # the standalone rewrite is only used to search.
@@ -275,11 +279,11 @@ def _history(payload: MeetingQuery) -> list[dict]:
     return [t.model_dump() for t in payload.history]
 
 
-def _search(db: Session, payload: MeetingQuery, *, meeting_id=None, user_id=None) -> tuple[str, list[MeetingChunk]]:
+def _search(db: Session, payload: MeetingQuery, meeting_id: uuid.UUID) -> tuple[str, list[MeetingChunk]]:
     """Returns (standalone question, top chunks)."""
     standalone = condense_question(payload.question, _history(payload))
     [query_embedding] = embed_texts([standalone])
-    return standalone, retrieve_chunks(db, query_embedding, meeting_id=meeting_id, user_id=user_id)
+    return standalone, retrieve_chunks(db, query_embedding, meeting_id=meeting_id)
 
 
 def _completed_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meeting:
@@ -289,16 +293,8 @@ def _completed_meeting(meeting_id: uuid.UUID, db: Session, user: User) -> Meetin
     return meeting
 
 
-def _user_meetings(db: Session, user: User) -> list[Meeting]:
-    return db.query(Meeting).filter(Meeting.user_id == user.id).order_by(Meeting.created_at.desc()).all()
-
-
 def _labelled(chunks: list[MeetingChunk], meetings_by_id: dict) -> list[str]:
     return [label_chunk(c.text, meetings_by_id[c.meeting_id]) for c in chunks]
-
-
-def _sources(chunks: list[MeetingChunk]) -> list[uuid.UUID]:
-    return list(dict.fromkeys(c.meeting_id for c in chunks))  # unique, in rank order
 
 
 @router.post("/{meeting_id}/ask", response_model=MeetingAskOut)
@@ -311,7 +307,7 @@ def ask_meeting(
     user: User = Depends(get_current_user),
 ):
     meeting = _completed_meeting(meeting_id, db, user)
-    standalone, chunks = _search(db, payload, meeting_id=meeting.id)
+    standalone, chunks = _search(db, payload, meeting.id)
     if not chunks:
         return MeetingAskOut(answer="No content found for this meeting.")
 
@@ -331,7 +327,7 @@ def ask_meeting_stream(
     user: User = Depends(get_current_user),
 ):
     meeting = _completed_meeting(meeting_id, db, user)
-    standalone, chunks = _search(db, payload, meeting_id=meeting.id)
+    standalone, chunks = _search(db, payload, meeting.id)
     context = _labelled(chunks, {meeting.id: meeting})
     metadata = meeting_digest(meeting)
     history = _history(payload)
@@ -352,48 +348,49 @@ def ask_meeting_stream(
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
+# Questions across all meetings go to the agent, which looks up what it needs
+# instead of being handed a fixed set of excerpts.
+
+NO_MEETINGS = "No processed meetings found to search yet."
+
+
+def _has_completed_meeting(db: Session, user: User) -> bool:
+    return db.query(Meeting.id).filter(Meeting.user_id == user.id, Meeting.status == "completed").first() is not None
+
+
 @router.post("/query", response_model=MeetingQueryOut)
 @limiter.limit("20/minute")
 def query_meetings(request: Request, payload: MeetingQuery, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    all_meetings = _user_meetings(db, user)
-    if not any(m.status == "completed" for m in all_meetings):
-        return MeetingQueryOut(answer="No processed meetings found to search yet.", sources=[])
-
-    standalone, top_chunks = _search(db, payload, user_id=user.id)
-    context = _labelled(top_chunks, {m.id: m for m in all_meetings})
-    answer = answer_with_context(payload.question, context, metadata=meetings_overview(all_meetings),
-                                 history=_history(payload), interpreted=standalone)
-    return MeetingQueryOut(answer=answer, sources=_sources(top_chunks))
+    if not _has_completed_meeting(db, user):
+        return MeetingQueryOut(answer=NO_MEETINGS, sources=[])
+    result = run_agent(db, user.id, payload.question, _history(payload))
+    return MeetingQueryOut(answer=result.answer, sources=result.sources)
 
 
 @router.post("/query/stream")
 @limiter.limit("20/minute")
 def query_meetings_stream(request: Request, payload: MeetingQuery, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    all_meetings = _user_meetings(db, user)
-    if not any(m.status == "completed" for m in all_meetings):
-        def empty_stream():
-            yield _sse({"type": "sources", "sources": []})
-            yield _sse({"type": "token", "text": "No processed meetings found to search yet."})
-            yield _sse({"type": "done"})
-        return StreamingResponse(empty_stream(), media_type="text/event-stream")
-
-    standalone, top_chunks = _search(db, payload, user_id=user.id)
-    context = _labelled(top_chunks, {m.id: m for m in all_meetings})
-    metadata = meetings_overview(all_meetings)
-    history = _history(payload)
-    sources = [str(mid) for mid in _sources(top_chunks)]
+    # Read now: FastAPI closes the session before the stream starts.
+    user_id, ready, history = user.id, _has_completed_meeting(db, user), _history(payload)
 
     def event_stream():
-        # Sources are known up front (from the vector search), so send them
-        # before the first token — the UI can render source chips immediately
-        # instead of waiting for the answer to finish.
-        yield _sse({"type": "sources", "sources": sources})
+        if not ready:
+            yield _sse({"type": "sources", "sources": []})
+            yield _sse({"type": "token", "text": NO_MEETINGS})
+            yield _sse({"type": "done"})
+            return
         try:
-            for token in stream_answer_with_context(payload.question, context, metadata=metadata,
-                                                    history=history, interpreted=standalone):
-                yield _sse({"type": "token", "text": token})
-        except Exception as exc:
-            yield _sse({"type": "error", "message": str(exc)})
+            for event in agent_events(db, user_id, payload.question, history):
+                if isinstance(event, AgentResult):
+                    yield _sse({"type": "sources", "sources": event.sources})
+                    yield _sse({"type": "token", "text": event.answer})
+                else:
+                    yield _sse({"type": "step", "tool": event})
+        except Exception:
+            logger.exception("Agent failed")
+            yield _sse({"type": "error", "message": "The answer didn't come through. Ask again."})
+        finally:
+            db.close()   # the agent's lookups reopened it, so hand the connection back
         yield _sse({"type": "done"})
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")

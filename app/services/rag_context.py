@@ -6,8 +6,9 @@ Builds the context the Q&A model sees, besides the question itself:
                         never merges two people/projects from different meetings
   * meeting_digest    - the decisions, action items and gaps already extracted
                         for a meeting (owners, assignees, due dates, risk levels)
-  * meetings_overview - for cross-meeting questions: every meeting with its
-                        status and date, plus the digests of recent meetings
+  * meetings_overview - every meeting with its status and date, plus the digests
+                        of recent meetings. The Ask AI page used this before the
+                        agent; evals/run_agent.py still compares against it.
 
 Used by the Q&A routes and by the eval harness, so both see the same prompt.
 """

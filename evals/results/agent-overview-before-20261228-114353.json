@@ -1,0 +1,591 @@
+{
+  "kind": "agent-overview-before",
+  "created_at": "20261228-114353",
+  "mode": "before",
+  "set": "overview",
+  "summary": {
+    "passed": 0.475,
+    "by_kind": {
+      "overview": 0.475
+    },
+    "seconds": 4.850000000000001,
+    "calls": 1.0,
+    "tokens_in": 2526.25,
+    "tokens_out": 184.05,
+    "cost_per_1000": 0.4893675
+  },
+  "rows": [
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 1,
+      "answer": "The meetings raised the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThese risks remain unresolved as per the meeting summaries and excerpts.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/",
+        "missing /Apple/"
+      ],
+      "seconds": 6.2,
+      "calls": 1,
+      "tokens_in": 2565,
+      "tokens_out": 91
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 2,
+      "answer": "The meetings raised the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThese risks remain unresolved as of the latest meeting on December 21, 2026.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/",
+        "missing /Apple/"
+      ],
+      "seconds": 6.5,
+      "calls": 1,
+      "tokens_in": 2565,
+      "tokens_out": 97
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 3,
+      "answer": "The meetings raised the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThese risks remain unresolved as of the latest meeting on December 21, 2026.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/",
+        "missing /Apple/"
+      ],
+      "seconds": 6.8,
+      "calls": 1,
+      "tokens_in": 2565,
+      "tokens_out": 97
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 4,
+      "answer": "The meetings raised the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThese risks remain unresolved as of the latest meeting on December 21, 2026.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/",
+        "missing /Apple/"
+      ],
+      "seconds": 6.6,
+      "calls": 1,
+      "tokens_in": 2565,
+      "tokens_out": 97
+    },
+    {
+      "id": "all-risks",
+      "kind": "overview",
+      "question": "What risks were raised but never resolved?",
+      "try": 5,
+      "answer": "The meetings raised the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThese risks remain unresolved as of the latest meeting on December 21, 2026.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/",
+        "missing /Apple/"
+      ],
+      "seconds": 6.8,
+      "calls": 1,
+      "tokens_in": 2565,
+      "tokens_out": 97
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 1,
+      "answer": "The meetings mention the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThere are no other high risks mentioned in the meetings.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 6.3,
+      "calls": 1,
+      "tokens_in": 2513,
+      "tokens_out": 90
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 2,
+      "answer": "The meetings mention the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThere are no other high risks mentioned in the meetings.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 4.5,
+      "calls": 1,
+      "tokens_in": 2513,
+      "tokens_out": 90
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 3,
+      "answer": "The meetings mention the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nNo high risks were identified in the other meetings. Therefore, the only high risk mentioned across all meetings is from the \"Security audit prep\" meeting.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 4.4,
+      "calls": 1,
+      "tokens_in": 2513,
+      "tokens_out": 109
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 4,
+      "answer": "The meetings mention the following unresolved risks:\n\n1. **Year end wrap-up (2026-12-21)**: Redshift is still being billed (medium risk).\n2. **Security audit prep (2026-11-23)**: Two old API keys have no known owner (high risk).\n\nThe only high risk identified across all meetings is the unresolved risk from the **Security audit prep** meeting regarding the two old API keys.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 4.1,
+      "calls": 1,
+      "tokens_in": 2513,
+      "tokens_out": 88
+    },
+    {
+      "id": "high-risks",
+      "kind": "overview",
+      "question": "Which high risks came up across all my meetings?",
+      "try": 5,
+      "answer": "The meetings mention the following unresolved risks:\n\n1. **Meeting: \"Year end wrap-up\" (2026-12-21)**\n   - Unresolved risk [medium]: Redshift is still being billed.\n\n2. **Meeting: \"Security audit prep\" (2026-11-23)**\n   - Unresolved risk [high]: Two old API keys have no known owner.\n\nThere are no other high risks mentioned in the meetings.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 4.3,
+      "calls": 1,
+      "tokens_in": 2513,
+      "tokens_out": 90
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 1,
+      "answer": "Meera owns the following decisions:\n\n1. **Meeting: \"Pricing workshop\" (meeting date: 2026-11-30)**\n   - Decision: Keep three pricing tiers (owner: Meera).\n\n2. **Meeting: \"Finance sync\" (meeting date: 2026-11-02)**\n   - Decision: Freeze the travel budget until April (owner: Meera).",
+      "steps": [],
+      "problems": [
+        "missing /support engineer/",
+        "missing /refund/"
+      ],
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 2499,
+      "tokens_out": 81
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 2,
+      "answer": "Meera owns the following decisions:\n\n1. From the meeting \"Pricing workshop\" (2026-11-30):\n   - Decision: Keep three pricing tiers.\n\n2. From the meeting \"Finance sync\" (2026-11-02):\n   - Decision: Freeze the travel budget until April. \n\nThese are the only decisions attributed to Meera across the processed meetings.",
+      "steps": [],
+      "problems": [
+        "missing /support engineer/",
+        "missing /refund/"
+      ],
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 2499,
+      "tokens_out": 76
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 3,
+      "answer": "Meera owns the following decisions:\n\n1. **Meeting: \"Pricing workshop\" (2026-11-30)**\n   - Decision: Keep three pricing tiers (owner: Meera).\n\n2. **Meeting: \"Finance sync\" (2026-11-02)**\n   - Decision: Freeze the travel budget until April (owner: Meera).",
+      "steps": [],
+      "problems": [
+        "missing /support engineer/",
+        "missing /refund/"
+      ],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2499,
+      "tokens_out": 73
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 4,
+      "answer": "Meera owns the following decisions:\n\n1. From the meeting \"Pricing workshop\" (2026-11-30):\n   - Decision: Keep three pricing tiers.\n\n2. From the meeting \"Finance sync\" (2026-11-02):\n   - Decision: Freeze the travel budget until April. \n\nIn total, Meera owns 2 decisions.",
+      "steps": [],
+      "problems": [
+        "missing /support engineer/",
+        "missing /refund/"
+      ],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2499,
+      "tokens_out": 72
+    },
+    {
+      "id": "meera-decisions",
+      "kind": "overview",
+      "question": "List every decision Meera owns.",
+      "try": 5,
+      "answer": "Meera owns the following decisions:\n\n1. **Meeting: \"Pricing workshop\" (2026-11-30)**\n   - Decision: Keep three pricing tiers (owner: Meera).\n\n2. **Meeting: \"Finance sync\" (2026-11-02)**\n   - Decision: Freeze the travel budget until April (owner: Meera).",
+      "steps": [],
+      "problems": [
+        "missing /support engineer/",
+        "missing /refund/"
+      ],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2499,
+      "tokens_out": 73
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 1,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Mobile launch planning** \n   - Meeting date: 2026-08-17\n\n2. **Privacy review** \n   - Meeting date: 2026-08-10\n\n3. **Hiring sync** \n   - Meeting date: 2026-08-24\n\nThese are the meetings that took place in August 2026.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 1,
+      "tokens_in": 2547,
+      "tokens_out": 86
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 2,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Mobile launch planning** \n   - Meeting date: 2026-08-17\n\n2. **Privacy review**\n   - Meeting date: 2026-08-10\n\n3. **Hiring sync**\n   - Meeting date: 2026-08-24",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2547,
+      "tokens_out": 70
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 3,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Mobile launch planning** \n   - Meeting date: 2026-08-17\n\n2. **Privacy review** \n   - Meeting date: 2026-08-10\n\n3. **Hiring sync** \n   - Meeting date: 2026-08-24\n\nThese are the meetings that took place in August 2026.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 1,
+      "tokens_in": 2547,
+      "tokens_out": 86
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 4,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Mobile launch planning** \n   - Meeting date: 2026-08-17\n\n2. **Privacy review**\n   - Meeting date: 2026-08-10\n\n3. **Hiring sync**\n   - Meeting date: 2026-08-24\n\nThese are the meetings that took place in August 2026.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 1,
+      "tokens_in": 2547,
+      "tokens_out": 84
+    },
+    {
+      "id": "august",
+      "kind": "overview",
+      "question": "Which meetings did I have in August 2026?",
+      "try": 5,
+      "answer": "In August 2026, you had the following meetings:\n\n1. **Mobile launch planning** \n   - Meeting date: 2026-08-17\n\n2. **Privacy review** \n   - Meeting date: 2026-08-10\n\n3. **Hiring sync** \n   - Meeting date: 2026-08-24\n\nThese are the meetings that took place in August 2026.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2547,
+      "tokens_out": 86
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 1,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 1,
+      "tokens_in": 2512,
+      "tokens_out": 9
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 2,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 1,
+      "tokens_in": 2512,
+      "tokens_out": 9
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 3,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 1,
+      "tokens_in": 2512,
+      "tokens_out": 9
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 4,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.5,
+      "calls": 1,
+      "tokens_in": 2512,
+      "tokens_out": 9
+    },
+    {
+      "id": "meeting-count",
+      "kind": "overview",
+      "question": "How many meetings do I have?",
+      "try": 5,
+      "answer": "You have a total of 24 meetings.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 1,
+      "tokens_in": 2512,
+      "tokens_out": 9
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 1,
+      "answer": "Here are the action items grouped by meeting:\n\n1. **Year end wrap-up** (2026-12-21)\n   - Shut down the old Redshift cluster (unassigned; no due date)\n\n2. **Growth sync** (2026-12-18)\n   - Write up the referral experiment (Dev; due: 2027-01-29)\n\n3. **Support weekly** (2026-12-16)\n   - Publish the holiday support rota (Meera; due: 2026-12-21)\n\n4. **Platform weekly 3** (2026-12-14)\n   - Redesign the Snowflake roles (Kavya; due: 2027-01-22)\n\n5. **Content planning** (2026-12-11)\n   - Archive the stale help centre articles (unassigned; no due date)\n\n6. **Security review planning** (2026-12-09)\n   - Complete the security review (Priya; due: 2027-01-05)\n\n7. **Payments decision** (2026-12-07)\n   - Finish the payment integration (Arjun; due: 2027-01-15; blocked by: Security review)\n\n8. **Pricing workshop** (2026-11-30)\n   - Draft the pricing page (Meera; due: 2027-01-06)\n\n9. **Security audit prep** (2026-11-23)\n   - Document the key rotation process (Imran; due: 2026-12-04)\n\n10. **Customer interviews readout** (2026-11-16)\n    - Write the calendar export spec (Zoya; due: 2027-01-08)\n\n11. **Platform weekly 2** (2026-11-09)\n    - Fix the month end job (Kavya; due: 2026-11-20)\n\n12. **Finance sync** (2026-11-02)\n    - Send the revised budget (Meera; due: 2026-11-13)\n\n13. **Mobile launch go or no-go** (2026-10-26)\n    - Fix crashes on older Android phones (Dev; due: 2026-12-18)\n\n14. **Design critique** (2026-10-12)\n    - Redraw the settings page (Zoya; due: 2026-10-23)\n\n15. **Platform weekly 1** (2026-10-05)\n    - Add query cost alerts (Rohan; due: 2026-10-16)\n\nNow, counting the action items assigned to each person:\n- **Dev**: 2 action items (Growth sync, Mobile launch go or no-go)\n- **Meera**: 3 action items (Support weekly, Pricing workshop, Finance sync)\n- **Kavya**: 2 action items (Platform weekly 3, Platform weekly 2)\n- **Priya**: 1 action item (Security review planning)\n- **Arjun**: 1 action item (Payments decision)\n- **Imran**: 1 action item (Security audit prep)\n- **Zoya**: 2 action items (Customer interviews readout, Design critique)\n- **Rohan**: 1 action item (Platform weekly 1)\n- **Unassigned**: 2 action items (Year end wrap-up, Content planning)\n\n**Conclusion**: Meera has the most action items, with a total of 3.",
+      "steps": [],
+      "problems": [
+        "should not mention /\\b(?:[1-46-9]|six|four|seven)\\b(?= (?:total |assigned )?(?:action )?items)/"
+      ],
+      "seconds": 9.4,
+      "calls": 1,
+      "tokens_in": 2507,
+      "tokens_out": 734
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 2,
+      "answer": "Here are the action items grouped by meeting:\n\n1. **Year end wrap-up** (2026-12-21)\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. **Growth sync** (2026-12-18)\n   - Write up the referral experiment (assignee: Dev; due: 2027-01-29)\n\n3. **Support weekly** (2026-12-16)\n   - Publish the holiday support rota (assignee: Meera; due: 2026-12-21)\n\n4. **Platform weekly 3** (2026-12-14)\n   - Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n5. **Content planning** (2026-12-11)\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)\n\n6. **Security review planning** (2026-12-09)\n   - Complete the security review (assignee: Priya; due: 2027-01-05)\n\n7. **Payments decision** (2026-12-07)\n   - Finish the payment integration (assignee: Arjun; due: 2027-01-15; blocked by: Security review)\n\n8. **Pricing workshop** (2026-11-30)\n   - Draft the pricing page (assignee: Meera; due: 2027-01-06)\n\n9. **Security audit prep** (2026-11-23)\n   - Document the key rotation process (assignee: Imran; due: 2026-12-04)\n\n10. **Customer interviews readout** (2026-11-16)\n    - Write the calendar export spec (assignee: Zoya; due: 2027-01-08)\n\n11. **Platform weekly 2** (2026-11-09)\n    - Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n12. **Finance sync** (2026-11-02)\n    - Send the revised budget (assignee: Meera; due: 2026-11-13)\n\n13. **Mobile launch go or no-go** (2026-10-26)\n    - Fix crashes on older Android phones (assignee: Dev; due: 2026-12-18)\n\n14. **Design critique** (2026-10-12)\n    - Redraw the settings page (assignee: Zoya; due: 2026-10-23)\n\n15. **Platform weekly 1** (2026-10-05)\n    - Add query cost alerts (assignee: Rohan; due: 2026-10-16)\n\nNow, counting the action items by assignee:\n- **Dev**: 2 action items (Growth sync, Mobile launch go or no-go)\n- **Meera**: 3 action items (Support weekly, Pricing workshop, Finance sync)\n- **Kavya**: 2 action items (Platform weekly 3, Platform weekly 2)\n- **Priya**: 1 action item (Security review planning)\n- **Arjun**: 1 action item (Payments decision)\n- **Zoya**: 2 action items (Customer interviews readout, Design critique)\n- **Imran**: 1 action item (Security audit prep)\n- **Rohan**: 1 action item (Platform weekly 1)\n- **Unassigned**: 2 action items (Year end wrap-up, Content planning)\n\n**Meera** has the most action items, with a total of 3.",
+      "steps": [],
+      "problems": [
+        "should not mention /\\b(?:[1-46-9]|six|four|seven)\\b(?= (?:total |assigned )?(?:action )?items)/"
+      ],
+      "seconds": 9.7,
+      "calls": 1,
+      "tokens_in": 2507,
+      "tokens_out": 778
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 3,
+      "answer": "Here are the action items grouped by meeting:\n\n1. **Year end wrap-up** (2026-12-21)\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. **Growth sync** (2026-12-18)\n   - Write up the referral experiment (assignee: Dev; due: 2027-01-29)\n\n3. **Support weekly** (2026-12-16)\n   - Publish the holiday support rota (assignee: Meera; due: 2026-12-21)\n\n4. **Platform weekly 3** (2026-12-14)\n   - Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n5. **Content planning** (2026-12-11)\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)\n\n6. **Security review planning** (2026-12-09)\n   - Complete the security review (assignee: Priya; due: 2027-01-05)\n\n7. **Payments decision** (2026-12-07)\n   - Finish the payment integration (assignee: Arjun; due: 2027-01-15; blocked by: Security review)\n\n8. **Pricing workshop** (2026-11-30)\n   - Draft the pricing page (assignee: Meera; due: 2027-01-06)\n\n9. **Security audit prep** (2026-11-23)\n   - Document the key rotation process (assignee: Imran; due: 2026-12-04)\n\n10. **Customer interviews readout** (2026-11-16)\n    - Write the calendar export spec (assignee: Zoya; due: 2027-01-08)\n\n11. **Platform weekly 2** (2026-11-09)\n    - Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n12. **Finance sync** (2026-11-02)\n    - Send the revised budget (assignee: Meera; due: 2026-11-13)\n\n13. **Mobile launch go or no-go** (2026-10-26)\n    - Fix crashes on older Android phones (assignee: Dev; due: 2026-12-18)\n\n14. **Design critique** (2026-10-12)\n    - Redraw the settings page (assignee: Zoya; due: 2026-10-23)\n\n15. **Platform weekly 1** (2026-10-05)\n    - Add query cost alerts (assignee: Rohan; due: 2026-10-16)\n\nNow, counting the action items by assignee:\n- **Dev**: 2 action items (Growth sync, Mobile launch go or no-go)\n- **Meera**: 3 action items (Support weekly, Pricing workshop, Finance sync)\n- **Kavya**: 2 action items (Platform weekly 3, Platform weekly 2)\n- **Priya**: 1 action item (Security review planning)\n- **Arjun**: 1 action item (Payments decision)\n- **Zoya**: 2 action items (Customer interviews readout, Design critique)\n- **Imran**: 1 action item (Security audit prep)\n- **Rohan**: 1 action item (Platform weekly 1)\n- **Unassigned**: 2 action items (Year end wrap-up, Content planning)\n\n**Conclusion**: Meera has the most action items, with a total of 3.",
+      "steps": [],
+      "problems": [
+        "should not mention /\\b(?:[1-46-9]|six|four|seven)\\b(?= (?:total |assigned )?(?:action )?items)/"
+      ],
+      "seconds": 9.9,
+      "calls": 1,
+      "tokens_in": 2507,
+      "tokens_out": 780
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 4,
+      "answer": "Here are the action items grouped by meeting:\n\n1. **Year end wrap-up** (2026-12-21)\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. **Growth sync** (2026-12-18)\n   - Write up the referral experiment (assignee: Dev; due: 2027-01-29)\n\n3. **Support weekly** (2026-12-16)\n   - Publish the holiday support rota (assignee: Meera; due: 2026-12-21)\n\n4. **Platform weekly 3** (2026-12-14)\n   - Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n5. **Content planning** (2026-12-11)\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)\n\n6. **Security review planning** (2026-12-09)\n   - Complete the security review (assignee: Priya; due: 2027-01-05)\n\n7. **Payments decision** (2026-12-07)\n   - Finish the payment integration (assignee: Arjun; due: 2027-01-15; blocked by: Security review)\n\n8. **Pricing workshop** (2026-11-30)\n   - Draft the pricing page (assignee: Meera; due: 2027-01-06)\n\n9. **Security audit prep** (2026-11-23)\n   - Document the key rotation process (assignee: Imran; due: 2026-12-04)\n\n10. **Customer interviews readout** (2026-11-16)\n    - Write the calendar export spec (assignee: Zoya; due: 2027-01-08)\n\n11. **Platform weekly 2** (2026-11-09)\n    - Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n12. **Finance sync** (2026-11-02)\n    - Send the revised budget (assignee: Meera; due: 2026-11-13)\n\n13. **Mobile launch go or no-go** (2026-10-26)\n    - Fix crashes on older Android phones (assignee: Dev; due: 2026-12-18)\n\n14. **Design critique** (2026-10-12)\n    - Redraw the settings page (assignee: Zoya; due: 2026-10-23)\n\n15. **Platform weekly 1** (2026-10-05)\n    - Add query cost alerts (assignee: Rohan; due: 2026-10-16)\n\nNow, counting the action items per assignee:\n- Dev: 2 action items (Growth sync, Mobile launch go or no-go)\n- Meera: 3 action items (Support weekly, Pricing workshop, Finance sync)\n- Kavya: 2 action items (Platform weekly 3, Platform weekly 2)\n- Priya: 1 action item (Security review planning)\n- Arjun: 1 action item (Payments decision)\n- Zoya: 2 action items (Customer interviews readout, Design critique)\n- Imran: 1 action item (Security audit prep)\n- Rohan: 1 action item (Platform weekly 1)\n- Unassigned: 2 action items (Year end wrap-up, Content planning)\n\n**Conclusion:** Meera has the most action items, with a total of 3.",
+      "steps": [],
+      "problems": [
+        "should not mention /\\b(?:[1-46-9]|six|four|seven)\\b(?= (?:total |assigned )?(?:action )?items)/"
+      ],
+      "seconds": 9.3,
+      "calls": 1,
+      "tokens_in": 2507,
+      "tokens_out": 760
+    },
+    {
+      "id": "most-items",
+      "kind": "overview",
+      "question": "Who has the most action items?",
+      "try": 5,
+      "answer": "Here are the action items grouped by meeting:\n\n1. **Year end wrap-up** (2026-12-21)\n   - Action item: Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. **Growth sync** (2026-12-18)\n   - Action item: Write up the referral experiment (assignee: Dev; due: 2027-01-29)\n\n3. **Support weekly** (2026-12-16)\n   - Action item: Publish the holiday support rota (assignee: Meera; due: 2026-12-21)\n\n4. **Platform weekly 3** (2026-12-14)\n   - Action item: Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n5. **Content planning** (2026-12-11)\n   - Action item: Archive the stale help centre articles (assignee: unassigned; due: no date given)\n\n6. **Security review planning** (2026-12-09)\n   - Action item: Complete the security review (assignee: Priya; due: 2027-01-05)\n\n7. **Payments decision** (2026-12-07)\n   - Action item: Finish the payment integration (assignee: Arjun; due: 2027-01-15; blocked by: Security review)\n\n8. **Pricing workshop** (2026-11-30)\n   - Action item: Draft the pricing page (assignee: Meera; due: 2027-01-06)\n\n9. **Security audit prep** (2026-11-23)\n   - Action item: Document the key rotation process (assignee: Imran; due: 2026-12-04)\n\n10. **Customer interviews readout** (2026-11-16)\n    - Action item: Write the calendar export spec (assignee: Zoya; due: 2027-01-08)\n\n11. **Platform weekly 2** (2026-11-09)\n    - Action item: Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n12. **Finance sync** (2026-11-02)\n    - Action item: Send the revised budget (assignee: Meera; due: 2026-11-13)\n\n13. **Mobile launch go or no-go** (2026-10-26)\n    - Action item: Fix crashes on older Android phones (assignee: Dev; due: 2026-12-18)\n\n14. **Design critique** (2026-10-12)\n    - Action item: Redraw the settings page (assignee: Zoya; due: 2026-10-23)\n\n15. **Platform weekly 1** (2026-10-05)\n    - Action item: Add query cost alerts (assignee: Rohan; due: 2026-10-16)\n\nNow, counting the action items by assignee:\n- **Dev**: 2 action items (Growth sync, Mobile launch go or no-go)\n- **Meera**: 3 action items (Support weekly, Pricing workshop, Finance sync)\n- **Kavya**: 2 action items (Platform weekly 3, Platform weekly 2)\n- **Priya**: 1 action item (Security review planning)\n- **Arjun**: 1 action item (Payments decision)\n- **Imran**: 1 action item (Security audit prep)\n- **Zoya**: 2 action items (Customer interviews readout, Design critique)\n- **Rohan**: 1 action item (Platform weekly 1)\n- **Unassigned**: 2 action items (Year end wrap-up, Content planning)\n\n**Conclusion**: Meera has the most action items, with a total of 3.",
+      "steps": [],
+      "problems": [
+        "should not mention /\\b(?:[1-46-9]|six|four|seven)\\b(?= (?:total |assigned )?(?:action )?items)/"
+      ],
+      "seconds": 10.1,
+      "calls": 1,
+      "tokens_in": 2507,
+      "tokens_out": 825
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 1,
+      "answer": "The meetings mention a few action items that have been deferred or are at risk of being deferred:\n\n1. **Old Redshift Cluster Shutdown**: In the \"Year end wrap-up\" meeting, there is an action item to shut down the old Redshift cluster, but it is unassigned and has no due date given, indicating it may be deferred indefinitely.\n\n2. **Payment Integration**: In the \"Payments decision\" meeting, Arjun mentioned he would finish the payment integration by January 15, 2027, but this is blocked by the completion of the security review, which could lead to further delays.\n\n3. **Archive Stale Help Centre Articles**: In the \"Content planning\" meeting, there is an action item to archive stale help centre articles, which is unassigned and has no due date, suggesting it may also be deferred.\n\n4. **Fixing Crashes on Older Android Phones**: In the \"Mobile launch go or no-go\" meeting, Dev has an action item to fix crashes on older Android phones by December 18, 2026. Since this date has passed, it may be considered deferred if not completed.\n\nThese items indicate ongoing issues or tasks that have not been resolved or assigned, leading to potential deferrals.",
+      "steps": [],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 2536,
+      "tokens_out": 254
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 2,
+      "answer": "The meetings mention a few action items that have been deferred or are at risk of being delayed:\n\n1. **Old Redshift Cluster Shutdown**: In the \"Year end wrap-up\" meeting, there is an action item to shut down the old Redshift cluster, but it is unassigned and has no due date given, indicating it may be deferred indefinitely.\n\n2. **Payment Integration**: In the \"Payments decision\" meeting, Arjun mentioned he would finish the payment integration by January 15, 2027, but this is contingent on the completion of the security review, which could delay the integration.\n\n3. **Archive Stale Help Centre Articles**: In the \"Content planning\" meeting, there is an action item to archive stale help centre articles, but it is unassigned and has no due date, suggesting it may also be deferred.\n\n4. **Fixing Crashes on Older Android Phones**: In the \"Mobile launch go or no-go\" meeting, Dev has an action item to fix crashes on older Android phones by December 18, 2026. This deadline has passed, indicating that this task has been deferred.\n\nThese items reflect ongoing issues or tasks that have not been completed as planned and may continue to be deferred.",
+      "steps": [],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 1,
+      "tokens_in": 2536,
+      "tokens_out": 252
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 3,
+      "answer": "The meetings mention a few action items that have been deferred or are at risk of being deferred:\n\n1. **Old Redshift Cluster Shutdown**: In the \"Year end wrap-up\" meeting, there is an action item to shut down the old Redshift cluster, but it is unassigned and has no due date given, indicating it may not be prioritized.\n\n2. **Payment Integration**: In the \"Payments decision\" meeting, Arjun mentioned he would finish the payment integration by January 15, 2027, but this is contingent on the completion of the security review, which could delay the task.\n\n3. **Archive Stale Help Centre Articles**: In the \"Content planning\" meeting, there is an action item to archive stale help centre articles, but it is unassigned and has no due date, suggesting it may not be actively pursued.\n\n4. **Document Key Rotation Process**: In the \"Security audit prep\" meeting, there was an action item to document the key rotation process, which was due on December 4, 2026, but it is unclear if this was completed on time.\n\nThese items indicate ongoing concerns about prioritization and completion within the respective projects.",
+      "steps": [],
+      "problems": [
+        "missing /mobile|app launch/"
+      ],
+      "seconds": 4.3,
+      "calls": 1,
+      "tokens_in": 2536,
+      "tokens_out": 241
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 4,
+      "answer": "The meetings mention a few action items that have been deferred or are at risk of being deferred:\n\n1. **Old Redshift Cluster Shutdown**: In the \"Year end wrap-up\" meeting, there is an action item to shut down the old Redshift cluster, but it is unassigned and has no due date given, indicating it may be deferred indefinitely.\n\n2. **Payment Integration**: In the \"Payments decision\" meeting, Arjun mentioned he would finish the payment integration by January 15, 2027, but this is contingent on the completion of the security review, which could lead to further delays.\n\n3. **Archive Stale Help Centre Articles**: In the \"Content planning\" meeting, there is an action item to archive stale help centre articles, which is unassigned and has no due date, suggesting it may also be deferred.\n\n4. **Fixing Crashes on Older Android Phones**: In the \"Mobile launch go or no-go\" meeting, Dev has an action item to fix crashes on older Android phones by December 18, 2026. Since this date has passed, it may be considered deferred if not completed.\n\nThese items indicate ongoing issues or tasks that have not been resolved or assigned, leading to potential deferrals.",
+      "steps": [],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 1,
+      "tokens_in": 2536,
+      "tokens_out": 254
+    },
+    {
+      "id": "deferred",
+      "kind": "overview",
+      "question": "What keeps getting deferred?",
+      "try": 5,
+      "answer": "The meetings mention a few action items that have been deferred or are at risk of being delayed:\n\n1. **Old Redshift Cluster Shutdown** (Year end wrap-up, 2026-12-21)\n   - Action item: Shut down the old Redshift cluster (assignee: unassigned; due: no date given). This task is unowned and lacks a deadline, indicating it may continue to be deferred.\n\n2. **Archive Stale Help Centre Articles** (Content planning, 2026-12-11)\n   - Action item: Archive the stale help centre articles (assignee: unassigned; due: no date given). Similar to the previous item, this task is unowned and has no deadline.\n\n3. **Fix Crashes on Older Android Phones** (Mobile launch go or no-go, 2026-10-26)\n   - Action item: Fix crashes on older Android phones (assignee: Dev; due: 2026-12-18). This task was due recently and may have been deferred if not completed.\n\n4. **Finish Payment Integration** (Payments decision, 2026-12-07)\n   - Action item: Finish the payment integration (assignee: Arjun; due: 2027-01-15; blocked by: Security review). This task is dependent on the completion of the security review, which could lead to further delays.\n\nThese items indicate ongoing issues or tasks that have not been completed as planned and may continue to be deferred.",
+      "steps": [],
+      "problems": [],
+      "seconds": 5.3,
+      "calls": 1,
+      "tokens_in": 2536,
+      "tokens_out": 306
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 1,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on 2026-12-21. From this meeting, there was 1 action item and 1 unresolved risk:\n\n- **Action item**: Shut down the old Redshift cluster (assignee: unassigned; due: no date given).\n- **Unresolved risk**: Redshift is still being billed (medium risk).",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 1,
+      "tokens_in": 2531,
+      "tokens_out": 80
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 2,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on 2026-12-21. From this meeting, there was 1 action item and 1 unresolved risk:\n\n- **Action item**: Shut down the old Redshift cluster (assignee: unassigned; due: no date given).\n- **Unresolved risk**: Redshift is still being billed (medium risk).",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 1,
+      "tokens_in": 2531,
+      "tokens_out": 80
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 3,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on 2026-12-21. From this meeting, there was 1 action item and 1 unresolved risk:\n\n- **Action item**: Shut down the old Redshift cluster (assignee: unassigned; due: no date given).\n- **Unresolved risk**: Redshift is still being billed (medium risk).",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 1,
+      "tokens_in": 2531,
+      "tokens_out": 80
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 4,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on 2026-12-21. From this meeting, there was 1 action item and 1 unresolved risk:\n\n- **Action item**: Shut down the old Redshift cluster (assignee: unassigned; due: no date given).\n- **Unresolved risk**: Redshift is still being billed (medium risk).",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 1,
+      "tokens_in": 2531,
+      "tokens_out": 80
+    },
+    {
+      "id": "latest",
+      "kind": "overview",
+      "question": "What was my most recent meeting, and what came out of it?",
+      "try": 5,
+      "answer": "Your most recent meeting was the \"Year end wrap-up\" on 2026-12-21. From this meeting, there was 1 action item and 1 unresolved risk:\n\n- **Action item**: Shut down the old Redshift cluster (assignee: unassigned; due: no date given).\n- **Unresolved risk**: Redshift is still being billed (medium risk).",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.3,
+      "calls": 1,
+      "tokens_in": 2531,
+      "tokens_out": 80
+    }
+  ]
+}

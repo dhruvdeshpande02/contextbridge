@@ -1,0 +1,704 @@
+{
+  "kind": "agent-today",
+  "created_at": "20261227-195132",
+  "mode": "today",
+  "summary": {
+    "passed": 0.5,
+    "by_kind": {
+      "simple": 1.0,
+      "older meeting": 0.6666666666666666,
+      "complete list": 0.0,
+      "follow the trail": 0.5
+    },
+    "seconds": 2.841666666666668,
+    "calls": 1.0,
+    "tokens_in": 2532.375,
+    "tokens_out": 94.10416666666667,
+    "cost_per_1000": 0.43631875
+  },
+  "rows": [
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 1,
+      "answer": "In the \"Payments decision\" meeting on 2026-12-07, Priya stated, \"We go with Stripe, not Razorpay. Stripe's test tools are far better, and that's what slowed us last time.\" This indicates that the decision to choose Stripe over Razorpay was based on the superior testing tools provided by Stripe, which had previously caused delays.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 1,
+      "tokens_in": 2509,
+      "tokens_out": 74
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 2,
+      "answer": "In the \"Payments decision\" meeting on 2026-12-07, Priya stated, \"We go with Stripe, not Razorpay. Stripe's test tools are far better, and that's what slowed us last time.\" This indicates that the decision to choose Stripe over Razorpay was based on the superior testing tools provided by Stripe, which had previously caused delays.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 1,
+      "tokens_in": 2509,
+      "tokens_out": 74
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 3,
+      "answer": "In the \"Payments decision\" meeting on 2026-12-07, Priya stated, \"We go with Stripe, not Razorpay. Stripe's test tools are far better, and that's what slowed us last time.\" This indicates that the decision to choose Stripe over Razorpay was based on the superior testing tools provided by Stripe, which had previously caused delays.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 1,
+      "tokens_in": 2509,
+      "tokens_out": 74
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 1,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This was mentioned in the \"Payments decision\" meeting on December 7, 2026, where he stated, \"I'll finish the payment integration by the fifteenth of January, but only once the security review is done.\"",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 1,
+      "tokens_in": 2487,
+      "tokens_out": 62
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 2,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This was mentioned in the \"Payments decision\" meeting on December 7, 2026, where he stated, \"I'll finish the payment integration by the fifteenth of January, but only once the security review is done.\"",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 1,
+      "tokens_in": 2487,
+      "tokens_out": 62
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 3,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This was mentioned in the \"Payments decision\" meeting on December 7, 2026, where he stated, \"I'll finish the payment integration by the fifteenth of January, but only once the security review is done.\"",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 1,
+      "tokens_in": 2487,
+      "tokens_out": 62
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 1,
+      "answer": "Meera is drafting the pricing page, and she stated, \"I'll draft the pricing page by the sixth of January.\" This was mentioned in the \"Pricing workshop\" meeting on 2026-11-30.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2495,
+      "tokens_out": 43
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 2,
+      "answer": "Meera is drafting the pricing page, and she mentioned that she would do it by the sixth of January.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.3,
+      "calls": 1,
+      "tokens_in": 2495,
+      "tokens_out": 22
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 3,
+      "answer": "Meera is drafting the pricing page, and she mentioned that she would do it by the sixth of January.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.3,
+      "calls": 1,
+      "tokens_in": 2495,
+      "tokens_out": 22
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 1,
+      "answer": "The meetings do not mention any decisions regarding office parking spaces.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.0,
+      "calls": 1,
+      "tokens_in": 2544,
+      "tokens_out": 12
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 2,
+      "answer": "The meetings do not mention any decisions regarding office parking spaces.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.1,
+      "calls": 1,
+      "tokens_in": 2544,
+      "tokens_out": 12
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 3,
+      "answer": "The meetings do not mention any decisions regarding office parking spaces.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.0,
+      "calls": 1,
+      "tokens_in": 2544,
+      "tokens_out": 12
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 1,
+      "answer": "In the \"Warehouse migration kickoff\" meeting on 2026-07-06, the following decisions were made:\n\n1. The warehouse will be moved from Redshift to Snowflake.\n2. New dashboards will be frozen until the cutover is finished.\n3. Redshift will be kept running in read-only mode for ninety days after the cutover.",
+      "steps": [],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 1,
+      "tokens_in": 2595,
+      "tokens_out": 71
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 2,
+      "answer": "In the \"Warehouse migration kickoff\" meeting on 2026-07-06, the following decisions were made:\n\n1. The warehouse will be moved from Redshift to Snowflake.\n2. New dashboards will be frozen until the cutover is finished.\n3. Redshift will be kept running in read-only mode for ninety days after the cutover.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.5,
+      "calls": 1,
+      "tokens_in": 2595,
+      "tokens_out": 71
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 3,
+      "answer": "In the \"Warehouse migration kickoff\" meeting on 2026-07-06, the following decisions were made:\n\n1. The warehouse will be moved from Redshift to Snowflake.\n2. New dashboards will be frozen until the cutover is finished.\n3. Redshift will be kept running in read-only mode for ninety days after the cutover.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.8,
+      "calls": 1,
+      "tokens_in": 2595,
+      "tokens_out": 71
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 1,
+      "answer": "The meetings do not mention any unresolved risks that came out of the \"Warehouse migration check-in\" meeting on 2026-07-20.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 2.3,
+      "calls": 1,
+      "tokens_in": 2606,
+      "tokens_out": 29
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 2,
+      "answer": "The meetings do not mention any unresolved risks that came out of the \"Warehouse migration check-in\" meeting on 2026-07-20.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 2.2,
+      "calls": 1,
+      "tokens_in": 2606,
+      "tokens_out": 29
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 3,
+      "answer": "The meetings do not mention any unresolved risks that came out of the \"Warehouse migration check-in\" meeting on 2026-07-20.",
+      "steps": [],
+      "problems": [
+        "missing /restor|snapshot/"
+      ],
+      "seconds": 1.9,
+      "calls": 1,
+      "tokens_in": 2606,
+      "tokens_out": 29
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 1,
+      "answer": "In the meeting \"Support retro\" on 2026-09-21, Meera stated that support can approve refunds under two thousand rupees themselves.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.0,
+      "calls": 1,
+      "tokens_in": 2526,
+      "tokens_out": 31
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 2,
+      "answer": "In the meeting \"Support retro\" on 2026-09-21, Meera stated that support can approve refunds under two thousand rupees themselves.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.2,
+      "calls": 1,
+      "tokens_in": 2526,
+      "tokens_out": 31
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 3,
+      "answer": "In the meeting \"Support retro\" on 2026-09-21, Meera stated that support can approve refunds under two thousand rupees themselves.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.0,
+      "calls": 1,
+      "tokens_in": 2526,
+      "tokens_out": 31
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 1,
+      "answer": "Here are the action items assigned to Kavya across all meetings:\n\n1. **Meeting: \"Platform weekly 3\" (meeting date: 2026-12-14)**\n   - Action item: Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n2. **Meeting: \"Platform weekly 2\" (meeting date: 2026-11-09)**\n   - Action item: Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n3. **Meeting: \"Warehouse migration kickoff\" (meeting date: 2026-07-06)**\n   - Action item: Write the table mapping document (assignee: Kavya; due: 2026-07-17)\n\n4. **Meeting: \"Mobile launch planning\" (meeting date: 2026-08-17)**\n   - Action item: Build the crash reporting dashboard (assignee: Kavya; due: 2026-09-11)\n\nKavya has been assigned a total of four action items across these meetings.",
+      "steps": [],
+      "problems": [
+        "missing /staging/"
+      ],
+      "seconds": 4.5,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 232
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 2,
+      "answer": "Here are the action items assigned to Kavya across all meetings:\n\n1. **Meeting: \"Platform weekly 3\" (2026-12-14)**\n   - Action item: Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n2. **Meeting: \"Platform weekly 2\" (2026-11-09)**\n   - Action item: Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n3. **Meeting: \"Warehouse migration kickoff\" (2026-07-06)**\n   - Action item: Write the table mapping document (assignee: Kavya; due: 2026-07-17)\n\n4. **Meeting: \"Mobile launch planning\" (2026-08-17)**\n   - Action item: Build the crash reporting dashboard (assignee: Kavya; due: 2026-09-11)\n\nThese are the action items assigned to Kavya, with their respective due dates.",
+      "steps": [],
+      "problems": [
+        "missing /staging/"
+      ],
+      "seconds": 4.1,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 216
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 3,
+      "answer": "Here are the action items assigned to Kavya across all meetings:\n\n1. **Meeting: \"Platform weekly 3\" (2026-12-14)**\n   - Action item: Redesign the Snowflake roles (assignee: Kavya; due: 2027-01-22)\n\n2. **Meeting: \"Platform weekly 2\" (2026-11-09)**\n   - Action item: Fix the month end job (assignee: Kavya; due: 2026-11-20)\n\n3. **Meeting: \"Warehouse migration kickoff\" (2026-07-06)**\n   - Action item: Write the table mapping document (assignee: Kavya; due: 2026-07-17)\n\n4. **Meeting: \"Mobile launch planning\" (2026-08-17)**\n   - Action item: Build the crash reporting dashboard (assignee: Kavya; due: 2026-09-11)\n\nThese are the action items assigned to Kavya, with their respective due dates.",
+      "steps": [],
+      "problems": [
+        "missing /staging/"
+      ],
+      "seconds": 3.8,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 216
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 1,
+      "answer": "Kavya has been assigned a total of 3 action items across the meetings:\n\n1. **Platform weekly 2** (2026-11-09): Fix the month end job (due: 2026-11-20).\n2. **Platform weekly 3** (2026-12-14): Redesign the Snowflake roles (due: 2027-01-22).\n3. **Infrastructure weekly** (2026-07-27): Clean up the unused staging clusters (due: end of July).\n\nThus, the total number of action items assigned to Kavya is **3**.",
+      "steps": [],
+      "problems": [
+        "missing /\\b(?:5|five)\\b/"
+      ],
+      "seconds": 3.4,
+      "calls": 1,
+      "tokens_in": 2529,
+      "tokens_out": 126
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 2,
+      "answer": "Kavya has been assigned a total of 3 action items across the meetings:\n\n1. **Platform weekly 2** (2026-11-09): Fix the month end job (due: 2026-11-20).\n2. **Platform weekly 3** (2026-12-14): Redesign the Snowflake roles (due: 2027-01-22).\n3. **Warehouse migration kickoff** (2026-07-06): Write the table mapping document (due: 2026-07-17).\n\nThus, the total number of action items assigned to Kavya is **3**.",
+      "steps": [],
+      "problems": [
+        "missing /\\b(?:5|five)\\b/"
+      ],
+      "seconds": 2.9,
+      "calls": 1,
+      "tokens_in": 2529,
+      "tokens_out": 130
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 3,
+      "answer": "Kavya has been assigned a total of 3 action items across the meetings:\n\n1. **Platform weekly 2** (2026-11-09): Fix the month end job (due: 2026-11-20).\n2. **Platform weekly 3** (2026-12-14): Redesign the Snowflake roles (due: 2027-01-22).\n3. **Infrastructure weekly** (2026-07-27): Clean up the unused staging clusters (due: end of July).\n\nThus, the total number of action items assigned to Kavya is **3**.",
+      "steps": [],
+      "problems": [
+        "missing /\\b(?:5|five)\\b/"
+      ],
+      "seconds": 3.3,
+      "calls": 1,
+      "tokens_in": 2529,
+      "tokens_out": 126
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 1,
+      "answer": "The meetings that included action items due in September 2026 are:\n\n1. **Meeting: \"Infrastructure weekly\" (meeting date: 2026-07-27)**\n   - Action item: Imran will have the network allowlist approved by the seventh of August.\n\n2. **Meeting: \"Mobile launch planning\" (meeting date: 2026-08-17)**\n   - Action item: Kavya will build the crash reporting dashboard by the eleventh of September.\n\n3. **Meeting: \"Mobile launch review\" (meeting date: 2026-09-07)**\n   - Action item: Dev will add the account deletion flow by the ninth of October. (Note: This action item is not due in September, but it is mentioned for context.)\n\nThe only action item specifically due in September 2026 is from the \"Mobile launch planning\" meeting, where Kavya is to complete the crash reporting dashboard by the eleventh of September.",
+      "steps": [],
+      "problems": [
+        "missing /retention/",
+        "missing /job ad/",
+        "should not mention /allowlist/",
+        "should not mention /account deletion/"
+      ],
+      "seconds": 3.7,
+      "calls": 1,
+      "tokens_in": 2578,
+      "tokens_out": 197
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 2,
+      "answer": "The following action items were due in September 2026:\n\n1. **Meeting: \"Infrastructure weekly\" (meeting date: 2026-07-27)**\n   - Action item: Clean up the unused staging clusters (assignee: Kavya; due: 2026-08-31)\n\n2. **Meeting: \"Mobile launch planning\" (meeting date: 2026-08-17)**\n   - Action item: Build the crash reporting dashboard (assignee: Kavya; due: 2026-09-11)\n\n3. **Meeting: \"Mobile launch review\" (meeting date: 2026-09-07)**\n   - Action item: Add the account deletion flow (assignee: Dev; due: 2026-10-09) - Note: This item is not due in September but is mentioned for context.\n\nThe only action item that was due in September 2026 is from the \"Infrastructure weekly\" meeting.",
+      "steps": [],
+      "problems": [
+        "missing /retention/",
+        "missing /job ad/",
+        "should not mention /account deletion/"
+      ],
+      "seconds": 3.4,
+      "calls": 1,
+      "tokens_in": 2578,
+      "tokens_out": 198
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 3,
+      "answer": "The meetings that included action items due in September 2026 are:\n\n1. **Meeting: \"Infrastructure weekly\" (meeting date: 2026-07-27)**\n   - Action item: Imran will have the network allowlist approved by the seventh of August.\n\n2. **Meeting: \"Mobile launch planning\" (meeting date: 2026-08-17)**\n   - Action item: Kavya will build the crash reporting dashboard by the eleventh of September.\n\n3. **Meeting: \"Mobile launch review\" (meeting date: 2026-09-07)**\n   - Action item: Dev will add the account deletion flow by the ninth of October. (Note: This action item is not due in September, but it is mentioned for context.)\n\nThe only action item specifically due in September 2026 is from the \"Mobile launch planning\" meeting, where Kavya is to complete the crash reporting dashboard by the eleventh of September.",
+      "steps": [],
+      "problems": [
+        "missing /retention/",
+        "missing /job ad/",
+        "should not mention /allowlist/",
+        "should not mention /account deletion/"
+      ],
+      "seconds": 3.4,
+      "calls": 1,
+      "tokens_in": 2578,
+      "tokens_out": 197
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 1,
+      "answer": "The following action items are due between 4 and 8 January 2027:\n\n1. **Complete the security review**  \n   - **Assignee:** Priya  \n   - **Due Date:** 2027-01-05  \n\n2. **Write the calendar export spec**  \n   - **Assignee:** Zoya  \n   - **Due Date:** 2027-01-08  \n\nThese are the only items mentioned in the meetings that fall within that date range.",
+      "steps": [],
+      "problems": [
+        "missing /pricing page/"
+      ],
+      "seconds": 2.5,
+      "calls": 1,
+      "tokens_in": 2469,
+      "tokens_out": 98
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 2,
+      "answer": "The following action items are due between 4 and 8 January 2027:\n\n1. **Complete the security review**  \n   - **Assignee:** Priya  \n   - **Due Date:** 2027-01-05  \n\n2. **Write the calendar export spec**  \n   - **Assignee:** Zoya  \n   - **Due Date:** 2027-01-08  \n\nThese are the only items mentioned in the meetings that fall within that date range.",
+      "steps": [],
+      "problems": [
+        "missing /pricing page/"
+      ],
+      "seconds": 3.0,
+      "calls": 1,
+      "tokens_in": 2469,
+      "tokens_out": 98
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 3,
+      "answer": "The following action items are due between 4 and 8 January 2027:\n\n1. **Complete the security review** (assignee: Priya; due: 2027-01-05) from the meeting \"Security review planning\" on 2026-12-09.\n2. **Write the calendar export spec** (assignee: Zoya; due: 2027-01-08) from the meeting \"Customer interviews readout\" on 2026-11-16.",
+      "steps": [],
+      "problems": [
+        "missing /pricing page/"
+      ],
+      "seconds": 2.6,
+      "calls": 1,
+      "tokens_in": 2469,
+      "tokens_out": 103
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 1,
+      "answer": "The following action items have nobody assigned:\n\n1. From the meeting \"Year end wrap-up\" (2026-12-21):\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. From the meeting \"Content planning\" (2026-12-11):\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)",
+      "steps": [],
+      "problems": [
+        "missing /refund/"
+      ],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2483,
+      "tokens_out": 87
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 2,
+      "answer": "The following action items have nobody assigned:\n\n1. From the meeting \"Year end wrap-up\" (2026-12-21):\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. From the meeting \"Content planning\" (2026-12-11):\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)",
+      "steps": [],
+      "problems": [
+        "missing /refund/"
+      ],
+      "seconds": 4.3,
+      "calls": 1,
+      "tokens_in": 2483,
+      "tokens_out": 87
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 3,
+      "answer": "The following action items have nobody assigned:\n\n1. From the meeting \"Year end wrap-up\" (2026-12-21):\n   - Shut down the old Redshift cluster (assignee: unassigned; due: no date given)\n\n2. From the meeting \"Content planning\" (2026-12-11):\n   - Archive the stale help centre articles (assignee: unassigned; due: no date given)",
+      "steps": [],
+      "problems": [
+        "missing /refund/"
+      ],
+      "seconds": 2.6,
+      "calls": 1,
+      "tokens_in": 2483,
+      "tokens_out": 87
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 1,
+      "answer": "The task that blocks Arjun's payment integration is the completion of the security review, which is owned by Priya. The security review is due by 2027-01-05.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 38
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 2,
+      "answer": "The thing that blocks Arjun's payment integration is the security review, which is owned by Priya. The security review is due by 2027-01-05.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.3,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 35
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 3,
+      "answer": "The task that blocks Arjun's payment integration is the completion of the security review, which is owned by Priya. The security review is due by 2027-01-05.",
+      "steps": [],
+      "problems": [],
+      "seconds": 2.0,
+      "calls": 1,
+      "tokens_in": 2540,
+      "tokens_out": 38
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 1,
+      "answer": "In the meeting \"Warehouse migration check-in\" on 2026-07-20, Rohan mentioned that he would do the data cutover but couldn't start until the network allowlist was approved. He indicated that Imran was handling the allowlist and that he was aiming for the cutover to be completed by the fourteenth of August. The reason for the delay was that the approval for the network allowlist had not yet been obtained.",
+      "steps": [],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/",
+        "missing /vendor|\\bIP\\b/"
+      ],
+      "seconds": 2.5,
+      "calls": 1,
+      "tokens_in": 2555,
+      "tokens_out": 89
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 2,
+      "answer": "In the meeting \"Warehouse migration check-in\" on 2026-07-20, Rohan mentioned that he would do the data cutover but couldn't start until the network allowlist was approved. He indicated that Imran was handling the allowlist and that he was aiming for the cutover to occur by the fourteenth of August. The reason for the delay was that the network allowlist had not yet been approved.",
+      "steps": [],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/",
+        "missing /vendor|\\bIP\\b/"
+      ],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2555,
+      "tokens_out": 85
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 3,
+      "answer": "In the meeting \"Warehouse migration check-in\" on 2026-07-20, Rohan mentioned that he would do the data cutover but couldn't start until the network allowlist was approved. Imran was handling the allowlist, and Rohan was aiming for the cutover to be completed by the fourteenth of August. The reason it was late was that the allowlist approval had not yet been obtained.",
+      "steps": [],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/",
+        "missing /vendor|\\bIP\\b/"
+      ],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2555,
+      "tokens_out": 84
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 1,
+      "answer": "In the meeting titled \"Privacy review\" on 2026-08-10, Zoya raised a concern about GDPR compliance regarding the retention of support chat logs. Rohan suggested deleting chat logs after eighteen months, and Zoya agreed to draft the retention policy by the fourth of September. However, the meeting does not explicitly state a formal decision regarding the retention policy itself.",
+      "steps": [],
+      "problems": [
+        "missing /email/"
+      ],
+      "seconds": 2.2,
+      "calls": 1,
+      "tokens_in": 2532,
+      "tokens_out": 75
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 2,
+      "answer": "In the meeting titled \"Privacy review\" on 2026-08-10, Zoya raised a concern about GDPR compliance regarding the retention of support chat logs. Rohan suggested deleting chat logs after eighteen months, and Zoya agreed to draft the retention policy by the fourth of September. However, the meeting does not explicitly state a formal decision regarding the retention policy itself.",
+      "steps": [],
+      "problems": [
+        "missing /email/"
+      ],
+      "seconds": 2.4,
+      "calls": 1,
+      "tokens_in": 2532,
+      "tokens_out": 75
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 3,
+      "answer": "In the meeting titled \"Privacy review\" on 2026-08-10, Zoya raised concerns about GDPR compliance regarding the retention of support chat logs. Rohan suggested deleting chat logs after eighteen months, and Zoya agreed to draft the retention policy by the fourth of September. However, the meeting does not explicitly state a formal decision regarding the retention policy itself.",
+      "steps": [],
+      "problems": [
+        "missing /email/"
+      ],
+      "seconds": 2.2,
+      "calls": 1,
+      "tokens_in": 2532,
+      "tokens_out": 74
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 1,
+      "answer": "The mobile app launch date has changed multiple times over the course of the meetings:\n\n1. **Initial Launch Date**: The mobile app was initially planned to launch on **October 1, 2026**. This was discussed in the \"Mobile launch planning\" meeting on **August 17, 2026**. Dev mentioned that this date worked for marketing.\n\n2. **First Change**: The launch date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. Dev stated he would add this feature by October 9, 2026, but the unpredictable review times from Apple led to the decision to push the launch date back.\n\n3. **Second Change**: The launch date was further postponed to **January 19, 2027**, during the \"Mobile launch go or no-go\" meeting on **October 26, 2026**. This change was made because the crash rate on older Android phones was still at two percent, and Meera expressed a preference to launch later rather than with a broken app.\n\nThese changes reflect the team's responsiveness to technical issues and the need to ensure a quality product before launch.",
+      "steps": [],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 1,
+      "tokens_in": 2530,
+      "tokens_out": 242
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 2,
+      "answer": "The mobile app launch date has changed multiple times over the course of the meetings:\n\n1. **Initial Launch Date**: The mobile app was initially planned to launch on **October 1, 2026**. This was discussed in the \"Mobile launch planning\" meeting on **August 17, 2026**. Meera confirmed that this date worked for marketing.\n\n2. **First Change**: The launch date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. Dev stated he would add this feature by October 9, which prompted the change in the launch date. This was mentioned in the \"Mobile launch review\" meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch date was further postponed to **January 19, 2027**, due to ongoing issues with the crash rate on older Android phones, which was still at two percent. Meera expressed a preference to launch later rather than with a broken app. This decision was made during the \"Mobile launch go or no-go\" meeting on **October 26, 2026**.\n\nIn summary, the mobile app launch date changed from October 1 to November 3 due to a rejection from Apple for missing features, and then to January 19 due to concerns about app stability on older devices.",
+      "steps": [],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 1,
+      "tokens_in": 2530,
+      "tokens_out": 280
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 3,
+      "answer": "The mobile app launch date has changed multiple times over the course of the meetings:\n\n1. **Initial Launch Date**: The mobile app was initially planned to launch on **October 1, 2026**. This was discussed in the \"Mobile launch planning\" meeting on **August 17, 2026**. Meera confirmed that this date worked for marketing.\n\n2. **First Change**: The launch date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. Dev stated he would add this feature by October 9, which prompted the change in the launch date. This was mentioned in the \"Mobile launch review\" meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch date was further postponed to **January 19, 2027**, due to ongoing issues with the crash rate on older Android phones, which was still at two percent. Meera expressed a preference to launch later rather than with a broken app. This decision was made during the \"Mobile launch go or no-go\" meeting on **October 26, 2026**.\n\nIn summary, the mobile app launch date changed from October 1 to November 3 due to a rejection from Apple for missing features, and then to January 19 due to concerns about app stability on older devices.",
+      "steps": [],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 1,
+      "tokens_in": 2530,
+      "tokens_out": 280
+    }
+  ]
+}

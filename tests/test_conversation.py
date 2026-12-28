@@ -12,6 +12,7 @@ from app.models.gap import Gap
 from app.models.meeting import Meeting, MeetingStatus
 from app.models.meeting_chunk import MeetingChunk
 from app.services import llm
+from app.services.agent import AgentResult
 from app.services.rag_context import MAX_DIGEST_MEETINGS, label_chunk, meeting_digest, meetings_overview
 
 TRANSCRIPT = "Alice: Bob will write the Terraform modules by July 8th. Carol owns the ALB setup by July 10th."
@@ -159,18 +160,15 @@ def test_ask_condenses_follow_up_for_search_and_sends_context(client, auth_heade
     assert "Set up ECS task definitions (assignee: Carol; due: 2026-07-10)" in kwargs["metadata"]
 
 
-def test_query_labels_excerpts_and_includes_every_meeting_digest(client, auth_headers, db_session):
-    _upload_completed(client, auth_headers, db_session, title="Terraform meet")
-    _upload_completed(client, auth_headers, db_session, title="First meeting")
-    with patch("app.api.meetings.embed_texts", return_value=[[0.0] * 1536]), \
-         patch("app.api.meetings.answer_with_context", return_value="ok") as answer:
-        res = client.post("/meetings/query", json={"question": "What is Bob responsible for?"}, headers=auth_headers)
-    assert res.status_code == 200
-    args, kwargs = answer.call_args
-    labels = {c.split("]")[0] for c in args[1]}
-    assert any('"Terraform meet"' in l for l in labels) and any('"First meeting"' in l for l in labels)
-    assert 'Meeting "Terraform meet"' in kwargs["metadata"] and 'Meeting "First meeting"' in kwargs["metadata"]
-    assert kwargs["history"] == []
+def test_query_is_answered_by_the_agent_for_the_logged_in_user(client, auth_headers, db_session):
+    mid = _upload_completed(client, auth_headers, db_session)
+    result = AgentResult("Carol.", [])
+    with patch("app.api.meetings.run_agent", return_value=result) as agent:
+        res = client.post("/meetings/query", json={"question": "And hers?", "history": HISTORY}, headers=auth_headers)
+    assert res.json() == {"answer": "Carol.", "sources": []}
+    _, user_id, question, history = agent.call_args.args
+    assert user_id == db_session.get(Meeting, uuid.UUID(mid)).user_id
+    assert (question, history) == ("And hers?", HISTORY)
 
 
 def test_stream_passes_history_through(client, auth_headers, db_session):
