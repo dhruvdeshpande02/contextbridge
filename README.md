@@ -10,9 +10,9 @@
 |---------|--------|
 | **Structured extraction** | GPT-4o-mini with strict JSON schema outputs decisions (+ owner, confidence), action items (+ assignee, blockers), and gaps (+ risk level) |
 | **Gap detection** | Surfaces risks speakers did not flag themselves — unowned deadlines, unresolved disagreements, unacknowledged dependencies |
-| **Cross-meeting RAG** | Ask "what keeps getting deferred?" across all your meetings; pgvector finds the relevant chunks, GPT answers from them |
+| **Cross-meeting agent** | Ask "who is holding up the launch?" across all your meetings; the model decides what to look up, using six read-only tools |
 | **Meeting-scoped Q&A** | Ask questions scoped to a single meeting from the detail page |
-| **Streaming answers** | Q&A responses stream token-by-token over SSE instead of waiting for the full completion |
+| **Live answers** | Single-meeting answers stream token by token over SSE; the agent streams what it is looking up, then its answer |
 | **Async processing** | Upload returns instantly; Celery worker handles the OpenAI calls in the background |
 | **LLM retry logic** | Transient OpenAI errors (timeout, rate limit, 5xx) are retried with exponential backoff |
 | **Rate limiting** | Redis-backed, per-IP limits on every route — tighter on auth and OpenAI-backed endpoints |
@@ -60,18 +60,34 @@ POST /meetings/upload
   -> status = completed  (or failed on error)
 ```
 
-### Request lifecycle: Ask AI (RAG)
+### Request lifecycle: questions about all meetings (agent)
 
 ```
-POST /meetings/query          (cross-meeting)
-POST /meetings/{id}/ask       (single-meeting)
+POST /meetings/query, /meetings/query/stream
+  -> send the question and the tool list to GPT
+  -> GPT replies with text?        that is the answer, stop
+  -> GPT asks for tools?           run them for this user, add the results, ask again
+                                   (at most 6 rounds and 12 lookups)
+  -> the streaming route sends each lookup's name, then the answer and its source meetings
+```
+
+| Tool | Returns |
+|------|---------|
+| `search_transcripts` | The closest transcript excerpts (vector search) |
+| `list_action_items` | Every matching action item, with totals per person |
+| `list_decisions`, `list_risks`, `list_meetings` | Every matching row, newest first |
+| `get_meeting` | One meeting's decisions, action items and risks |
+
+### Request lifecycle: questions about one meeting (RAG)
+
+```
+POST /meetings/{id}/ask
   -> embed_texts([question])
   -> cosine similarity search on meeting_chunks via pgvector
   -> answer_with_context(question, top_5_chunks)   <- GPT with grounding
-  -> return answer  (+ source meeting IDs for cross-meeting)
+  -> return answer
 
-POST /meetings/query/stream        (cross-meeting, streaming)
-POST /meetings/{id}/ask/stream     (single-meeting, streaming)
+POST /meetings/{id}/ask/stream
   -> same retrieval as above
   -> stream_answer_with_context(...) opens the OpenAI call with stream=True
   -> tokens are forwarded to the client as Server-Sent Events as they arrive
@@ -94,6 +110,12 @@ POST /meetings/{id}/ask/stream     (single-meeting, streaming)
 | Rate limiting | `slowapi` + Redis | Shares the existing Redis instance; limits apply across replicas, not per-process |
 
 ### Key design decisions
+
+**Why an agent for questions across meetings?**
+Vector search returns the *closest* excerpts, so it can't promise a complete list, and the answer to "who is handling the blocker?" is often in a different meeting from the question. On a 24-meeting test set, one search plus one prompt got 50% right and the agent got 96%; see [evals](evals/README.md#agent). It takes about two seconds longer per answer. Questions about a single meeting still use plain RAG, which is enough there.
+
+**How is the agent kept safe?**
+Its tools only read. The user id comes from the login, never from the model, so no argument it invents can reach someone else's meetings. Rounds and lookups are capped.
 
 **Why pgvector instead of a dedicated vector DB?**
 One less service to run. For thousands of meetings per user (not millions), pgvector's cosine index is fast enough, and keeping vectors in the same DB as structured data means one transaction boundary and no sync issues.
@@ -237,10 +259,10 @@ Full interactive docs at `/docs` when the server is running.
 | POST | `/meetings/{id}/reprocess` | yes | Reset a failed meeting to pending and re-queue it |
 | POST | `/meetings/{id}/ask` | yes | Q&A scoped to one meeting |
 | POST | `/meetings/{id}/ask/stream` | yes | Same, streamed token-by-token over SSE |
-| POST | `/meetings/query` | yes | Q&A across all meetings |
-| POST | `/meetings/query/stream` | yes | Same, streamed token-by-token over SSE |
+| POST | `/meetings/query` | yes | Q&A across all meetings, answered by the agent |
+| POST | `/meetings/query/stream` | yes | Same over SSE: each lookup, then the answer |
 
-The four Q&A routes take `{"question": "...", "history": [{"role": "user"|"assistant", "content": "..."}]}`. `history` holds the earlier turns of the conversation, oldest first, and is optional; only the last 8 messages are used. A follow-up such as "And Carol's?" is rewritten into a standalone question before the vector search. The answer model sees labelled excerpts (meeting title and date), the decisions, action items and gaps already extracted, and today's date.
+The four Q&A routes take `{"question": "...", "history": [{"role": "user"|"assistant", "content": "..."}]}`. `history` holds the earlier turns of the conversation, oldest first, and is optional; only the last 8 messages are used. For a single meeting, a follow-up such as "And Carol's?" is rewritten into a standalone question before the vector search, and the answer model sees labelled excerpts (meeting title and date), the decisions, action items and gaps already extracted, and today's date.
 
 All routes are rate limited (100/minute default; 10/minute on auth, 30/hour on uploads, 20/minute on the Q&A endpoints) — a 429 comes back with `{"error": "Rate limit exceeded: ..."}` once a client exceeds its limit.
 

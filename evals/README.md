@@ -69,8 +69,8 @@ it contains at least half of one of the question's gold evidence quotes.
 - `mrr`: 1 / rank of the first relevant chunk.
 - `ndcg@k`: ranking quality against the ideal ordering.
 - Modes: `scoped` searches one meeting (`/meetings/{id}/ask`). `global`
-  searches all meetings (`/meetings/query`), so the other transcripts act as
-  distractors.
+  searches all meetings, like the agent's `search_transcripts`, so the other
+  transcripts act as distractors.
 
 **Extraction.** Predictions are matched one-to-one to gold items by embedding
 similarity: ≥ 0.85 counts as a match, 0.55–0.85 goes to the Gemini matcher to
@@ -97,6 +97,36 @@ the answer it's grading.
   - `hallucinated_answer`: an unanswerable question got an invented answer.
   - `false_refusal`: the evidence was there but the model refused.
 - `--judge-repeat N` re-judges N answers to check the judge agrees with itself.
+
+## Agent
+
+`run_agent.py` asks the same questions of the original route (one search, one
+prompt) and of the agent, and marks answers with fixed patterns instead of a
+judge model. The meetings, questions and pass marks are in `agent_cases.py`.
+
+```powershell
+.venv\Scripts\python -m evals.run_agent agent --set main --repeats 5   # or before; sets: main, fresh, trail, final, overview
+.venv\Scripts\python -m evals.run_agent compare A.json B.json
+```
+
+Results on 28 December 2026:
+
+| Set | Meetings | Original | Agent |
+|---|---|---|---|
+| main: simple, older meetings, full lists, multi-step | 24 | 50% | 96% |
+| overview: all risks, all decisions, how many meetings | 24 | 48% | 100% |
+| fresh: other people and topics | 8 | 83% | 98% |
+| trail: mostly multi-step | 10 | 90% | 98% |
+| final: small account | 5 | 100% | 100% |
+
+How to read this:
+- The agent was improved after seeing results on every set, so these are not
+  scores on unseen questions. New questions are the only fair next test.
+- `main` and `fresh` had 3 tries per question for the original route, 5 for the agent.
+  `overview` gained one question (declining to write a poem) after the original was scored.
+- On small accounts nearly everything fits in one prompt and there is little to gain.
+- Known weak spot: questions with three parts about a blocker (who, when, why)
+  sometimes come back with one part missing.
 
 ## Dataset
 

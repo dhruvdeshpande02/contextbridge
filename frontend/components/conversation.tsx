@@ -13,6 +13,16 @@ interface Turn { question: string; answer: string; sources: string[]; error?: st
 const withBold = (text: string) =>
   text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-semibold">{part}</strong> : part));
 
+/** What to show while the agent runs each lookup. */
+const STEP_TEXT: Record<string, string> = {
+  search_transcripts: "Searching what was said…",
+  list_action_items: "Checking action items…",
+  list_decisions: "Checking decisions…",
+  list_risks: "Checking risks…",
+  list_meetings: "Looking through your meetings…",
+  get_meeting: "Reading one meeting closely…",
+};
+
 /** Question-and-answer thread, used for one meeting and for all of them. */
 export function Conversation({ ask, examples, placeholder, waitingText, titles, compact, tourId }: {
   ask: (question: string, history: ChatTurn[]) => AsyncGenerator<StreamEvent>;
@@ -28,6 +38,8 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
   const [busy, setBusy] = useState(false);        // from send until the stream ends
   const [waiting, setWaiting] = useState(false);  // from send until the first token
 
+  const [step, setStep] = useState("");           // latest lookup, while waiting
+
   const updateLast = (fn: (t: Turn) => Turn) =>
     setTurns(prev => prev.map((t, i) => (i === prev.length - 1 ? fn(t) : t)));
 
@@ -38,11 +50,14 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
     setQuestion("");
     setBusy(true);
     setWaiting(true);
+    setStep("");
     const failed = "The answer didn't come through. Ask again.";
     try {
       for await (const event of ask(q, history)) {
         if (event.type === "sources") {
           updateLast(t => ({ ...t, sources: event.sources ?? [] }));
+        } else if (event.type === "step") {
+          setStep(STEP_TEXT[event.tool ?? ""] ?? "");
         } else if (event.type === "token") {
           setWaiting(false);
           updateLast(t => ({ ...t, answer: t.answer + (event.text ?? "") }));
@@ -69,7 +84,7 @@ export function Conversation({ ask, examples, placeholder, waitingText, titles, 
                 <p className={cn("whitespace-pre-wrap font-bold leading-snug", compact ? "text-lg" : "text-2xl")}>
                   {t.question}
                 </p>
-                {last && waiting && !t.error && <p className="mt-3 animate-pulse text-muted">{waitingText}</p>}
+                {last && waiting && !t.error && <p className="mt-3 animate-pulse text-muted">{step || waitingText}</p>}
                 {t.answer && (
                   <p className={cn("mt-4 max-w-[68ch] whitespace-pre-wrap leading-relaxed", !compact && "text-lg")}>{withBold(t.answer)}</p>
                 )}

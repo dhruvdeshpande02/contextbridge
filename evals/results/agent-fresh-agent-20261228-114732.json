@@ -1,0 +1,638 @@
+{
+  "kind": "agent-fresh-agent",
+  "created_at": "20261228-114732",
+  "mode": "agent",
+  "set": "fresh",
+  "summary": {
+    "passed": 0.975,
+    "by_kind": {
+      "simple": 1.0,
+      "complete list": 1.0,
+      "follow the trail": 0.9333333333333333
+    },
+    "seconds": 4.3175,
+    "calls": 2.375,
+    "tokens_in": 3501.475,
+    "tokens_out": 111.475,
+    "cost_per_1000": 0.59210625
+  },
+  "rows": [
+    {
+      "id": "signage",
+      "kind": "simple",
+      "question": "How much was the signage quote?",
+      "try": 1,
+      "answer": "The signage quote came in at ninety thousand rupees, as mentioned in the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"signage quote\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2670,
+      "tokens_out": 52
+    },
+    {
+      "id": "signage",
+      "kind": "simple",
+      "question": "How much was the signage quote?",
+      "try": 2,
+      "answer": "The signage quote came in at ninety thousand rupees, as mentioned in the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"signage quote\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 2670,
+      "tokens_out": 52
+    },
+    {
+      "id": "signage",
+      "kind": "simple",
+      "question": "How much was the signage quote?",
+      "try": 3,
+      "answer": "The signage quote came in at ninety thousand rupees, as mentioned in the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"signage quote\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2670,
+      "tokens_out": 52
+    },
+    {
+      "id": "signage",
+      "kind": "simple",
+      "question": "How much was the signage quote?",
+      "try": 4,
+      "answer": "The signage quote came in at ninety thousand rupees, as mentioned in the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"signage quote\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2670,
+      "tokens_out": 52
+    },
+    {
+      "id": "signage",
+      "kind": "simple",
+      "question": "How much was the signage quote?",
+      "try": 5,
+      "answer": "The signage quote came in at ninety thousand rupees, as mentioned in the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"signage quote\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 2670,
+      "tokens_out": 52
+    },
+    {
+      "id": "nurses",
+      "kind": "simple",
+      "question": "Who is shortlisting nurses?",
+      "try": 1,
+      "answer": "Omkar is responsible for shortlisting nurses by the eleventh of December. This was discussed in the \"Staffing\" meeting on October 26, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"shortlisting nurses\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2673,
+      "tokens_out": 57
+    },
+    {
+      "id": "nurses",
+      "kind": "simple",
+      "question": "Who is shortlisting nurses?",
+      "try": 2,
+      "answer": "Omkar is responsible for shortlisting nurses by the eleventh of December. This was discussed in the \"Staffing\" meeting on October 26, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"shortlisting nurses\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2673,
+      "tokens_out": 57
+    },
+    {
+      "id": "nurses",
+      "kind": "simple",
+      "question": "Who is shortlisting nurses?",
+      "try": 3,
+      "answer": "Omkar is responsible for shortlisting nurses by the eleventh of December. This was discussed in the \"Staffing\" meeting on October 26, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"shortlisting nurses\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2673,
+      "tokens_out": 57
+    },
+    {
+      "id": "nurses",
+      "kind": "simple",
+      "question": "Who is shortlisting nurses?",
+      "try": 4,
+      "answer": "Omkar is responsible for shortlisting nurses by the eleventh of December. This was discussed in the \"Staffing\" meeting on October 26, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"shortlisting nurses\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.6,
+      "calls": 2,
+      "tokens_in": 2673,
+      "tokens_out": 57
+    },
+    {
+      "id": "nurses",
+      "kind": "simple",
+      "question": "Who is shortlisting nurses?",
+      "try": 5,
+      "answer": "Omkar is responsible for shortlisting nurses, and he plans to complete this by December 11, 2026. This information comes from the \"Staffing\" meeting held on October 26, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"shortlisting nurses\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2673,
+      "tokens_out": 67
+    },
+    {
+      "id": "not-there-2",
+      "kind": "simple",
+      "question": "What did we decide about the clinic's parking?",
+      "try": 1,
+      "answer": "The meetings do not mention any decisions regarding the clinic's parking.",
+      "steps": [
+        "search_transcripts({\"query\":\"clinic's parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 3,
+      "tokens_in": 4746,
+      "tokens_out": 56
+    },
+    {
+      "id": "not-there-2",
+      "kind": "simple",
+      "question": "What did we decide about the clinic's parking?",
+      "try": 2,
+      "answer": "The meetings do not mention any decisions regarding the clinic's parking.",
+      "steps": [
+        "search_transcripts({\"query\":\"clinic's parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 3,
+      "tokens_in": 4746,
+      "tokens_out": 56
+    },
+    {
+      "id": "not-there-2",
+      "kind": "simple",
+      "question": "What did we decide about the clinic's parking?",
+      "try": 3,
+      "answer": "The meetings do not mention any decisions regarding the clinic's parking.",
+      "steps": [
+        "search_transcripts({\"query\":\"clinic's parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 3,
+      "tokens_in": 4746,
+      "tokens_out": 56
+    },
+    {
+      "id": "not-there-2",
+      "kind": "simple",
+      "question": "What did we decide about the clinic's parking?",
+      "try": 4,
+      "answer": "The meetings do not mention any decisions regarding the clinic's parking.",
+      "steps": [
+        "search_transcripts({\"query\":\"clinic's parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 3,
+      "tokens_in": 4746,
+      "tokens_out": 56
+    },
+    {
+      "id": "not-there-2",
+      "kind": "simple",
+      "question": "What did we decide about the clinic's parking?",
+      "try": 5,
+      "answer": "The meetings do not mention any decisions regarding the clinic's parking.",
+      "steps": [
+        "search_transcripts({\"query\":\"clinic's parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 3,
+      "tokens_in": 4746,
+      "tokens_out": 56
+    },
+    {
+      "id": "omkar-all",
+      "kind": "complete list",
+      "question": "What are all of Omkar's action items?",
+      "try": 1,
+      "answer": "Omkar has two action items:\n\n1. **Shortlist nurses**\n   - Due Date: December 11, 2026\n   - Meeting: Staffing (October 26, 2026)\n\n2. **Make offers to the nurses**\n   - Due Date: January 20, 2027\n   - Meeting: Staffing (October 26, 2026)\n   - Blocked by: Salary bands\n\nThe blocker regarding salary bands was discussed in the following meetings:\n- **Budget review** (November 9, 2026): Leela mentioned that salary bands are pending board approval and will be agreed by January 12, 2027.\n- **Staffing** (October 26, 2026): Omkar noted he couldn't make offers until the salary bands are agreed.\n- **Clinic opening follow-up** (December 21, 2026): Discussed the timeline for opening the Pune clinic.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 2872,
+      "tokens_out": 223
+    },
+    {
+      "id": "omkar-all",
+      "kind": "complete list",
+      "question": "What are all of Omkar's action items?",
+      "try": 2,
+      "answer": "Omkar has two action items:\n\n1. **Shortlist nurses**\n   - Due Date: December 11, 2026\n   - Meeting: Staffing\n   - Meeting Date: October 26, 2026\n\n2. **Make offers to the nurses**\n   - Due Date: January 20, 2027\n   - Meeting: Staffing\n   - Meeting Date: October 26, 2026\n   - Blocked by: Salary bands\n\nThe action item regarding making offers is blocked by the need for salary bands, which are expected to be agreed by January 12, 2027, as mentioned in the Budget review meeting on November 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2872,
+      "tokens_out": 176
+    },
+    {
+      "id": "omkar-all",
+      "kind": "complete list",
+      "question": "What are all of Omkar's action items?",
+      "try": 3,
+      "answer": "Omkar has two action items:\n\n1. **Shortlist nurses**\n   - Due date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n2. **Make offers to the nurses**\n   - Due date: January 20, 2027\n   - Meeting: Staffing on October 26, 2026\n   - Blocked by: Salary bands\n\nThe blocker \"Salary bands\" is being handled by Leela, who mentioned in the Budget review meeting on November 9, 2026, that finance wants board approval first and expects to have the bands agreed by January 12, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 2872,
+      "tokens_out": 171
+    },
+    {
+      "id": "omkar-all",
+      "kind": "complete list",
+      "question": "What are all of Omkar's action items?",
+      "try": 4,
+      "answer": "Omkar has two action items:\n\n1. **Shortlist nurses**\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n2. **Make offers to the nurses**\n   - Due Date: January 20, 2027\n   - Meeting: Staffing on October 26, 2026\n   - Blocked by: Salary bands\n\nThe blocker regarding salary bands was discussed in the following meetings:\n- **Budget review** on November 9, 2026: Leela mentioned that salary bands are pending board approval and will be agreed by January 12, 2027.\n- **Staffing** on October 26, 2026: Omkar stated he couldn't make offers until the salary bands are agreed.\n- **Clinic opening follow-up** on December 21, 2026: Discussed the timeline for opening the Pune clinic.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 5.7,
+      "calls": 2,
+      "tokens_in": 2872,
+      "tokens_out": 223
+    },
+    {
+      "id": "omkar-all",
+      "kind": "complete list",
+      "question": "What are all of Omkar's action items?",
+      "try": 5,
+      "answer": "Omkar has two action items:\n\n1. **Shortlist nurses**\n   - Due Date: December 11, 2026\n   - Meeting: Staffing (October 26, 2026)\n\n2. **Make offers to the nurses**\n   - Due Date: January 20, 2027\n   - Meeting: Staffing (October 26, 2026)\n   - Blocked by: Salary bands\n\nThe blocker \"Salary bands\" is being handled by Leela, who mentioned in the Budget review meeting on November 9, 2026, that finance wants board approval first and expects to have the bands agreed by January 12, 2027.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2872,
+      "tokens_out": 171
+    },
+    {
+      "id": "december",
+      "kind": "complete list",
+      "question": "Which action items were due in December 2026?",
+      "try": 1,
+      "answer": "The action items due in December 2026 are:\n\n1. **Send the generator contract back**\n   - Assignee: Sana\n   - Due Date: December 4, 2026\n   - Meeting: Supplier call on November 30, 2026\n\n2. **Shortlist nurses**\n   - Assignee: Omkar\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n3. **Redesign the booking screen**\n   - Assignee: Nikhil\n   - Due Date: December 18, 2026\n   - Meeting: Patient app demo on November 16, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 2678,
+      "tokens_out": 186
+    },
+    {
+      "id": "december",
+      "kind": "complete list",
+      "question": "Which action items were due in December 2026?",
+      "try": 2,
+      "answer": "The action items due in December 2026 are:\n\n1. **Send the generator contract back**\n   - Assignee: Sana\n   - Due Date: December 4, 2026\n   - Meeting: Supplier call on November 30, 2026\n\n2. **Shortlist nurses**\n   - Assignee: Omkar\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n3. **Redesign the booking screen**\n   - Assignee: Nikhil\n   - Due Date: December 18, 2026\n   - Meeting: Patient app demo on November 16, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2678,
+      "tokens_out": 186
+    },
+    {
+      "id": "december",
+      "kind": "complete list",
+      "question": "Which action items were due in December 2026?",
+      "try": 3,
+      "answer": "Three action items were due in December 2026:\n\n1. **Send the generator contract back**\n   - Assignee: Sana\n   - Due Date: December 4, 2026\n   - Meeting: Supplier call on November 30, 2026\n\n2. **Shortlist nurses**\n   - Assignee: Omkar\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n3. **Redesign the booking screen**\n   - Assignee: Nikhil\n   - Due Date: December 18, 2026\n   - Meeting: Patient app demo on November 16, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 2678,
+      "tokens_out": 186
+    },
+    {
+      "id": "december",
+      "kind": "complete list",
+      "question": "Which action items were due in December 2026?",
+      "try": 4,
+      "answer": "Three action items were due in December 2026:\n\n1. **Send the generator contract back**\n   - Assignee: Sana\n   - Due Date: December 4, 2026\n   - Meeting: Supplier call on November 30, 2026\n\n2. **Shortlist nurses**\n   - Assignee: Omkar\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n3. **Redesign the booking screen**\n   - Assignee: Nikhil\n   - Due Date: December 18, 2026\n   - Meeting: Patient app demo on November 16, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 2678,
+      "tokens_out": 186
+    },
+    {
+      "id": "december",
+      "kind": "complete list",
+      "question": "Which action items were due in December 2026?",
+      "try": 5,
+      "answer": "Three action items were due in December 2026:\n\n1. **Send the generator contract back**\n   - Assignee: Sana\n   - Due Date: December 4, 2026\n   - Meeting: Supplier call on November 30, 2026\n\n2. **Shortlist nurses**\n   - Assignee: Omkar\n   - Due Date: December 11, 2026\n   - Meeting: Staffing on October 26, 2026\n\n3. **Redesign the booking screen**\n   - Assignee: Nikhil\n   - Due Date: December 18, 2026\n   - Meeting: Patient app demo on November 16, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2678,
+      "tokens_out": 186
+    },
+    {
+      "id": "nikhil-blocker",
+      "kind": "follow the trail",
+      "question": "Nikhil can't order the X-ray machine yet. Who needs to finish their part first, and by when?",
+      "try": 1,
+      "answer": "Nikhil cannot order the X-ray machine until the floor plan is signed off. Sana is responsible for this sign-off and has stated that she will get it signed off by October 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Nikhil can't order the X-ray machine\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"floor plan signed off\",\"meeting_id\":\"cad7ae14-f0a4-4101-ac35-e1dcbe4b8e69\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 3,
+      "tokens_in": 4836,
+      "tokens_out": 116
+    },
+    {
+      "id": "nikhil-blocker",
+      "kind": "follow the trail",
+      "question": "Nikhil can't order the X-ray machine yet. Who needs to finish their part first, and by when?",
+      "try": 2,
+      "answer": "Nikhil cannot order the X-ray machine until the floor plan is signed off. Sana is responsible for this sign-off, and she stated that she would get it signed off by October 30, 2026, during the \"Building works\" meeting on October 12, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Nikhil can't order the X-ray machine\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"floor plan signed off\",\"meeting_id\":\"cad7ae14-f0a4-4101-ac35-e1dcbe4b8e69\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 3,
+      "tokens_in": 4836,
+      "tokens_out": 133
+    },
+    {
+      "id": "nikhil-blocker",
+      "kind": "follow the trail",
+      "question": "Nikhil can't order the X-ray machine yet. Who needs to finish their part first, and by when?",
+      "try": 3,
+      "answer": "Nikhil cannot order the X-ray machine because it is blocked by the floor plan sign-off. Sana is responsible for this sign-off and mentioned that it would be completed by October 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Nikhil\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2901,
+      "tokens_out": 78
+    },
+    {
+      "id": "nikhil-blocker",
+      "kind": "follow the trail",
+      "question": "Nikhil can't order the X-ray machine yet. Who needs to finish their part first, and by when?",
+      "try": 4,
+      "answer": "Nikhil cannot order the X-ray machine because it is blocked by the floor plan sign-off. Sana is responsible for this sign-off and mentioned that it would be completed by October 30, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Nikhil\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2901,
+      "tokens_out": 78
+    },
+    {
+      "id": "nikhil-blocker",
+      "kind": "follow the trail",
+      "question": "Nikhil can't order the X-ray machine yet. Who needs to finish their part first, and by when?",
+      "try": 5,
+      "answer": "Nikhil cannot order the X-ray machine until the floor plan is signed off. Sana is responsible for this sign-off and has stated that she will get it signed off by October 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Nikhil can't order the X-ray machine\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"floor plan signed off\",\"meeting_id\":\"cad7ae14-f0a4-4101-ac35-e1dcbe4b8e69\"})"
+      ],
+      "problems": [],
+      "seconds": 5.5,
+      "calls": 3,
+      "tokens_in": 4836,
+      "tokens_out": 116
+    },
+    {
+      "id": "omkar-blocker",
+      "kind": "follow the trail",
+      "question": "What is holding up the nurse offers, who is dealing with it, and what are they waiting for?",
+      "try": 1,
+      "answer": "The nurse offers are being held up because Omkar cannot make offers until the salary bands are agreed upon. Omkar is dealing with this issue, and he is waiting for the salary bands to be approved, which Leela mentioned would be agreed by the twelfth of January 2027. This information comes from the \"Staffing\" meeting on October 26, 2026, and the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"nurse offers\",\"meeting_id\":null})",
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})",
+        "search_transcripts({\"query\":\"salary bands\",\"meeting_id\":null})"
+      ],
+      "problems": [
+        "missing /board/"
+      ],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 6850,
+      "tokens_out": 180
+    },
+    {
+      "id": "omkar-blocker",
+      "kind": "follow the trail",
+      "question": "What is holding up the nurse offers, who is dealing with it, and what are they waiting for?",
+      "try": 2,
+      "answer": "The nurse offers are being held up because Omkar cannot make offers until the salary bands are agreed upon. Leela is dealing with the salary bands issue, and she mentioned that finance wants board approval first. She expects to have the salary bands agreed by January 12, 2027. This information comes from the Staffing meeting on October 26, 2026, and the Budget review meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"nurse offers\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"salary bands\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.0,
+      "calls": 3,
+      "tokens_in": 4784,
+      "tokens_out": 132
+    },
+    {
+      "id": "omkar-blocker",
+      "kind": "follow the trail",
+      "question": "What is holding up the nurse offers, who is dealing with it, and what are they waiting for?",
+      "try": 3,
+      "answer": "The nurse offers are being held up because Omkar cannot make offers until the salary bands are agreed upon. Leela is dealing with this issue, and she mentioned that the salary bands require board approval first and that she expects to have them agreed by January 12, 2027. This information comes from the Staffing meeting on October 26, 2026, and the Budget review meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"nurse offers\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"salary bands\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.3,
+      "calls": 3,
+      "tokens_in": 4784,
+      "tokens_out": 131
+    },
+    {
+      "id": "omkar-blocker",
+      "kind": "follow the trail",
+      "question": "What is holding up the nurse offers, who is dealing with it, and what are they waiting for?",
+      "try": 4,
+      "answer": "The nurse offers are being held up because Omkar cannot make offers until the salary bands are agreed upon. Omkar is dealing with this issue, and he is waiting for the salary bands to be approved by the board, which Leela mentioned will be agreed by the twelfth of January 2027. This information comes from the Staffing meeting on October 26, 2026, and the Budget review meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"nurse offers\",\"meeting_id\":null})",
+        "list_action_items({\"assignee\":\"Omkar\",\"due_from\":\"2026-12-01\",\"due_to\":\"2026-12-31\",\"past_due_only\":false})",
+        "search_transcripts({\"query\":\"salary bands\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.2,
+      "calls": 4,
+      "tokens_in": 6850,
+      "tokens_out": 178
+    },
+    {
+      "id": "omkar-blocker",
+      "kind": "follow the trail",
+      "question": "What is holding up the nurse offers, who is dealing with it, and what are they waiting for?",
+      "try": 5,
+      "answer": "The nurse offers are being held up because Omkar cannot make offers until the salary bands are agreed upon. Omkar is dealing with this issue. The salary bands are pending approval from the board, which Leela expects to have agreed by the twelfth of January 2027. This information comes from the \"Staffing\" meeting on October 26, 2026, and the \"Budget review\" meeting on November 9, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"nurse offers\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"salary bands\",\"meeting_id\":\"5ca7831d-cf73-48f2-8609-9d0f936b1284\"})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 3,
+      "tokens_in": 4814,
+      "tokens_out": 158
+    },
+    {
+      "id": "opening",
+      "kind": "follow the trail",
+      "question": "When is the Pune clinic opening now, and why isn't it the original date?",
+      "try": 1,
+      "answer": "The Pune clinic is now scheduled to open on the twelfth of April 2027. The original date of the first of March 2027 was deemed impossible because the license takes ten weeks to process, which would not allow for the clinic to open on that date. This information was discussed in the \"Clinic opening follow-up\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pune clinic opening date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 2695,
+      "tokens_out": 101
+    },
+    {
+      "id": "opening",
+      "kind": "follow the trail",
+      "question": "When is the Pune clinic opening now, and why isn't it the original date?",
+      "try": 2,
+      "answer": "The Pune clinic is now scheduled to open on the twelfth of April 2027. The original date of the first of March 2027 was deemed impossible because the clinic license takes ten weeks to process. This was discussed in the \"Clinic opening follow-up\" meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pune clinic opening\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.4,
+      "calls": 2,
+      "tokens_in": 2694,
+      "tokens_out": 87
+    },
+    {
+      "id": "opening",
+      "kind": "follow the trail",
+      "question": "When is the Pune clinic opening now, and why isn't it the original date?",
+      "try": 3,
+      "answer": "The Pune clinic is now scheduled to open on the twelfth of April 2027. The original date of the first of March 2027 was deemed impossible because the clinic license takes ten weeks to process, as mentioned in the meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pune clinic opening\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2694,
+      "tokens_out": 80
+    },
+    {
+      "id": "opening",
+      "kind": "follow the trail",
+      "question": "When is the Pune clinic opening now, and why isn't it the original date?",
+      "try": 4,
+      "answer": "The Pune clinic is now scheduled to open on April 12, 2027. The original date of March 1, 2027, was deemed impossible because the license takes ten weeks to process, which Farah mentioned in the meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pune clinic opening date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2695,
+      "tokens_out": 82
+    },
+    {
+      "id": "opening",
+      "kind": "follow the trail",
+      "question": "When is the Pune clinic opening now, and why isn't it the original date?",
+      "try": 5,
+      "answer": "The Pune clinic is now scheduled to open on the twelfth of April 2027. The original date of the first of March 2027 was deemed impossible because the clinic license takes ten weeks to process, as mentioned in the meeting on December 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Pune clinic opening\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.0,
+      "calls": 2,
+      "tokens_in": 2694,
+      "tokens_out": 80
+    }
+  ]
+}

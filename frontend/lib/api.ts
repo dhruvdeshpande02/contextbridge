@@ -101,9 +101,10 @@ export const getGaps = (id: string) => request<Gap[]>(`/meetings/${id}/gaps`);
 // the response body as a stream and split it into SSE frames by hand.
 
 export interface StreamEvent {
-  type: "token" | "sources" | "done" | "error";
+  type: "token" | "sources" | "step" | "done" | "error";
   text?: string;
   sources?: string[];
+  tool?: string;   // step: the lookup that is about to run
   message?: string;
 }
 

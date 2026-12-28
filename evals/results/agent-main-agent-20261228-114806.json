@@ -1,0 +1,1275 @@
+{
+  "kind": "agent-main-agent",
+  "created_at": "20261228-114806",
+  "mode": "agent",
+  "set": "main",
+  "summary": {
+    "passed": 0.9625,
+    "by_kind": {
+      "simple": 1.0,
+      "older meeting": 1.0,
+      "complete list": 1.0,
+      "follow the trail": 0.85
+    },
+    "seconds": 4.735000000000001,
+    "calls": 2.5875,
+    "tokens_in": 4320.7875,
+    "tokens_out": 136.7375,
+    "cost_per_1000": 0.7301606250000001
+  },
+  "rows": [
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 1,
+      "answer": "We chose Stripe over Razorpay because Stripe's test tools are significantly better, which was a factor that had previously slowed us down. This decision was discussed in the \"Payments decision\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Stripe over Razorpay\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2747,
+      "tokens_out": 70
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 2,
+      "answer": "We chose Stripe over Razorpay because Stripe's test tools are significantly better, which had previously caused delays in our processes. This decision was discussed in the \"Payments decision\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Stripe over Razorpay\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2747,
+      "tokens_out": 68
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 3,
+      "answer": "We chose Stripe over Razorpay because Stripe's test tools are significantly better, which had previously caused delays in our processes. This decision was discussed in the \"Payments decision\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Stripe over Razorpay\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.9,
+      "calls": 2,
+      "tokens_in": 2747,
+      "tokens_out": 68
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 4,
+      "answer": "We chose Stripe over Razorpay because Stripe's test tools are significantly better, which was a factor that had previously slowed us down. This decision was discussed in the \"Payments decision\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Stripe over Razorpay\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2747,
+      "tokens_out": 70
+    },
+    {
+      "id": "why-stripe",
+      "kind": "simple",
+      "question": "Why did we choose Stripe over Razorpay?",
+      "try": 5,
+      "answer": "We chose Stripe over Razorpay because Stripe's test tools are significantly better, which had previously caused delays in our processes. This decision was discussed in the \"Payments decision\" meeting on December 7, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Stripe over Razorpay\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 2747,
+      "tokens_out": 68
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 1,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This task is blocked by a security review, which Priya is responsible for and is expected to be completed by January 5, 2027. This information comes from the \"Payments decision\" meeting held on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2761,
+      "tokens_out": 101
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 2,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This task is blocked by a security review, which Priya is responsible for and is expected to be completed by January 5, 2027. This information comes from the \"Payments decision\" meeting held on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2761,
+      "tokens_out": 101
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 3,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This task is blocked by a security review, which Priya is responsible for and is expected to be completed by January 5, 2027. This information comes from the \"Payments decision\" meeting held on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.5,
+      "calls": 2,
+      "tokens_in": 2761,
+      "tokens_out": 101
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 4,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This task is blocked by a security review, which Priya is responsible for and is expected to be completed by January 5, 2027. This information comes from the \"Payments decision\" meeting held on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2761,
+      "tokens_out": 101
+    },
+    {
+      "id": "arjun-due",
+      "kind": "simple",
+      "question": "When does Arjun have to finish the payment integration?",
+      "try": 5,
+      "answer": "Arjun has to finish the payment integration by January 15, 2027. This task is blocked by a security review, which Priya is responsible for and is expected to be completed by January 5, 2027. This information comes from the \"Payments decision\" meeting held on December 7, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2761,
+      "tokens_out": 101
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 1,
+      "answer": "Meera is drafting the pricing page, and she plans to complete it by January 6, 2027. This information comes from the \"Pricing workshop\" meeting held on November 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"drafting the pricing page\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2663,
+      "tokens_out": 68
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 2,
+      "answer": "Meera is drafting the pricing page, and she plans to complete it by January 6, 2027. This information comes from the \"Pricing workshop\" meeting held on November 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"drafting the pricing page\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 2663,
+      "tokens_out": 68
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 3,
+      "answer": "Meera is drafting the pricing page, and she plans to complete it by January 6, 2027. This information comes from the \"Pricing workshop\" meeting held on November 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"drafting the pricing page\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.9,
+      "calls": 2,
+      "tokens_in": 2663,
+      "tokens_out": 68
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 4,
+      "answer": "Meera is drafting the pricing page, and she plans to complete it by January 6, 2027. This information comes from the \"Pricing workshop\" meeting held on November 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"drafting the pricing page\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 2663,
+      "tokens_out": 68
+    },
+    {
+      "id": "pricing-owner",
+      "kind": "simple",
+      "question": "Who is drafting the pricing page?",
+      "try": 5,
+      "answer": "Meera is drafting the pricing page, and she plans to complete it by January 6, 2027. This was discussed in the \"Pricing workshop\" meeting on November 30, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"drafting the pricing page\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2663,
+      "tokens_out": 67
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 1,
+      "answer": "There are no decisions mentioned about office parking spaces in the meetings.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":null})",
+        "search_transcripts({\"query\":\"office parking spaces\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 3,
+      "tokens_in": 6125,
+      "tokens_out": 71
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 2,
+      "answer": "There are no decisions mentioned about office parking spaces in the meetings.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":null})",
+        "search_transcripts({\"query\":\"office parking spaces\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 3,
+      "tokens_in": 6125,
+      "tokens_out": 71
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 3,
+      "answer": "There are no decisions or discussions regarding office parking spaces mentioned in the meetings.",
+      "steps": [
+        "list_decisions({\"held_from\":\"2023-01-01\",\"held_to\":\"2026-12-27\",\"owner\":null})",
+        "search_transcripts({\"query\":\"office parking spaces\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 3,
+      "tokens_in": 6125,
+      "tokens_out": 73
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 4,
+      "answer": "The meetings do not mention any decisions regarding office parking spaces.",
+      "steps": [
+        "search_transcripts({\"query\":\"office parking spaces\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking spaces\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"office parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.5,
+      "calls": 5,
+      "tokens_in": 10374,
+      "tokens_out": 97
+    },
+    {
+      "id": "not-there",
+      "kind": "simple",
+      "question": "What did we decide about the office parking spaces?",
+      "try": 5,
+      "answer": "The meetings do not mention any decisions regarding office parking spaces.",
+      "steps": [
+        "search_transcripts({\"query\":\"office parking spaces\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking spaces\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"office parking\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"parking\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 8.5,
+      "calls": 5,
+      "tokens_in": 10374,
+      "tokens_out": 97
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 1,
+      "answer": "In the Warehouse migration kickoff meeting held on July 6, 2026, the following decisions were made:\n\n1. Move the warehouse from Redshift to Snowflake (Owner: Rohan).\n2. Freeze new dashboards until the cutover is finished (Owner: Kavya).\n3. Keep Redshift read-only for ninety days after the cutover (Owner: Rohan).",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration kickoff\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"4398b1af-ac7e-45aa-9053-99369ce83259\"})"
+      ],
+      "problems": [],
+      "seconds": 6.6,
+      "calls": 4,
+      "tokens_in": 7690,
+      "tokens_out": 166
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 2,
+      "answer": "In the Warehouse migration kickoff meeting held on July 6, 2026, the following decisions were made:\n\n1. Move the warehouse from Redshift to Snowflake (Owner: Rohan).\n2. Freeze new dashboards until the cutover is finished (Owner: Kavya).\n3. Keep Redshift read-only for ninety days after the cutover (Owner: Rohan).",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration kickoff\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"4398b1af-ac7e-45aa-9053-99369ce83259\"})"
+      ],
+      "problems": [],
+      "seconds": 7.2,
+      "calls": 4,
+      "tokens_in": 7690,
+      "tokens_out": 166
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 3,
+      "answer": "In the Warehouse migration kickoff meeting held on July 6, 2026, the following decisions were made:\n\n1. Move the warehouse from Redshift to Snowflake (Owner: Rohan).\n2. Freeze new dashboards until the cutover is finished (Owner: Kavya).\n3. Keep Redshift read-only for ninety days after the cutover (Owner: Rohan).",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration kickoff\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"4398b1af-ac7e-45aa-9053-99369ce83259\"})"
+      ],
+      "problems": [],
+      "seconds": 6.4,
+      "calls": 4,
+      "tokens_in": 7690,
+      "tokens_out": 166
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 4,
+      "answer": "In the Warehouse migration kickoff meeting held on July 6, 2026, the following decisions were made:\n\n1. Move the warehouse from Redshift to Snowflake (Owner: Rohan).\n2. Freeze new dashboards until the cutover is finished (Owner: Kavya).\n3. Keep Redshift read-only for ninety days after the cutover (Owner: Rohan).",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration kickoff\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"4398b1af-ac7e-45aa-9053-99369ce83259\"})"
+      ],
+      "problems": [],
+      "seconds": 7.3,
+      "calls": 4,
+      "tokens_in": 7690,
+      "tokens_out": 166
+    },
+    {
+      "id": "old-decisions",
+      "kind": "older meeting",
+      "question": "What were all the decisions in the Warehouse migration kickoff?",
+      "try": 5,
+      "answer": "In the Warehouse migration kickoff meeting held on July 6, 2026, the following decisions were made:\n\n1. Move the warehouse from Redshift to Snowflake (Owner: Rohan).\n2. Freeze new dashboards until the cutover is finished (Owner: Kavya).\n3. Keep Redshift read-only for ninety days after the cutover (Owner: Rohan).",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration kickoff\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"4398b1af-ac7e-45aa-9053-99369ce83259\"})"
+      ],
+      "problems": [],
+      "seconds": 6.2,
+      "calls": 4,
+      "tokens_in": 7690,
+      "tokens_out": 166
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 1,
+      "answer": "The unresolved risk that came out of the Warehouse migration check-in on July 20, 2026, is: \n\n- **Description**: Nobody has tested restoring a Redshift snapshot.\n- **Risk Level**: High. \n\nThis information is from the Warehouse migration check-in meeting.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration check-in\",\"meeting_id\":null})",
+        "list_risks({\"held_from\":\"2026-07-20\",\"held_to\":\"2026-07-20\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.6,
+      "calls": 4,
+      "tokens_in": 7616,
+      "tokens_out": 151
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 2,
+      "answer": "The unresolved risks that came out of the Warehouse migration check-in on July 20, 2026, include:\n\n- Nobody has tested restoring a Redshift snapshot (high risk). This was discussed during the meeting.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration check-in\",\"meeting_id\":null})",
+        "list_risks({\"held_from\":\"2026-07-01\",\"held_to\":\"2026-12-27\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 9.6,
+      "calls": 4,
+      "tokens_in": 7818,
+      "tokens_out": 136
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 3,
+      "answer": "The unresolved risk that came out of the Warehouse migration check-in on July 20, 2026, is that \"nobody has tested restoring a Redshift snapshot.\" This risk is classified as high.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration check-in\",\"meeting_id\":null})",
+        "list_risks({\"held_from\":\"2026-07-01\",\"held_to\":\"2026-07-31\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 7.2,
+      "calls": 4,
+      "tokens_in": 7616,
+      "tokens_out": 134
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 4,
+      "answer": "The unresolved risk that came out of the Warehouse migration check-in on July 20, 2026, is that \"nobody has tested restoring a Redshift snapshot.\" This risk is classified as high.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration check-in\",\"meeting_id\":null})",
+        "list_risks({\"held_from\":\"2026-07-20\",\"held_to\":\"2026-07-20\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.8,
+      "calls": 4,
+      "tokens_in": 7616,
+      "tokens_out": 134
+    },
+    {
+      "id": "old-risk",
+      "kind": "older meeting",
+      "question": "What unresolved risks came out of the Warehouse migration check-in?",
+      "try": 5,
+      "answer": "The unresolved risk that came out of the Warehouse migration check-in on July 20, 2026, is that \"nobody has tested restoring a Redshift snapshot.\" This risk is classified as high.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Warehouse migration check-in\",\"meeting_id\":null})",
+        "list_risks({\"held_from\":\"2026-07-01\",\"held_to\":\"2026-07-31\",\"risk_level\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.2,
+      "calls": 4,
+      "tokens_in": 7616,
+      "tokens_out": 134
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 1,
+      "answer": "Support can approve refunds themselves for amounts under two thousand rupees. This was mentioned in the \"Support retro\" meeting on September 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"support approve refunds\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2760,
+      "tokens_out": 55
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 2,
+      "answer": "Support can approve refunds themselves for amounts under two thousand rupees. This was mentioned in the \"Support retro\" meeting on September 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"support approve refunds\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2760,
+      "tokens_out": 55
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 3,
+      "answer": "Support can approve refunds themselves under two thousand rupees. This was mentioned in the \"Support retro\" meeting on September 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"support approve refunds\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.3,
+      "calls": 2,
+      "tokens_in": 2760,
+      "tokens_out": 53
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 4,
+      "answer": "Support can approve refunds themselves under two thousand rupees. This was mentioned in the \"Support retro\" meeting on September 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"support approve refunds\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2760,
+      "tokens_out": 53
+    },
+    {
+      "id": "old-refund",
+      "kind": "older meeting",
+      "question": "Up to what amount can support approve refunds themselves?",
+      "try": 5,
+      "answer": "Support can approve refunds themselves under two thousand rupees. This was mentioned in the \"Support retro\" meeting on September 21, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"support approve refunds\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.2,
+      "calls": 2,
+      "tokens_in": 2760,
+      "tokens_out": 53
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 1,
+      "answer": "Kavya has been assigned the following action items across all meetings:\n\n1. **Write the table mapping document**\n   - Due Date: 2026-07-17\n   - Meeting: Warehouse migration kickoff on 2026-07-06\n\n2. **Clean up the unused staging clusters**\n   - Due Date: 2026-07-31\n   - Meeting: Infrastructure weekly on 2026-07-27\n\n3. **Build the crash reporting dashboard**\n   - Due Date: 2026-09-11\n   - Meeting: Mobile launch planning on 2026-08-17\n\n4. **Fix the month end job**\n   - Due Date: 2026-11-20\n   - Meeting: Platform weekly 2 on 2026-11-09\n\n5. **Redesign the Snowflake roles**\n   - Due Date: 2027-01-22\n   - Meeting: Platform weekly 3 on 2026-12-14",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2894,
+      "tokens_out": 241
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 2,
+      "answer": "Kavya has been assigned the following action items across all meetings:\n\n1. **Write the table mapping document**\n   - Due Date: 2026-07-17\n   - Meeting: Warehouse migration kickoff\n   - Meeting Date: 2026-07-06\n\n2. **Clean up the unused staging clusters**\n   - Due Date: 2026-07-31\n   - Meeting: Infrastructure weekly\n   - Meeting Date: 2026-07-27\n\n3. **Build the crash reporting dashboard**\n   - Due Date: 2026-09-11\n   - Meeting: Mobile launch planning\n   - Meeting Date: 2026-08-17\n\n4. **Fix the month end job**\n   - Due Date: 2026-11-20\n   - Meeting: Platform weekly 2\n   - Meeting Date: 2026-11-09\n\n5. **Redesign the Snowflake roles**\n   - Due Date: 2027-01-22\n   - Meeting: Platform weekly 3\n   - Meeting Date: 2026-12-14",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.5,
+      "calls": 2,
+      "tokens_in": 2894,
+      "tokens_out": 266
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 3,
+      "answer": "Kavya has been assigned the following action items across all meetings:\n\n1. **Write the table mapping document**\n   - Due Date: 2026-07-17\n   - Meeting: Warehouse migration kickoff on 2026-07-06\n\n2. **Clean up the unused staging clusters**\n   - Due Date: 2026-07-31\n   - Meeting: Infrastructure weekly on 2026-07-27\n\n3. **Build the crash reporting dashboard**\n   - Due Date: 2026-09-11\n   - Meeting: Mobile launch planning on 2026-08-17\n\n4. **Fix the month end job**\n   - Due Date: 2026-11-20\n   - Meeting: Platform weekly 2 on 2026-11-09\n\n5. **Redesign the Snowflake roles**\n   - Due Date: 2027-01-22\n   - Meeting: Platform weekly 3 on 2026-12-14",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 6.7,
+      "calls": 2,
+      "tokens_in": 2894,
+      "tokens_out": 241
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 4,
+      "answer": "Kavya has been assigned the following action items across all meetings:\n\n1. **Write the table mapping document**\n   - Due Date: 2026-07-17\n   - Meeting: Warehouse migration kickoff (2026-07-06)\n\n2. **Clean up the unused staging clusters**\n   - Due Date: 2026-07-31\n   - Meeting: Infrastructure weekly (2026-07-27)\n\n3. **Build the crash reporting dashboard**\n   - Due Date: 2026-09-11\n   - Meeting: Mobile launch planning (2026-08-17)\n\n4. **Fix the month end job**\n   - Due Date: 2026-11-20\n   - Meeting: Platform weekly 2 (2026-11-09)\n\n5. **Redesign the Snowflake roles**\n   - Due Date: 2027-01-22\n   - Meeting: Platform weekly 3 (2026-12-14)",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 2894,
+      "tokens_out": 237
+    },
+    {
+      "id": "kavya-all",
+      "kind": "complete list",
+      "question": "List every action item Kavya has been given, across all meetings.",
+      "try": 5,
+      "answer": "Kavya has been assigned the following action items across all meetings:\n\n1. **Write the table mapping document**\n   - Due Date: 2026-07-17\n   - Meeting: Warehouse migration kickoff on 2026-07-06\n\n2. **Clean up the unused staging clusters**\n   - Due Date: 2026-07-31\n   - Meeting: Infrastructure weekly on 2026-07-27\n\n3. **Build the crash reporting dashboard**\n   - Due Date: 2026-09-11\n   - Meeting: Mobile launch planning on 2026-08-17\n\n4. **Fix the month end job**\n   - Due Date: 2026-11-20\n   - Meeting: Platform weekly 2 on 2026-11-09\n\n5. **Redesign the Snowflake roles**\n   - Due Date: 2027-01-22\n   - Meeting: Platform weekly 3 on 2026-12-14",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2894,
+      "tokens_out": 241
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 1,
+      "answer": "Kavya has been given a total of 5 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2890,
+      "tokens_out": 49
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 2,
+      "answer": "Kavya has been given a total of 5 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 2.6,
+      "calls": 2,
+      "tokens_in": 2890,
+      "tokens_out": 49
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 3,
+      "answer": "Kavya has been given a total of 5 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 2.7,
+      "calls": 2,
+      "tokens_in": 2890,
+      "tokens_out": 49
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 4,
+      "answer": "Kavya has been given a total of 5 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 2.3,
+      "calls": 2,
+      "tokens_in": 2890,
+      "tokens_out": 49
+    },
+    {
+      "id": "kavya-count",
+      "kind": "complete list",
+      "question": "How many action items has Kavya been given in total?",
+      "try": 5,
+      "answer": "Kavya has been given a total of 5 action items.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Kavya\",\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 5.4,
+      "calls": 2,
+      "tokens_in": 2890,
+      "tokens_out": 49
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 1,
+      "answer": "In September 2026, the following action items were due:\n\n1. **Draft the data retention policy**\n   - Assignee: Zoya\n   - Due Date: September 4, 2026\n   - Meeting: Privacy review (August 10, 2026)\n\n2. **Build the crash reporting dashboard**\n   - Assignee: Kavya\n   - Due Date: September 11, 2026\n   - Meeting: Mobile launch planning (August 17, 2026)\n\n3. **Post the support engineer job ad**\n   - Assignee: Meera\n   - Due Date: September 18, 2026\n   - Meeting: Hiring sync (August 24, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-09-01\",\"due_to\":\"2026-09-30\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.8,
+      "calls": 2,
+      "tokens_in": 2679,
+      "tokens_out": 193
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 2,
+      "answer": "In September 2026, the following action items were due:\n\n1. **Draft the data retention policy**\n   - Assignee: Zoya\n   - Due Date: September 4, 2026\n   - Meeting: Privacy review (August 10, 2026)\n\n2. **Build the crash reporting dashboard**\n   - Assignee: Kavya\n   - Due Date: September 11, 2026\n   - Meeting: Mobile launch planning (August 17, 2026)\n\n3. **Post the support engineer job ad**\n   - Assignee: Meera\n   - Due Date: September 18, 2026\n   - Meeting: Hiring sync (August 24, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-09-01\",\"due_to\":\"2026-09-30\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.2,
+      "calls": 2,
+      "tokens_in": 2679,
+      "tokens_out": 193
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 3,
+      "answer": "The action items due in September 2026 are:\n\n1. **Draft the data retention policy**\n   - Assignee: Zoya\n   - Due Date: September 4, 2026\n   - Meeting: Privacy review on August 10, 2026\n\n2. **Build the crash reporting dashboard**\n   - Assignee: Kavya\n   - Due Date: September 11, 2026\n   - Meeting: Mobile launch planning on August 17, 2026\n\n3. **Post the support engineer job ad**\n   - Assignee: Meera\n   - Due Date: September 18, 2026\n   - Meeting: Hiring sync on August 24, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-09-01\",\"due_to\":\"2026-09-30\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2679,
+      "tokens_out": 190
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 4,
+      "answer": "The action items due in September 2026 are:\n\n1. **Draft the data retention policy**\n   - Assignee: Zoya\n   - Due Date: September 4, 2026\n   - Meeting: Privacy review on August 10, 2026\n\n2. **Build the crash reporting dashboard**\n   - Assignee: Kavya\n   - Due Date: September 11, 2026\n   - Meeting: Mobile launch planning on August 17, 2026\n\n3. **Post the support engineer job ad**\n   - Assignee: Meera\n   - Due Date: September 18, 2026\n   - Meeting: Hiring sync on August 24, 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-09-01\",\"due_to\":\"2026-09-30\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2679,
+      "tokens_out": 190
+    },
+    {
+      "id": "september",
+      "kind": "complete list",
+      "question": "Which action items were due in September 2026?",
+      "try": 5,
+      "answer": "In September 2026, the following action items were due:\n\n1. **Draft the data retention policy**\n   - Assignee: Zoya\n   - Due Date: September 4, 2026\n   - Meeting: Privacy review (August 10, 2026)\n\n2. **Build the crash reporting dashboard**\n   - Assignee: Kavya\n   - Due Date: September 11, 2026\n   - Meeting: Mobile launch planning (August 17, 2026)\n\n3. **Post the support engineer job ad**\n   - Assignee: Meera\n   - Due Date: September 18, 2026\n   - Meeting: Hiring sync (August 24, 2026)",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2026-09-01\",\"due_to\":\"2026-09-30\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2679,
+      "tokens_out": 193
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 1,
+      "answer": "Between 4 and 8 January 2027, the following action items are due:\n\n1. **Complete the security review**\n   - Assignee: Priya\n   - Due Date: 5 January 2027\n   - Meeting: Security review planning on 9 December 2026\n\n2. **Draft the pricing page**\n   - Assignee: Meera\n   - Due Date: 6 January 2027\n   - Meeting: Pricing workshop on 30 November 2026\n\n3. **Write the calendar export spec**\n   - Assignee: Zoya\n   - Due Date: 8 January 2027\n   - Meeting: Customer interviews readout on 16 November 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-04\",\"due_to\":\"2027-01-08\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 2684,
+      "tokens_out": 190
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 2,
+      "answer": "Between 4 and 8 January 2027, the following action items are due:\n\n1. **Complete the security review**\n   - Assignee: Priya\n   - Due Date: 5 January 2027\n   - Meeting: Security review planning on 9 December 2026\n\n2. **Draft the pricing page**\n   - Assignee: Meera\n   - Due Date: 6 January 2027\n   - Meeting: Pricing workshop on 30 November 2026\n\n3. **Write the calendar export spec**\n   - Assignee: Zoya\n   - Due Date: 8 January 2027\n   - Meeting: Customer interviews readout on 16 November 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-04\",\"due_to\":\"2027-01-08\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2684,
+      "tokens_out": 190
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 3,
+      "answer": "Between 4 and 8 January 2027, the following action items are due:\n\n1. **Complete the security review**\n   - Assignee: Priya\n   - Due Date: 5 January 2027\n   - Meeting: Security review planning on 9 December 2026\n\n2. **Draft the pricing page**\n   - Assignee: Meera\n   - Due Date: 6 January 2027\n   - Meeting: Pricing workshop on 30 November 2026\n\n3. **Write the calendar export spec**\n   - Assignee: Zoya\n   - Due Date: 8 January 2027\n   - Meeting: Customer interviews readout on 16 November 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-04\",\"due_to\":\"2027-01-08\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2684,
+      "tokens_out": 190
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 4,
+      "answer": "Between 4 and 8 January 2027, the following action items are due:\n\n1. **Complete the security review**\n   - Assignee: Priya\n   - Due Date: 5 January 2027\n   - Meeting: Security review planning on 9 December 2026\n\n2. **Draft the pricing page**\n   - Assignee: Meera\n   - Due Date: 6 January 2027\n   - Meeting: Pricing workshop on 30 November 2026\n\n3. **Write the calendar export spec**\n   - Assignee: Zoya\n   - Due Date: 8 January 2027\n   - Meeting: Customer interviews readout on 16 November 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-04\",\"due_to\":\"2027-01-08\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.6,
+      "calls": 2,
+      "tokens_in": 2684,
+      "tokens_out": 190
+    },
+    {
+      "id": "first-full-week",
+      "kind": "complete list",
+      "question": "What is due between 4 and 8 January 2027?",
+      "try": 5,
+      "answer": "Between 4 and 8 January 2027, the following action items are due:\n\n1. **Complete the security review**\n   - Assignee: Priya\n   - Due Date: 5 January 2027\n   - Meeting: Security review planning on 9 December 2026\n\n2. **Draft the pricing page**\n   - Assignee: Meera\n   - Due Date: 6 January 2027\n   - Meeting: Pricing workshop on 30 November 2026\n\n3. **Write the calendar export spec**\n   - Assignee: Zoya\n   - Due Date: 8 January 2027\n   - Meeting: Customer interviews readout on 16 November 2026",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":\"2027-01-04\",\"due_to\":\"2027-01-08\",\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.4,
+      "calls": 2,
+      "tokens_in": 2684,
+      "tokens_out": 190
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 1,
+      "answer": "There are three action items that have nobody assigned:\n\n1. **Write the refund approval guide**\n   - Meeting: Support retro\n   - Meeting Date: 2026-09-21\n\n2. **Archive the stale help centre articles**\n   - Meeting: Content planning\n   - Meeting Date: 2026-12-11\n\n3. **Shut down the old Redshift cluster**\n   - Meeting: Year end wrap-up\n   - Meeting Date: 2026-12-21",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.0,
+      "calls": 2,
+      "tokens_in": 5937,
+      "tokens_out": 135
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 2,
+      "answer": "There are three action items that have nobody assigned:\n\n1. **Write the refund approval guide**\n   - Meeting: Support retro\n   - Meeting Date: 2026-09-21\n\n2. **Archive the stale help centre articles**\n   - Meeting: Content planning\n   - Meeting Date: 2026-12-11\n\n3. **Shut down the old Redshift cluster**\n   - Meeting: Year end wrap-up\n   - Meeting Date: 2026-12-21",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.1,
+      "calls": 2,
+      "tokens_in": 5937,
+      "tokens_out": 135
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 3,
+      "answer": "There are three action items that have nobody assigned:\n\n1. **Write the refund approval guide**\n   - Meeting: Support retro\n   - Meeting Date: 2026-09-21\n\n2. **Archive the stale help centre articles**\n   - Meeting: Content planning\n   - Meeting Date: 2026-12-11\n\n3. **Shut down the old Redshift cluster**\n   - Meeting: Year end wrap-up\n   - Meeting Date: 2026-12-21",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 4.3,
+      "calls": 2,
+      "tokens_in": 5937,
+      "tokens_out": 135
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 4,
+      "answer": "There are three action items that have nobody assigned:\n\n1. \"Write the refund approval guide\" - Meeting: Support retro on 2026-09-21\n2. \"Archive the stale help centre articles\" - Meeting: Content planning on 2026-12-11\n3. \"Shut down the old Redshift cluster\" - Meeting: Year end wrap-up on 2026-12-21",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.1,
+      "calls": 2,
+      "tokens_in": 5937,
+      "tokens_out": 117
+    },
+    {
+      "id": "unassigned",
+      "kind": "complete list",
+      "question": "Which action items have nobody assigned?",
+      "try": 5,
+      "answer": "There are three action items that have nobody assigned:\n\n1. **Write the refund approval guide**\n   - Meeting: Support retro\n   - Meeting Date: 2026-09-21\n\n2. **Archive the stale help centre articles**\n   - Meeting: Content planning\n   - Meeting Date: 2026-12-11\n\n3. **Shut down the old Redshift cluster**\n   - Meeting: Year end wrap-up\n   - Meeting Date: 2026-12-21",
+      "steps": [
+        "list_action_items({\"assignee\":null,\"due_from\":null,\"due_to\":null,\"past_due_only\":false})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 5937,
+      "tokens_out": 135
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 1,
+      "answer": "Priya is handling the security review that blocks Arjun's payment integration. The security review is due by January 5, 2027. Arjun plans to finish the payment integration by January 15, 2027, but only after the security review is completed. This information comes from the \"Payments decision\" meeting on December 7, 2026, and the \"Security review planning\" meeting on December 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})",
+        "search_transcripts({\"query\":\"Arjun payment integration\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"security review\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.6,
+      "calls": 4,
+      "tokens_in": 6305,
+      "tokens_out": 169
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 2,
+      "answer": "The security review that blocks Arjun's payment integration is being handled by Priya. It is due to be completed by January 5, 2027. Arjun plans to finish the payment integration by January 15, 2027, but only after the security review is done. This information comes from the \"Payments decision\" meeting on December 7, 2026, and the \"Security review planning\" meeting on December 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})",
+        "search_transcripts({\"query\":\"Arjun payment integration\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"security review\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.3,
+      "calls": 4,
+      "tokens_in": 6305,
+      "tokens_out": 172
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 3,
+      "answer": "The security review that blocks Arjun's payment integration is being handled by Priya. It is due to be completed by January 5, 2027. Arjun plans to finish the payment integration by January 15, 2027, but only after the security review is done. This information comes from the \"Payments decision\" meeting on December 7, 2026, and the \"Security review planning\" meeting on December 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})",
+        "search_transcripts({\"query\":\"Arjun payment integration\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"security review\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.5,
+      "calls": 4,
+      "tokens_in": 6305,
+      "tokens_out": 172
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 4,
+      "answer": "The security review that blocks Arjun's payment integration is being handled by Priya. It is due to be completed by January 5, 2027. Arjun plans to finish the payment integration by January 15, 2027, but only after the security review is done. This information comes from the \"Payments decision\" meeting on December 7, 2026, and the \"Security review planning\" meeting on December 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})",
+        "search_transcripts({\"query\":\"Arjun payment integration\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"security review\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.6,
+      "calls": 4,
+      "tokens_in": 6305,
+      "tokens_out": 172
+    },
+    {
+      "id": "arjun-blocker",
+      "kind": "follow the trail",
+      "question": "Who is handling the thing that blocks Arjun's payment integration, and when is it due?",
+      "try": 5,
+      "answer": "The security review that blocks Arjun's payment integration is being handled by Priya. It is due to be completed by January 5, 2027. Arjun plans to finish the payment integration by January 15, 2027, but only after the security review is done. This information comes from the \"Payments decision\" meeting on December 7, 2026, and the \"Security review planning\" meeting on December 9, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Arjun\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})",
+        "search_transcripts({\"query\":\"Arjun payment integration\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"security review\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 4,
+      "tokens_in": 6305,
+      "tokens_out": 172
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 1,
+      "answer": "Rohan was handling the data cutover to Snowflake, which was due on August 14, 2026. It was delayed because it was waiting on the approval of the network allowlist, which was managed by Imran. The allowlist approval was late due to the security vendor changing their IP ranges twice. Imran had initially aimed to have the allowlist approved by August 7, 2026, but it was not completed in time. This information was discussed in the \"Warehouse migration check-in\" meeting on July 20, 2026, and the \"Infrastructure weekly\" meeting on July 27, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Rohan\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})"
+      ],
+      "problems": [],
+      "seconds": 5.8,
+      "calls": 2,
+      "tokens_in": 2963,
+      "tokens_out": 164
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 2,
+      "answer": "Rohan's data cutover to Snowflake was due on August 14, 2026. It was delayed because it was waiting on the approval of the network allowlist, which was being handled by Imran. The allowlist was late because the security vendor changed their IP ranges twice. Imran had initially aimed to have the allowlist approved by August 7, 2026. This information was discussed in the \"Warehouse migration check-in\" meeting on July 20, 2026, and the \"Infrastructure weekly\" meeting on July 27, 2026.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Rohan\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2963,
+      "tokens_out": 151
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 3,
+      "answer": "Rohan was handling the data cutover to Snowflake, which was due on August 14, 2026. It was delayed because it was waiting on the approval of the network allowlist, which was managed by Imran. The delay was attributed to the security vendor changing their IP ranges twice. This information was discussed in the \"Infrastructure weekly\" meeting on July 27, 2026, and Rohan mentioned in the \"Warehouse migration check-in\" meeting on July 20, 2026, that he couldn't start the data cutover until the allowlist was approved.",
+      "steps": [
+        "list_action_items({\"assignee\":\"Rohan\",\"due_from\":null,\"due_to\":null,\"past_due_only\":true})"
+      ],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/"
+      ],
+      "seconds": 3.7,
+      "calls": 2,
+      "tokens_in": 2963,
+      "tokens_out": 152
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 4,
+      "answer": "Rohan was handling the data cutover, which was due on August 14, 2026. It was delayed because the network allowlist, which he needed to start the cutover, was late. Imran was responsible for the allowlist, and it was delayed due to changes in the security vendor's IP ranges. This information was discussed in the \"Warehouse migration check-in\" meeting on July 20, 2026, and further clarified in the \"Infrastructure weekly\" meeting on July 27, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Rohan's data cutover\",\"meeting_id\":null})",
+        "search_transcripts({\"query\":\"network allowlist\",\"meeting_id\":\"e3c126ea-6f7a-4fa3-a304-aea094a8501d\"})"
+      ],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/"
+      ],
+      "seconds": 5.8,
+      "calls": 3,
+      "tokens_in": 4996,
+      "tokens_out": 177
+    },
+    {
+      "id": "rohan-blocker",
+      "kind": "follow the trail",
+      "question": "Rohan's data cutover was waiting on something. Who was handling that, when was it due, and why was it late?",
+      "try": 5,
+      "answer": "Rohan was handling the data cutover, which was due on August 14, 2026. It was delayed because it was waiting on the approval of the network allowlist, which Imran was responsible for. The allowlist was late due to changes made by the security vendor to their IP ranges. This information was discussed in the \"Warehouse migration check-in\" meeting on July 20, 2026, and the details about the allowlist delay were mentioned in the \"Infrastructure weekly\" meeting on July 27, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Rohan's data cutover\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"e3c126ea-6f7a-4fa3-a304-aea094a8501d\"})"
+      ],
+      "problems": [
+        "missing /(?:2026-08-07|\\bseventh (?:of )?(?:August|Aug)\\b|\\b7(?:st|nd|rd|th)? (?:of )?(?:August|Aug)\\b|\\b(?:August|Aug) 7(?:st|nd|rd|th)?\\b)/"
+      ],
+      "seconds": 5.8,
+      "calls": 3,
+      "tokens_in": 5024,
+      "tokens_out": 174
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 1,
+      "answer": "In the \"Privacy review\" meeting on August 10, 2026, the following decisions were made regarding GDPR concerns raised by Zoya:\n\n1. Delete support chat logs after eighteen months (owner: Rohan).\n2. Stop copying customer emails into the analytics tables (owner: Zoya).\n\nAdditionally, Zoya was assigned to draft the data retention policy, due by September 4, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Zoya raised the GDPR concern\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"ed8b1a7e-f5db-4e91-8b0d-d09e86492cd3\"})"
+      ],
+      "problems": [],
+      "seconds": 5.4,
+      "calls": 3,
+      "tokens_in": 4523,
+      "tokens_out": 150
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 2,
+      "answer": "In the \"Privacy review\" meeting on August 10, 2026, the following decisions were made regarding GDPR concerns raised by Zoya:\n\n1. Delete support chat logs after eighteen months (Owner: Rohan).\n2. Stop copying customer emails into the analytics tables (Owner: Zoya).\n\nAdditionally, Zoya was assigned to draft the data retention policy by September 4, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Zoya raised the GDPR concern\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"ed8b1a7e-f5db-4e91-8b0d-d09e86492cd3\"})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 3,
+      "tokens_in": 4523,
+      "tokens_out": 148
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 3,
+      "answer": "In the \"Privacy review\" meeting on August 10, 2026, the following decisions were made regarding Zoya's GDPR concern:\n\n- Delete support chat logs after eighteen months (owner: Rohan).\n- Stop copying customer emails into the analytics tables (owner: Zoya).\n\nAdditionally, Zoya was assigned to draft the data retention policy, due by September 4, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Zoya raised the GDPR concern\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"ed8b1a7e-f5db-4e91-8b0d-d09e86492cd3\"})"
+      ],
+      "problems": [],
+      "seconds": 6.8,
+      "calls": 3,
+      "tokens_in": 4523,
+      "tokens_out": 147
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 4,
+      "answer": "In the meeting titled \"Privacy review\" on August 10, 2026, where Zoya raised the GDPR concern, the following decisions were made:\n\n1. Delete support chat logs after eighteen months (Owner: Rohan).\n2. Stop copying customer emails into the analytics tables (Owner: Zoya).\n\nAdditionally, Zoya was assigned to draft the data retention policy by September 4, 2026.",
+      "steps": [
+        "list_meetings({\"held_from\":\"2026-12-01\",\"held_to\":\"2026-12-27\"})",
+        "search_transcripts({\"query\":\"Zoya GDPR\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"ed8b1a7e-f5db-4e91-8b0d-d09e86492cd3\"})"
+      ],
+      "problems": [],
+      "seconds": 8.4,
+      "calls": 4,
+      "tokens_in": 7512,
+      "tokens_out": 179
+    },
+    {
+      "id": "gdpr-meeting",
+      "kind": "follow the trail",
+      "question": "What did we decide in the meeting where Zoya raised the GDPR concern?",
+      "try": 5,
+      "answer": "In the meeting titled \"Privacy review\" on August 10, 2026, the following decisions were made regarding GDPR concerns raised by Zoya:\n\n1. Delete support chat logs after eighteen months (Owner: Rohan).\n2. Stop copying customer emails into the analytics tables (Owner: Zoya).\n\nAdditionally, Zoya was assigned to draft the data retention policy, due by September 4, 2026.",
+      "steps": [
+        "search_transcripts({\"query\":\"Zoya raised the GDPR concern\",\"meeting_id\":null})",
+        "get_meeting({\"meeting_id\":\"ed8b1a7e-f5db-4e91-8b0d-d09e86492cd3\"})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 3,
+      "tokens_in": 4523,
+      "tokens_out": 151
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 1,
+      "answer": "The mobile app launch date has changed several times:\n\n1. **Initial Launch Date**: The mobile app was initially planned to launch on **October 1, 2026**. This was agreed upon in the meeting titled \"Mobile launch planning\" on **August 17, 2026**.\n\n2. **First Change**: The launch was postponed to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. This was discussed in the \"Mobile launch review\" meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch was further delayed to **January 19, 2027**, because the crash rate on older Android phones was still too high, and the team preferred to fix these issues before launching. This decision was made in the \"Mobile launch go or no-go\" meeting on **October 26, 2026**. \n\nEach change was driven by either technical issues (like the app being rejected by Apple or high crash rates) or a desire to ensure a quality launch.",
+      "steps": [
+        "search_transcripts({\"query\":\"mobile app launch date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 5.1,
+      "calls": 2,
+      "tokens_in": 2739,
+      "tokens_out": 244
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 2,
+      "answer": "The mobile app launch date has changed several times:\n\n1. **Initial Date**: The launch was initially set for **October 1, 2026**. This was agreed upon in the meeting on **August 17, 2026**.\n\n2. **First Change**: The date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. This was discussed in the meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch was postponed again to **January 19, 2027**, because the crash rate on older Android phones was still too high, and the team preferred to fix these issues before launching. This decision was made in the meeting on **October 26, 2026**.",
+      "steps": [
+        "search_transcripts({\"query\":\"mobile app launch date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 3.8,
+      "calls": 2,
+      "tokens_in": 2739,
+      "tokens_out": 190
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 3,
+      "answer": "The mobile app launch date has changed several times:\n\n1. **Initial Date**: The launch was initially set for **October 1, 2026**. This was agreed upon during the meeting on **August 17, 2026**.\n\n2. **First Change**: The date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. This change was discussed in the meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch was postponed again to **January 19, 2027**, because the crash rate on older Android phones was still too high. This decision was made during the meeting on **October 26, 2026**, where it was emphasized that it was better to launch later than to launch with issues.\n\nThese changes were primarily due to technical issues and the need to ensure a stable and functional app before launch.",
+      "steps": [
+        "search_transcripts({\"query\":\"mobile app launch date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.4,
+      "calls": 2,
+      "tokens_in": 2739,
+      "tokens_out": 217
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 4,
+      "answer": "The mobile app launch date has changed several times:\n\n1. **Initial Date**: The launch was initially set for **October 1, 2026**. This was agreed upon during the meeting on **August 17, 2026**.\n\n2. **First Change**: The date was moved to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. This change was discussed in the meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch was postponed again to **January 19, 2027**, because the crash rate on older Android phones was still at two percent, and the team preferred to fix these issues before launching. This decision was made during the meeting on **October 26, 2026**.",
+      "steps": [
+        "search_transcripts({\"query\":\"mobile app launch date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.6,
+      "calls": 2,
+      "tokens_in": 2739,
+      "tokens_out": 192
+    },
+    {
+      "id": "launch-history",
+      "kind": "follow the trail",
+      "question": "How has the mobile app launch date changed over time, and why did it move each time?",
+      "try": 5,
+      "answer": "The mobile app launch date has changed several times:\n\n1. **Initial Launch Date**: The mobile app was initially planned to launch on **October 1, 2026**. This was agreed upon in the meeting on **August 17, 2026**.\n\n2. **First Change**: The launch was postponed to **November 3, 2026**, after Apple rejected the build due to a missing account deletion flow. This decision was made during the meeting on **September 7, 2026**.\n\n3. **Second Change**: The launch was further delayed to **January 19, 2027**, because the crash rate on older Android phones was still at two percent, and the team preferred to fix these issues before launching. This decision was made in the meeting on **October 26, 2026**. \n\nEach change was driven by concerns about the app's functionality and user experience, prioritizing a stable and reliable launch over meeting initial deadlines.",
+      "steps": [
+        "search_transcripts({\"query\":\"mobile app launch date\",\"meeting_id\":null})"
+      ],
+      "problems": [],
+      "seconds": 4.9,
+      "calls": 2,
+      "tokens_in": 2739,
+      "tokens_out": 224
+    }
+  ]
+}

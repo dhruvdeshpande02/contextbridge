@@ -9,6 +9,8 @@ import json
 import uuid
 from unittest.mock import patch
 
+from app.services.agent import AgentResult, Step
+
 TRANSCRIPT = "Alice: We decided to ship by Friday. Bob will own the backend deployment."
 
 
@@ -142,27 +144,32 @@ def test_ask_stream_surfaces_mid_stream_error(client, auth_headers, db_session):
 
 # ── /meetings/query/stream ───────────────────────────────────────────────────
 
-def test_query_stream_emits_sources_then_tokens(client, auth_headers, db_session):
+def test_query_stream_shows_each_step_then_sources_and_answer(client, auth_headers, db_session):
     mid = _upload(client, auth_headers)
     _mark_completed(db_session, mid)
+    result = AgentResult("Friday, from Stream Test Meeting.",
+                         [Step("list_meetings", "{}", {"meetings": [{"meeting_id": mid, "meeting_title": "Stream Test Meeting"}]})])
+    history = [{"role": "user", "content": "Hi"}]
 
-    with patch("app.api.meetings.embed_texts", return_value=[[0.0] * 1536]), \
-         patch("app.api.meetings.stream_answer_with_context", return_value=_fake_stream(["It ", "was ", "Friday."])):
-        res = client.post(
-            "/meetings/query/stream",
-            json={"question": "What was decided?"},
-            headers=auth_headers,
-        )
+    with patch("app.api.meetings.agent_events", return_value=iter(["list_meetings", result])) as agent:
+        res = client.post("/meetings/query/stream", json={"question": "What was decided?", "history": history},
+                          headers=auth_headers)
 
-    assert res.status_code == 200
-    events = _parse_sse(res.text)
+    assert _parse_sse(res.text) == [
+        {"type": "step", "tool": "list_meetings"},
+        {"type": "sources", "sources": [mid]},
+        {"type": "token", "text": "Friday, from Stream Test Meeting."},
+        {"type": "done"},
+    ]
+    assert agent.call_args.args[2:] == ("What was decided?", history)
 
-    assert events[0]["type"] == "sources"
-    assert events[0]["sources"] == [mid]
 
-    tokens = [e["text"] for e in events if e["type"] == "token"]
-    assert tokens == ["It ", "was ", "Friday."]
-    assert events[-1] == {"type": "done"}
+def test_query_stream_hides_error_details(client, auth_headers, db_session):
+    _mark_completed(db_session, _upload(client, auth_headers))
+    with patch("app.api.meetings.agent_events", side_effect=RuntimeError("secret-key-123")):
+        res = client.post("/meetings/query/stream", json={"question": "q"}, headers=auth_headers)
+    assert [e["type"] for e in _parse_sse(res.text)] == ["error", "done"]
+    assert "secret" not in res.text
 
 
 def test_query_stream_no_processed_meetings(client, auth_headers):
