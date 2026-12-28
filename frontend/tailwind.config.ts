@@ -14,6 +14,7 @@ const config: Config = {
         ink:    "#18211f",
         muted:  "#55615e",
         panel:  { DEFAULT: "#0e5a45", deep: "#083a2e", soft: "#c5dcd4" },    // page header / quiet text on it
+        mint:   { DEFAULT: "#d3eee0", deep: "#a3dabf" },                      // Ask AI page header
         accent: { DEFAULT: "#0e6b50", hover: "#0a5540", soft: "#dcece6" },
         danger: { DEFAULT: "#b3261e", soft: "#fbe9e8" },
       },

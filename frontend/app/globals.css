@@ -23,6 +23,8 @@
   .card { @apply rounded-3xl bg-paper shadow-soft ring-1 ring-rule/70; }
   .card-link { @apply transition-shadow duration-200 hover:shadow-lift; }
   .panel { @apply text-white; background: linear-gradient(120deg, theme("colors.panel.DEFAULT"), theme("colors.panel.deep")); }
+  /* Ask AI has its own, lighter green, with dark text on it. */
+  .panel-mint { @apply text-panel-deep; background: linear-gradient(120deg, theme("colors.mint.DEFAULT"), theme("colors.mint.deep")); }
   .panel :focus-visible { outline-color: theme("colors.paper"); }
   .panel .link { @apply decoration-white/60; }
   /* On the green panel the main button turns white so it still stands out. */
