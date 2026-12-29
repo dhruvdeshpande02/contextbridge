@@ -46,6 +46,7 @@ judge to a Pro model for stricter grading.
 .venv\Scripts\python -m evals.run_retrieval              # Hit/Recall/Precision@k, MRR, nDCG
 .venv\Scripts\python -m evals.run_extraction             # P/R/F1 per item type, field accuracy, calibration
 .venv\Scripts\python -m evals.run_generation             # accuracy, faithfulness, refusals, failure causes
+.venv\Scripts\python -m evals.run_long_extraction --company held_out --runs 3   # tasks lost from long meetings
 .venv\Scripts\python -m evals.sweep                      # chunk size × overlap × k grid
 .venv\Scripts\python -m pytest evals/tests               # metric unit tests (no API calls)
 ```
@@ -153,6 +154,34 @@ blocker has to contain.
 - Tried and dropped: giving small accounts a summary up front. The agent then
   answered from it without looking anything up. A larger model (gpt-4.1-mini)
   cost about 2.5 times as much and did no better once search followed blockers.
+
+## Long meetings
+
+`run_long_extraction.py` checks that long meetings keep their tasks and
+decisions. `long_meetings.py` spreads 12 tasks and 7 decisions through ordinary
+talk at three lengths. Some are repeated, changed or taken by someone later, and
+two ideas are turned down. `tune` was used while building; `held_out` is another
+company. Averages of 3 runs, one call before and in parts after:
+
+| Meeting | Characters | Tasks saved (of 12) | Decisions saved (of 7) | Lost completely (of 19) |
+|---|---|---|---|---|
+| tune, short | 5,341 | 8.3 → 11 | 4.7 → 7 | 6 → 1 |
+| tune, medium | 16,083 | 10 → 12 | 5 → 7 | 4 → 0 |
+| tune, long | 70,775 | 9 → 11 | 4 → 7 | 6 → 0 |
+| held_out, short | 5,768 | 9.7 → 10.7 | 5.3 → 7 | 4 → 1.3 |
+| held_out, medium | 19,589 | 10 → 10.3 | 5 → 6.7 | 4 → 1 |
+| held_out, long | 75,209 | 7.3 → 10.7 | 4.7 → 5.3 | 5 → 1.7 |
+
+- A task or decision that is not saved but not lost either is in the other list.
+- Rewording the prompt to ask for every small task saved all 12 tasks, but on
+  `synthetic_v1` it filed decisions as tasks and added many extras, so the
+  original prompt stayed. The held-out set was scored for those variants too, so
+  it is no longer completely unseen.
+- On `synthetic_v1` only the two busiest of the ten meetings are read in halves.
+  With the same grader (GPT-4.1, as Gemini was unavailable), task recall went from
+  88% to 94% and precision from 77% to 72%; decision recall from 100% to 91% and
+  precision from 82% to 71%.
+- A 400,000 character upload took about two minutes and $0.08.
 
 ## Dataset
 

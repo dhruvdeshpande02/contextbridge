@@ -90,7 +90,7 @@ export default function UploadPage() {
   };
 
   return (
-    <PageShell title="Upload a meeting" sub="Paste a transcript or choose a file. It's usually ready in 10 to 20 seconds.">
+    <PageShell title="Upload a meeting" sub="Paste a transcript or choose a file. It's usually ready in 10 to 20 seconds; a long one can take a minute or two.">
       <div className="gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem]">
         <form onSubmit={handleSubmit} className="space-y-9">
           <div>

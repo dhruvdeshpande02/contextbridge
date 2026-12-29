@@ -87,7 +87,7 @@ export default function MeetingDetailPage() {
       {(meeting?.status === "pending" || meeting?.status === "processing") && (
         <div role="status">
           <p className="display text-3xl md:text-5xl">Reading the transcript…</p>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">This usually takes 10 to 20 seconds. The page fills in by itself, so there&apos;s no need to refresh.</p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">This usually takes 10 to 20 seconds, or a minute or two for a long meeting. The page fills in by itself, so there&apos;s no need to refresh.</p>
         </div>
       )}
 

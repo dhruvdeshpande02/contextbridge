@@ -23,8 +23,10 @@ class Settings(BaseSettings):
     whole_transcript_max_chars: int = 90_000
     # Above it they get this many of the closest excerpts instead.
     long_meeting_top_k: int = 15
-    # Longer uploads are refused: processing sends the whole transcript to the
-    # model at once, and it has to fit.
+    # Decisions and tasks are read out of a transcript in parts of this size.
+    # Given more, the model returns a list of about the same length and drops the rest.
+    extraction_part_chars: int = 12_000
+    # Longer uploads are refused, to bound the time and cost of processing one.
     transcript_max_chars: int = 400_000
     rate_limit_enabled: bool = True
     cors_origins: str = "http://localhost:3000"

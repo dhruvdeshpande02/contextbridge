@@ -1,11 +1,14 @@
 import json
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 
+import numpy as np
 from openai import OpenAI, APITimeoutError, APIConnectionError, RateLimitError, APIStatusError
 
 from app.core.config import settings
+from app.services.chunking import split_into_parts
 from app.services.dates import normalize_extraction
 
 logger = logging.getLogger(__name__)
@@ -132,7 +135,7 @@ def _call_with_retry(fn, *, retries: int = 3, backoff: float = 2.0):
     raise last_exc
 
 
-def extract_meeting_intelligence(transcript: str, reference_date: date | None = None) -> dict:
+def _extract_part(transcript: str, reference_date: date | None) -> dict:
     def _call():
         response = client.chat.completions.create(
             model=settings.openai_extraction_model,
@@ -146,7 +149,196 @@ def extract_meeting_intelligence(transcript: str, reference_date: date | None = 
         )
         return json.loads(response.choices[0].message.content)
 
-    result = _call_with_retry(_call)
+    return _call_with_retry(_call)
+
+
+# Lines repeated from the part before, so "I'll do it" still has something to refer to.
+_CONTEXT_CHARS = 600
+_CALLS_AT_ONCE = 8
+# However much is said, the model stops at about 10 to 15 tasks and decisions. A part
+# that returns this many has probably left some out, so its halves are read instead.
+_FULL_LIST = 10
+_SMALLEST_PART_CHARS = 2_000
+
+
+def _too_busy(part: str, result: dict) -> bool:
+    return len(result["action_items"]) + len(result["decisions"]) >= _FULL_LIST and len(part) >= 2 * _SMALLEST_PART_CHARS
+
+
+def _extract_all(transcript: str, reference_date: date | None) -> dict:
+    """Read a transcript in parts, and any part that was too busy for one list again in halves."""
+    parts = split_into_parts(transcript, settings.extraction_part_chars)
+    # The first part usually says when the meeting is; the others need that date.
+    results: list[dict | None] = [_extract_part(parts[0], reference_date)] + [None] * (len(parts) - 1)
+    said_date = results[0].get("meeting_date")
+    if reference_date is None and said_date:
+        try:
+            reference_date = date.fromisoformat(said_date)
+        except ValueError:
+            pass
+
+    def _read(i: int) -> dict:
+        if i == 0:
+            return _extract_part(parts[0], reference_date)
+        before = parts[i - 1][-_CONTEXT_CHARS:].partition("\n")[2]
+        return _extract_part(
+            f"[Said just before, for context only. Extract nothing from these lines.]\n{before}\n"
+            f"[The meeting continues. Extract from here on.]\n{parts[i]}", reference_date)
+
+    with ThreadPoolExecutor(_CALLS_AT_ONCE) as pool:
+        while True:
+            waiting = [i for i, r in enumerate(results) if r is None]
+            for i, result in zip(waiting, pool.map(_read, waiting)):
+                results[i] = result
+            if not any(_too_busy(p, r) for p, r in zip(parts, results)):
+                break
+            halved = []
+            for part, result in zip(parts, results):
+                if _too_busy(part, result):
+                    halved += [(half, None) for half in split_into_parts(part, len(part) // 2 + 1)]
+                else:
+                    halved.append((part, result))
+            parts, results = [p for p, _ in halved], [r for _, r in halved]
+
+    said_date = said_date or next((r["meeting_date"] for r in results if r.get("meeting_date")), None)
+    if len(results) == 1:
+        return results[0]
+    merged = {kind: [item for r in results for item in r[kind]] for kind in ("decisions", "action_items", "gaps")}
+    return _drop_outdated({**merged, "meeting_date": said_date})
+
+
+_PAIRS_SCHEMA = {
+    "name": "pair_verdicts",
+    "strict": True,
+    "schema": {
+        "type": "object",
+        "properties": {
+            "verdicts": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "pair": {"type": "integer"},
+                        "verdict": {"type": "string", "enum": ["different", "repeated", "changed", "settled"]},
+                    },
+                    "required": ["pair", "verdict"],
+                    "additionalProperties": False,
+                },
+            },
+        },
+        "required": ["verdicts"],
+        "additionalProperties": False,
+    },
+}
+
+_PAIRS_PROMPT = (
+    "Notes were taken during one long meeting. Each pair below has two notes, A before B, that look alike. "
+    "Give a verdict for every pair:\n"
+    "- repeated: A and B are the same task, the same decision or the same risk, noted twice, perhaps in other "
+    "words. Also when a task was noted a second time as a decision.\n"
+    "- changed: B is a new version of A: the same task or decision with another date, amount, person or choice, so A "
+    "no longer holds.\n"
+    "- settled: A is a risk or open question, and B is the task or decision that deals with it.\n"
+    "- different: anything else. Two steps of the same work are different ('write the report', 'follow up on the "
+    "report'), and so is the same step for two different things ('call the Leeds shop', 'call the York shop'; 'nobody "
+    "owns the budget', 'nobody owns the training'), or for two different people.\n"
+    "When unsure, say different: noting something twice does less harm than losing it."
+)
+
+# Pairs less alike than this are never the same item.
+_ALIKE = 0.55
+_PAIRS_PER_ITEM = 4
+_PAIRS_PER_CALL = 25
+
+
+def _alike_pairs(items: list[tuple[str, dict]]) -> list[tuple[int, int]]:
+    """Indexes of items similar enough to be worth asking about, most alike first."""
+    # OpenAI embeddings have length 1, so the dot product is the cosine similarity.
+    vectors = np.array(embed_texts([_item_text(item) for _, item in items]))
+    alike = vectors @ vectors.T
+    pairs = []
+    for b in range(1, len(items)):
+        for a in np.argsort(-alike[b, :b])[:_PAIRS_PER_ITEM]:
+            if alike[b, a] >= _ALIKE:
+                pairs.append((float(alike[b, a]), int(a), b))
+    return [(a, b) for _, a, b in sorted(pairs, reverse=True)]
+
+
+def _item_text(item: dict) -> str:
+    return item.get("text") or item["description"]
+
+
+def _judge_pairs(items: list[tuple[str, dict]], pairs: list[tuple[int, int]]) -> list[str]:
+    names = {"gaps": "risk", "decisions": "decision", "action_items": "task"}
+
+    def _describe(i: int) -> str:
+        kind, item = items[i]
+        details = [item.get("owner") or item.get("assignee"), item.get("due_phrase")]
+        return f"({names[kind]}) " + " | ".join([_item_text(item), *filter(None, details)])
+
+    def _call():
+        response = client.chat.completions.create(
+            model=settings.openai_extraction_model,
+            messages=[
+                {"role": "system", "content": _PAIRS_PROMPT},
+                {"role": "user", "content": "\n\n".join(
+                    f"Pair {n}\nA: {_describe(a)}\nB: {_describe(b)}" for n, (a, b) in enumerate(pairs, 1))},
+            ],
+            response_format={"type": "json_schema", "json_schema": _PAIRS_SCHEMA},
+            timeout=60,
+            **_sampling_kwargs(),
+        )
+        return {v["pair"]: v["verdict"] for v in json.loads(response.choices[0].message.content)["verdicts"]}
+
+    verdicts = _call_with_retry(_call)
+    return [verdicts.get(n, "different") for n in range(1, len(pairs) + 1)]
+
+
+def _drop_outdated(merged: dict) -> dict:
+    """
+    Parts are read separately, so something said twice or changed later is in
+    `merged` twice. Similar items are paired up here and the model says what
+    each pair is. It can't reword or add anything, and if it fails, everything
+    is kept: a repeated task is better than a lost one.
+    """
+    # Risks first, so that in a mixed pair the risk is always A. Within a kind, the order they were said in.
+    items = [(kind, item) for kind in ("gaps", "decisions", "action_items") for item in merged[kind]]
+    if len(items) < 2:
+        return merged
+    try:
+        pairs = _alike_pairs(items)
+        batches = [pairs[i:i + _PAIRS_PER_CALL] for i in range(0, len(pairs), _PAIRS_PER_CALL)]
+        with ThreadPoolExecutor(_CALLS_AT_ONCE) as pool:
+            verdicts = [v for found in pool.map(lambda batch: _judge_pairs(items, batch), batches) for v in found]
+    except Exception as exc:
+        logger.warning("Could not check a long meeting for repeated items, keeping all of them: %s", exc)
+        return merged
+
+    dropped: set[int] = set()
+    for (a, b), verdict in zip(pairs, verdicts):
+        if verdict == "different" or a in dropped or b in dropped:
+            continue
+        (kind_a, item_a), (kind_b, item_b) = items[a], items[b]
+        # Across kinds: a risk can be settled, and a task also noted as a decision stays a task.
+        if kind_a != kind_b and (verdict != "settled" if kind_a == "gaps" else verdict != "repeated"):
+            continue
+        if kind_a == kind_b and verdict == "settled":
+            continue
+        dropped.add(a)
+        # The later one stays; it takes over what only the earlier one said. An old deadline is not taken over.
+        if kind_a == kind_b:
+            for field in ("owner", "assignee", "depends_on") + (("due_phrase", "due_date") if verdict == "repeated" else ()):
+                if field in item_b and item_b[field] is None:
+                    item_b[field] = item_a.get(field)
+    kept: dict = {**merged, "decisions": [], "action_items": [], "gaps": []}
+    for i, (kind, item) in enumerate(items):
+        if i not in dropped:
+            kept[kind].append(item)
+    return kept
+
+
+def extract_meeting_intelligence(transcript: str, reference_date: date | None = None) -> dict:
+    result = _extract_all(transcript, reference_date)
     # Weekday arithmetic is done in code, not by the model (see app/services/dates.py).
     return normalize_extraction(result, reference_date or datetime.now(timezone.utc).date())
 

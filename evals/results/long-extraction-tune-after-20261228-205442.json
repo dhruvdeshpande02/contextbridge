@@ -1,0 +1,1514 @@
+{
+  "kind": "long-extraction-tune-after",
+  "created_at": "20261228-205442",
+  "rows": [
+    {
+      "size": "short",
+      "run": 0,
+      "seconds": 15.2,
+      "gaps": 0,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "lost": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "the consultation fee goes up to sixty pounds in January None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "all clinics will open on Saturdays from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the consultation fee goes up to sixty pounds in January",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "we stop buying bedding from Woolston and switch to Petrow",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "appointment reminders go out by text message instead of post",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "Wednesday mornings are for cats only.",
+            "owner": "Tom",
+            "confidence": 1
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December.",
+            "owner": "Meera",
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Fix the overtime error in the payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh of November",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Get three quotes for the leaking roof",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Get the oxygen tanks tested",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "short",
+      "run": 1,
+      "seconds": 15.4,
+      "gaps": 0,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "lost": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "the consultation fee goes up to sixty pounds in January None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "all clinics will open on Saturdays from now on",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "the consultation fee goes up to sixty pounds in January",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "we stop buying bedding from Woolston and switch to Petrow",
+            "owner": "Farah",
+            "confidence": 1
+          },
+          {
+            "text": "appointment reminders go out by text message instead of post",
+            "owner": "Dev",
+            "confidence": 1
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "Decision made, Wednesday mornings are for cats only.",
+            "owner": "Tom",
+            "confidence": 0.9
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December.",
+            "owner": "Meera",
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Fix the overtime error in the payroll.",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh of November",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Get three quotes for the leaking roof.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Get the oxygen tanks tested.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "short",
+      "run": 2,
+      "seconds": 14.8,
+      "gaps": 1,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "lost": [
+        "Lucy: I will call Mrs Patel about her refund today."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "the consultation fee goes up to sixty pounds in January None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "all clinics will open on Saturdays from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the consultation fee goes up to sixty pounds in January",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "we stop buying bedding from Woolston and switch to Petrow",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "appointment reminders go out by text message instead of post",
+            "owner": "Dev",
+            "confidence": 1
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "Decision made, Wednesday mornings are for cats only.",
+            "owner": "Tom",
+            "confidence": 1
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December.",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Fix the overtime error in the payroll.",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh of November",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Get three quotes for the leaking roof.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Get the oxygen tanks tested.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The decision to stop taking cash does not specify how customer communications will be managed.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 0,
+      "seconds": 17.5,
+      "gaps": 3,
+      "date_right": true,
+      "tasks": 12,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 12,
+      "due": 12,
+      "missed": [],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [
+        [
+          "Changing the consultation fee to fifty-five pounds instead of sixty. None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Stop buying bedding from Woolston and switch to Petrow",
+            "owner": "Farah",
+            "confidence": 0.9
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Changing the consultation fee to fifty-five pounds instead of sixty.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "Wednesday mornings are for cats only",
+            "owner": "Tom",
+            "confidence": 1
+          },
+          {
+            "text": "Stop taking cash and switch to cards only from December",
+            "owner": null,
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "Sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Get three quotes for the leaking roof.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Call Mrs Patel about her refund.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Get the oxygen tanks tested",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Fix the overtime error in payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The decision to increase the consultation fee has no effective date mentioned beyond January, which may lead to confusion about the specific timing.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No specific owner assigned for the decision to hire a second night nurse.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The software training has conflicting dates. It's scheduled on both the 25th of November and 2nd of December, and it's unclear which one is the correct date.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 1,
+      "seconds": 18.1,
+      "gaps": 4,
+      "date_right": true,
+      "tasks": 12,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 12,
+      "due": 11,
+      "missed": [],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [
+        [
+          "software|training",
+          "2026-12-02",
+          [
+            null
+          ]
+        ]
+      ],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We stop buying bedding from Woolston and switch to Petrow",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": null,
+            "confidence": 0.9
+          },
+          {
+            "text": "I'm changing what we agreed earlier on the consultation fee to fifty five pounds, not sixty.",
+            "owner": "Meera",
+            "confidence": 0.95
+          },
+          {
+            "text": "Wednesday mornings are for cats only",
+            "owner": "Tom",
+            "confidence": 0.9
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December",
+            "owner": null,
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "Sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Get three quotes for the leaking roof.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Call Mrs Patel about her refund.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Get oxygen tanks tested",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Fix the overtime error in payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the software training instead",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": null
+          }
+        ],
+        "gaps": [
+          {
+            "description": "There are multiple action items with deadlines but no clear accountability for the action item about booking the fire alarm inspection. The risk is medium as it depends on Lucy's action to ensure it is completed before the deadline.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No clear owner of the discussion about the insurance paperwork despite its raised importance.",
+            "risk_level": "high"
+          },
+          {
+            "description": "The consultation fee change lacks a clear communication plan to affected stakeholders.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The training on the new booking software is rescheduled, but no new owner is assigned since Lucy mentioned moving it to a later date.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 2,
+      "seconds": 17.3,
+      "gaps": 4,
+      "date_right": true,
+      "tasks": 12,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 12,
+      "due": 12,
+      "missed": [],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Stop buying bedding from Woolston and switch to Petrow",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "I'm changing what we agreed earlier on the consultation fee. It will be fifty five pounds, not sixty.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "Wednesday mornings are for cats only",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "Sign the contract with the locum agency",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by Friday",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Get three quotes for the leaking roof.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Call Mrs Patel about her refund.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Get oxygen tanks tested",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Fix the overtime error in payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The increased consultation fee in January has no owner assigned to implement the change.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No owner assigned for decision on consultation fee change, raising questions about accountability.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No clear process for handling client confusion regarding insurance coverage, which could lead to unresolved client dissatisfaction.",
+            "risk_level": "high"
+          },
+          {
+            "description": "Lucy moved the software training without specifying a new confirmed date or taking into account conflicts with other schedules",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "long",
+      "run": 0,
+      "seconds": 10.8,
+      "gaps": 6,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Dev: I'll sign the contract with the locum agency by Friday."
+      ],
+      "lost": [],
+      "twice": [
+        [
+          "Run the training on the new booking software",
+          "Run the software training"
+        ]
+      ],
+      "out_of_date": [
+        [
+          "Changing the consultation fee to fifty-five pounds instead of sixty. None"
+        ],
+        [
+          "Run the training on the new booking software 2026-11-25",
+          "Run the software training 2026-12-02"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [
+        "I'll get three quotes for the leaking roof."
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "I will sign the contract with the locum agency by Friday.",
+            "owner": "Dev",
+            "confidence": 1
+          },
+          {
+            "text": "We stop buying bedding from Woolston and switch to Petrow.",
+            "owner": null,
+            "confidence": 0.9
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "I'll get three quotes for the leaking roof.",
+            "owner": "Tom",
+            "confidence": 0.9
+          },
+          {
+            "text": "Changing the consultation fee to fifty-five pounds instead of sixty.",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "Wednesday mornings are for cats only.",
+            "owner": "Tom",
+            "confidence": 0.8
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December.",
+            "owner": "Meera",
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "Correct the opening hours on the website.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "get three quotes for the leaking roof",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Call Mrs Patel about her refund.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Get the oxygen tanks tested.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Fix the overtime error in payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the training on the new booking software",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the twenty fifth of November",
+            "due_date": "2026-11-25"
+          },
+          {
+            "text": "Run the software training",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "There is no owner mentioned for the action item of changing the opening hours, which could lead to accountability issues.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No action plan mentioned for addressing the emotional weight of customer interactions despite acknowledgment",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Need to address the emotional burden on clients regarding financial decisions regarding their pets' care, as these interactions are causing stress for both clients and staff.",
+            "risk_level": "high"
+          },
+          {
+            "description": "No mention of how to better communicate policy details to clients during initial visits, which might lead to confusion in the future.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Dev's action item has no assigned owner for fixing the payroll error, only a due date.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There is no owner mentioned for the training on the new booking software that was moved to December 2nd.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "long",
+      "run": 1,
+      "seconds": 9.6,
+      "gaps": 5,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Dev: I'll sign the contract with the locum agency by Friday."
+      ],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [
+        "encourage clients to share funny moments"
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "sign the contract with the locum agency",
+            "owner": "Dev",
+            "confidence": 1
+          },
+          {
+            "text": "We stop buying bedding from Woolston and switch to Petrow.",
+            "owner": "Farah",
+            "confidence": 0.9
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "The consultation fee will be fifty five pounds, not sixty.",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "Wednesday mornings are for cats only.",
+            "owner": "Tom",
+            "confidence": 0.8
+          },
+          {
+            "text": "stop taking cash, cards only from December",
+            "owner": "Meera",
+            "confidence": 1
+          },
+          {
+            "text": "encourage clients to share funny moments",
+            "owner": "Dev",
+            "confidence": 0.8
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge.",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "correct the opening hours on the website",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Fix the overtime error in the payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh of November",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Get three quotes for the leaking roof",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "Call Mrs Patel about her refund.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Get oxygen tanks tested.",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "run the software training instead",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "No specific owner assigned for decision on clinics opening on Saturdays and appointment reminders going out by text message, leading to potential accountability issues.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The increase in the consultation fee lacks associated marketing or client communication plans to mitigate potential pushback.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There is no clear owner for addressing the ongoing saga of the insurance paperwork, which is a recurring issue.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Need for a designated area for 'over-confident parkers' was mentioned but not assigned to anyone.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The 'patient of the month' section for the newsletter was proposed without an assigned lead or timeline.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    },
+    {
+      "size": "long",
+      "run": 2,
+      "seconds": 10.6,
+      "gaps": 7,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Dev: I'll sign the contract with the locum agency by Friday."
+      ],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "All clinics will open on Saturdays from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Appointment reminders go out by text message instead of post",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "I’ll sign the contract with the locum agency by Friday.",
+            "owner": "Dev",
+            "confidence": 0.9
+          },
+          {
+            "text": "We stop buying bedding from Woolston and switch to Petrow",
+            "owner": null,
+            "confidence": 0.9
+          },
+          {
+            "text": "We are hiring a second night nurse for the Quayside clinic.",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "the consultation fee will be fifty five pounds, not sixty",
+            "owner": "Meera",
+            "confidence": 0.9
+          },
+          {
+            "text": "Wednesday mornings are for cats only",
+            "owner": "Tom",
+            "confidence": 0.7
+          },
+          {
+            "text": "We have decided to stop taking cash. Cards only from December.",
+            "owner": "Meera",
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Replace the vaccine fridge",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Order two hundred microchips",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the thirteenth of November",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Book the fire alarm inspection",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "before the end of the month",
+            "due_date": "2026-11-30"
+          },
+          {
+            "text": "Correct the opening hours on the website.",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-11-03"
+          },
+          {
+            "text": "Write the rabbit care leaflet",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the end of next week",
+            "due_date": "2026-11-13"
+          },
+          {
+            "text": "Fix the overtime error in the payroll",
+            "assignee": "Dev",
+            "depends_on": null,
+            "due_phrase": "by the eleventh of November",
+            "due_date": "2026-11-11"
+          },
+          {
+            "text": "Get three quotes for the leaking roof",
+            "assignee": "Tom",
+            "depends_on": null,
+            "due_phrase": "by the eighteenth of November",
+            "due_date": "2026-11-18"
+          },
+          {
+            "text": "call Mrs Patel about her refund",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "get the oxygen tanks tested",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the ninth of December",
+            "due_date": "2026-12-09"
+          },
+          {
+            "text": "Send the broken weighing scales back to the maker",
+            "assignee": "Farah",
+            "depends_on": null,
+            "due_phrase": "by the sixteenth of November",
+            "due_date": "2026-11-16"
+          },
+          {
+            "text": "Run the software training instead",
+            "assignee": "Lucy",
+            "depends_on": null,
+            "due_phrase": "on the second of December",
+            "due_date": "2026-12-02"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "There is no assigned owner for the decision about the consultation fee increase.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Expectation management regarding inventory and pharmacy stock availability is not specifically assigned to a person",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The decision to hire a second night nurse lacks a clear timeline for implementation and onboarding.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Tom needs to provide the quotes by November 18th, but there’s no mention of who will assist or support him in this task.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The decision on the consultation fee was changed, but there is no clear communication of how this will be handled with clients already quoted.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The parking situation indicates a need for communication about parking rules, but no one has taken responsibility for addressing it.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Action items assigned without clear responsibilities regarding delays or dependencies.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-11-02"
+      }
+    }
+  ]
+}
