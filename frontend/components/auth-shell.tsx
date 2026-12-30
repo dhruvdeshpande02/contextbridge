@@ -41,7 +41,7 @@ export function AuthShell({ title, submitLabel, busyLabel, newAccount, before, f
           <BridgeLogo className="h-10 w-10 text-white" />
           <span className="text-2xl font-bold tracking-[-0.02em]">ContextBridge</span>
         </div>
-        <p className="display relative mt-10 max-w-[17ch] text-4xl [text-wrap:balance] lg:mt-14 lg:text-5xl xl:text-6xl">Structured memory and clear actions from every meeting.</p>
+        <p className="display relative mt-10 max-w-[17ch] text-4xl [text-wrap:balance] lg:mt-14 lg:text-5xl 2xl:text-6xl">Structured memory and clear actions from every meeting.</p>
       </div>
 
       <div className="flex items-center px-6 py-12 lg:px-16">
