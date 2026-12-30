@@ -104,10 +104,7 @@ def test_calendar_returns_meeting_event_using_created_at_fallback(client, auth_h
     meeting = _mark_completed(db_session, mid)
 
     anchor = meeting.created_at.date()
-    start = anchor.replace(day=1).isoformat()
-    end = anchor.replace(day=28).isoformat()  # safe for any month
-
-    res = _get(client, auth_headers, start, end)
+    res = _get(client, auth_headers, anchor.isoformat(), anchor.isoformat())
     assert res.status_code == 200
 
     events = res.json()["events"]
@@ -154,8 +151,7 @@ def test_calendar_excludes_pending_meeting(client, auth_headers, db_session):
     anchor = meeting.created_at.date()
 
     res = _get(client, auth_headers,
-               anchor.replace(day=1).isoformat(),
-               anchor.replace(day=28).isoformat())
+               anchor.isoformat(), anchor.isoformat())
     assert res.status_code == 200
 
     ids = [e["meeting_id"] for e in res.json()["events"]]
