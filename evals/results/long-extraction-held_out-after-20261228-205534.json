@@ -1,0 +1,1590 @@
+{
+  "kind": "long-extraction-held_out-after",
+  "created_at": "20261228-205534",
+  "rows": [
+    {
+      "size": "short",
+      "run": 0,
+      "seconds": 15.1,
+      "gaps": 3,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Bea: I'll ring the insurers about the flood claim today."
+      ],
+      "lost": [
+        "Bea: I'll ring the insurers about the flood claim today."
+      ],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "we stop using plastic cups at the bar",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the spring show is Macbeth",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "The theatre stays closed on Mondays.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "No phones in the auditorium during shows.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "The standard ticket will cost nineteen pounds.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Paper tickets end in January and everything goes in the app.",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "have the main curtain repaired",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth of October",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "Send the programme to the printers.",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Fix the seats in row F.",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Replace the broken ladder.",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Confirm the choir for the carol concert.",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "Shift the auditions.",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The timing of the lost property situation remains unresolved and chaotic; no clear plan was established to handle it.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There are concerns regarding the sound system but no action item has been assigned to address it.",
+            "risk_level": "high"
+          },
+          {
+            "description": "No owner assigned to monitor or improve accessible seating despite identified issues.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "short",
+      "run": 1,
+      "seconds": 15.4,
+      "gaps": 3,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Yusuf: I'll measure the wheelchair ramp tomorrow."
+      ],
+      "lost": [
+        "Yusuf: I'll measure the wheelchair ramp tomorrow."
+      ],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "Intervals will be twenty five minutes from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We stop using plastic cups at the bar",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "The spring show is Macbeth",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "no phones in the auditorium during shows",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the standard ticket will cost nineteen pounds",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "paper tickets end in January and everything goes in the app",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Repair the main curtain",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "Renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "Get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "Send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth of October",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "ring the insurers about the flood claim",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-10-15"
+          },
+          {
+            "text": "fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "hold the auditions",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The decision to drop the rooftop cinema idea has no assigned owner.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Discussions about the lost property situation imply a need for resolution, but no action item or owner was assigned.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Complaints about the acoustics are acknowledged, yet no specific action is proposed to resolve the issue.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "short",
+      "run": 2,
+      "seconds": 15.5,
+      "gaps": 2,
+      "date_right": true,
+      "tasks": 10,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 10,
+      "due": 10,
+      "missed": [
+        "Yusuf: I'll measure the wheelchair ramp tomorrow.",
+        "Bea: I'll ring the insurers about the flood claim today."
+      ],
+      "lost": [
+        "Yusuf: I'll measure the wheelchair ramp tomorrow.",
+        "Bea: I'll ring the insurers about the flood claim today."
+      ],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [
+        "drop the idea of the rooftop cinema"
+      ],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the spring show is Macbeth",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "stop using plastic cups at the bar",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "drop the idea of the rooftop cinema",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "no phones in the auditorium during shows",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the standard ticket will cost nineteen pounds",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "paper tickets end in January and everything goes in the app",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "repair the main curtain",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth of October",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "shift the auditions",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The acoustics complaints from the audience should ideally have a follow-up action item or investigation assigned, but none was noted in the discussion.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There is no clear owner for diving into the accessible seating feedback, even though it was mentioned as an important topic",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 0,
+      "seconds": 17.8,
+      "gaps": 2,
+      "date_right": true,
+      "tasks": 10,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 10,
+      "due": 10,
+      "missed": [
+        "Ruth: I will confirm the choir for the carol concert by the twelfth of November.",
+        "Bea: I have to shift the auditions. I'll hold them on the tenth of November now."
+      ],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": "Ines",
+            "confidence": 0.9
+          },
+          {
+            "text": "the spring show is Macbeth",
+            "owner": "Callum",
+            "confidence": 0.9
+          },
+          {
+            "text": "We stop using plastic cups at the bar",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "the theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "no phones in the auditorium during shows",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "paper tickets end in January and everything goes in the app",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "the cost of a standard ticket will be nineteen pounds",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "confirm the choir for the carol concert",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "shift the auditions to the tenth of November",
+            "owner": "Bea",
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "repair the main curtain",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "Measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "Get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "Send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth of October",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "ring the insurers about the flood claim",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-10-15"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The action items have due dates but some do not have clear owners designated (e.g., ringing the insurers).",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There was mention of issues with the sound system but no clear plan or assignment for resolving these problems.",
+            "risk_level": "high"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 1,
+      "seconds": 16.4,
+      "gaps": 6,
+      "date_right": true,
+      "tasks": 9,
+      "tasks_total": 12,
+      "decisions": 6,
+      "decisions_total": 7,
+      "who": 9,
+      "due": 8,
+      "missed": [
+        "Ines: Good, we're agreed, intervals will be twenty five minutes from now on.",
+        "Callum: I'll have the main curtain repaired by the thirtieth of October.",
+        "Yusuf: I'll measure the wheelchair ramp tomorrow.",
+        "Ruth: I'll send the programme to the printers by the ninth of November."
+      ],
+      "lost": [
+        "Ines: Good, we're agreed, intervals will be twenty five minutes from now on.",
+        "Callum: I'll have the main curtain repaired by the thirtieth of October.",
+        "Ruth: I'll send the programme to the printers by the ninth of November."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "We've decided that a standard ticket will cost twenty two pounds. None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [
+        [
+          "insurance|insurer",
+          "2026-10-15",
+          [
+            null
+          ]
+        ]
+      ],
+      "rejected_saved": [],
+      "extra": [
+        "I will renew the music licence by the sixth of November."
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "We've decided that a standard ticket will cost twenty two pounds.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "The spring show is Macbeth.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "Everyone's in favour, so we stop using plastic cups at the bar.",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "I will renew the music licence by the sixth of November.",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "I'll measure the wheelchair ramp tomorrow.",
+            "owner": "Yusuf",
+            "confidence": 1
+          },
+          {
+            "text": "the theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "no phones in the auditorium during shows",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "We have chosen that paper tickets end in January and everything goes in the app.",
+            "owner": null,
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "I will renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "I'll send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "I'll get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "ring the insurers about the flood claim",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": null,
+            "due_date": null
+          },
+          {
+            "text": "Confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "Hold the auditions",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          },
+          {
+            "text": "Test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth",
+            "due_date": "2026-10-28"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The standard ticket price decision was made but does not indicate how it will be communicated to the public.",
+            "risk_level": "low"
+          },
+          {
+            "description": "The decision on the costume storage situation was discussed but no actionable steps were outlined.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No owner assigned to the decision about making accessible routes more visible despite being discussed",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No acknowledgment of how to resolve complaints about booking accessible seating",
+            "risk_level": "high"
+          },
+          {
+            "description": "Audition date has been shifted, but the impact on availability of participants is unclear.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Sound system issues have been acknowledged but no specific plan to address them was discussed.",
+            "risk_level": "high"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "medium",
+      "run": 2,
+      "seconds": 17.5,
+      "gaps": 3,
+      "date_right": true,
+      "tasks": 12,
+      "tasks_total": 12,
+      "decisions": 7,
+      "decisions_total": 7,
+      "who": 12,
+      "due": 12,
+      "missed": [],
+      "lost": [],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [],
+      "result": {
+        "decisions": [
+          {
+            "text": "Intervals will be twenty five minutes from now on",
+            "owner": "Ines",
+            "confidence": 0.9
+          },
+          {
+            "text": "The spring show is Macbeth",
+            "owner": "Callum",
+            "confidence": 0.9
+          },
+          {
+            "text": "We stop using plastic cups at the bar",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "no phones in the auditorium during shows",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "on the standard ticket, it will cost nineteen pounds",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "paper tickets end in January and everything goes in the app",
+            "owner": null,
+            "confidence": 1
+          }
+        ],
+        "action_items": [
+          {
+            "text": "Repair the main curtain",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "Renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "Measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "Get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "Send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth of October",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "ring the insurers about the flood claim",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "today",
+            "due_date": "2026-10-15"
+          },
+          {
+            "text": "fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "hold the auditions",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          },
+          {
+            "text": "replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "No one was assigned to improve the clarity of the signage for accessible routes despite identified issues",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There's a mention of a chaotic lost property situation, but no specific action was discussed to address this",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The sound system issue was acknowledged, but no action was assigned to resolve the complaints about acoustics",
+            "risk_level": "high"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "long",
+      "run": 0,
+      "seconds": 10.5,
+      "gaps": 6,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 5,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Ines: That's a yes from all of us, the theatre stays closed on Mondays.",
+        "Bea: I'll ring the insurers about the flood claim today.",
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "lost": [
+        "Ines: That's a yes from all of us, the theatre stays closed on Mondays.",
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "twice": [],
+      "out_of_date": [],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [
+        "I will renew the music licence",
+        "Confirm the choir for the carol concert",
+        "hold auditions on the third of November"
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "I will renew the music licence",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "finalized the spring show as Macbeth",
+            "owner": "Callum",
+            "confidence": 1
+          },
+          {
+            "text": "stop using plastic cups at the bar",
+            "owner": "Ruth",
+            "confidence": 0.9
+          },
+          {
+            "text": "Bea will ring the insurers about the flood claim today.",
+            "owner": "Bea",
+            "confidence": 1
+          },
+          {
+            "text": "Confirm the choir for the carol concert",
+            "owner": "Ruth",
+            "confidence": 0.9
+          },
+          {
+            "text": "The cost of the standard ticket will be nineteen pounds",
+            "owner": "Ines",
+            "confidence": 0.8
+          },
+          {
+            "text": "hold auditions on the third of November",
+            "owner": "Bea",
+            "confidence": 0.8
+          },
+          {
+            "text": "paper tickets end in January and everything goes in the app",
+            "owner": "Yusuf",
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "have the main curtain repaired",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Fix the seats in row F.",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "test the smoke machine",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "shift the auditions to the tenth of November",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": null,
+            "due_date": "2026-11-10"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "No one assigned to follow up on the costume storage situation, which has been flagged as an issue.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The ticket price change decision lacks a timeline for implementation.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The decision regarding the café owner's feedback is still pending action with no clear follow-up owner assigned.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No owner assigned to the action of improving the visibility of accessible routes, which was highlighted as a problem but not addressed with an owner or specific plan.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The lost property scenario is chaotic, suggesting a need for a designated process or person to manage it, but that’s not clearly established, risking dissatisfaction for patrons and lost items.",
+            "risk_level": "high"
+          },
+          {
+            "description": "No one has taken ownership of the ongoing sound system problem, which could continue to affect future performances negatively.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "long",
+      "run": 1,
+      "seconds": 10.5,
+      "gaps": 9,
+      "date_right": true,
+      "tasks": 11,
+      "tasks_total": 12,
+      "decisions": 5,
+      "decisions_total": 7,
+      "who": 11,
+      "due": 11,
+      "missed": [
+        "Ines: That's a yes from all of us, the theatre stays closed on Mondays.",
+        "Bea: I'll ring the insurers about the flood claim today.",
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "lost": [
+        "Ines: That's a yes from all of us, the theatre stays closed on Mondays.",
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "a standard ticket will cost twenty two pounds None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [],
+      "rejected_saved": [],
+      "extra": [
+        "I'll have the main curtain repaired",
+        "I will renew the music licence",
+        "Ruth will confirm the choir for the carol concert",
+        "Yusuf will replace the broken ladder"
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "I'll have the main curtain repaired",
+            "owner": "Callum",
+            "confidence": 1
+          },
+          {
+            "text": "I will renew the music licence",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "The spring show is Macbeth.",
+            "owner": "Callum",
+            "confidence": 1
+          },
+          {
+            "text": "a standard ticket will cost twenty two pounds",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "we stop using plastic cups at the bar",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "I'll ring the insurers about the flood claim today.",
+            "owner": "Bea",
+            "confidence": 1
+          },
+          {
+            "text": "Ruth will confirm the choir for the carol concert",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "Yusuf will replace the broken ladder",
+            "owner": "Yusuf",
+            "confidence": 0.9
+          },
+          {
+            "text": "We have chosen, paper tickets end in January and everything goes in the app.",
+            "owner": "Yusuf",
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "repair the main curtain",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "Send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "Send the programme to the printers",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the ninth of November",
+            "due_date": "2026-11-09"
+          },
+          {
+            "text": "Fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "Replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "hold auditions",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "on the tenth of November",
+            "due_date": "2026-11-10"
+          },
+          {
+            "text": "have the smoke machine tested",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth",
+            "due_date": "2026-10-28"
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The decision to have more discussions about the costume storage situation lacks a clear point of ownership or follow-up actions.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The task of preparing for the spring show (Macbeth) has no assigned owner mentioned.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The decision to stop using plastic cups has no clear implementation plan or timeline.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No owner assigned for getting feedback from the patrons about their experience after changes are made.",
+            "risk_level": "low"
+          },
+          {
+            "description": "The feedback on accessible seating lacks a proposed solution or follow-up plan.",
+            "risk_level": "high"
+          },
+          {
+            "description": "The flood claim decision lacks a follow-up on how it will impact existing projects.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There is no assigned owner for the lost property items raised in the discussions, which suggests a lack of follow-up on these unresolved issues.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No owner assigned for fixing the sound system issues despite multiple mentions of problems.",
+            "risk_level": "high"
+          },
+          {
+            "description": "Auditions rescheduled but no explanation provided about the impact on the production timeline or how it affects other tasks.",
+            "risk_level": "medium"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    },
+    {
+      "size": "long",
+      "run": 2,
+      "seconds": 11.4,
+      "gaps": 7,
+      "date_right": true,
+      "tasks": 10,
+      "tasks_total": 12,
+      "decisions": 6,
+      "decisions_total": 7,
+      "who": 10,
+      "due": 9,
+      "missed": [
+        "Ruth: I'll send the programme to the printers by the ninth of November.",
+        "Bea: I'll ring the insurers about the flood claim today.",
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "lost": [
+        "Bea: Right, it's agreed, no phones in the auditorium during shows."
+      ],
+      "twice": [],
+      "out_of_date": [
+        [
+          "a standard ticket will cost twenty two pounds None"
+        ]
+      ],
+      "wrong_who": [],
+      "wrong_due": [
+        [
+          "audition",
+          "2026-11-10",
+          [
+            null
+          ]
+        ]
+      ],
+      "rejected_saved": [],
+      "extra": [
+        "Dive into the topic of accessible seating",
+        "I will renew the music licence",
+        "I'll get the piano tuned",
+        "Callum will fix the seats in row F.",
+        "We'll hold the auditions on the tenth of November."
+      ],
+      "result": {
+        "decisions": [
+          {
+            "text": "intervals will be twenty five minutes from now on",
+            "owner": "Ines",
+            "confidence": 1
+          },
+          {
+            "text": "I will renew the music licence",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "the spring show is Macbeth",
+            "owner": "Callum",
+            "confidence": 0.8
+          },
+          {
+            "text": "a standard ticket will cost twenty two pounds",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "stop using plastic cups at the bar",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "I'll get the piano tuned",
+            "owner": "Callum",
+            "confidence": 0.8
+          },
+          {
+            "text": "The theatre stays closed on Mondays",
+            "owner": null,
+            "confidence": 1
+          },
+          {
+            "text": "I'll send the programme to the printers",
+            "owner": "Ruth",
+            "confidence": 1
+          },
+          {
+            "text": "Bea will ring the insurers about the flood claim today.",
+            "owner": "Bea",
+            "confidence": 1
+          },
+          {
+            "text": "Callum will fix the seats in row F.",
+            "owner": "Callum",
+            "confidence": 0.9
+          },
+          {
+            "text": "We'll hold the auditions on the tenth of November.",
+            "owner": "Bea",
+            "confidence": 0.9
+          },
+          {
+            "text": "Paper tickets will end in January and everything goes in the app.",
+            "owner": "Yusuf",
+            "confidence": 0.9
+          }
+        ],
+        "action_items": [
+          {
+            "text": "have the main curtain repaired",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the thirtieth of October",
+            "due_date": "2026-10-30"
+          },
+          {
+            "text": "renew the music licence",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the sixth of November",
+            "due_date": "2026-11-06"
+          },
+          {
+            "text": "send the grant form to the council",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": "by next Wednesday",
+            "due_date": "2026-10-21"
+          },
+          {
+            "text": "measure the wheelchair ramp",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "tomorrow",
+            "due_date": "2026-10-16"
+          },
+          {
+            "text": "get the piano tuned",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the end of the month",
+            "due_date": "2026-10-31"
+          },
+          {
+            "text": "Dive into the topic of accessible seating",
+            "assignee": null,
+            "depends_on": null,
+            "due_phrase": null,
+            "due_date": null
+          },
+          {
+            "text": "Fix the seats in row F",
+            "assignee": "Callum",
+            "depends_on": null,
+            "due_phrase": "by the second of November",
+            "due_date": "2026-11-02"
+          },
+          {
+            "text": "Replace the broken ladder",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twentieth of November",
+            "due_date": "2026-11-20"
+          },
+          {
+            "text": "Confirm the choir for the carol concert",
+            "assignee": "Ruth",
+            "depends_on": null,
+            "due_phrase": "by the twelfth of November",
+            "due_date": "2026-11-12"
+          },
+          {
+            "text": "Test the smoke machine.",
+            "assignee": "Yusuf",
+            "depends_on": null,
+            "due_phrase": "by the twenty eighth",
+            "due_date": "2026-10-28"
+          },
+          {
+            "text": "Shift the auditions to the tenth of November.",
+            "assignee": "Bea",
+            "depends_on": null,
+            "due_phrase": null,
+            "due_date": null
+          }
+        ],
+        "gaps": [
+          {
+            "description": "The decision to stop using plastic cups at the bar lacks a clear owner or follow-up action plan.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "No follow-up discussed regarding feedback on accessible seating",
+            "risk_level": "medium"
+          },
+          {
+            "description": "Concerns about unclear signage for accessible routes were mentioned, but no plan to address this issue was established",
+            "risk_level": "high"
+          },
+          {
+            "description": "No clear owner for addressing accessibility issues mentioned in the discussions, such as the need for clearer signage and pathways for those with mobility difficulties.",
+            "risk_level": "high"
+          },
+          {
+            "description": "The date for the flood claim follow-up is today but lacks a clear next step or deadline attached to it.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "There is a lack of clarity regarding how the lost property will be managed or how claims will be handled.",
+            "risk_level": "medium"
+          },
+          {
+            "description": "The sound system issues are unresolved, with no specific plans outlined for a permanent solution.",
+            "risk_level": "high"
+          }
+        ],
+        "meeting_date": "2026-10-15"
+      }
+    }
+  ]
+}

@@ -52,7 +52,7 @@ POST /meetings/upload
 
 [Celery worker picks up task]
   -> status = processing
-  -> extract_meeting_intelligence(transcript)   <- GPT, strict JSON schema
+  -> extract_meeting_intelligence(transcript)   <- GPT, strict JSON schema; long or busy meetings in parts
   -> write decisions / action_items / gaps to DB
   -> chunk_text(transcript)                     <- overlapping chunks
   -> embed_texts(chunks)                        <- OpenAI embeddings
@@ -114,7 +114,10 @@ POST /meetings/{id}/ask/stream
 Vector search returns the *closest* excerpts, so it can't promise a complete list, and the answer to "who is handling the blocker?" is often in a different meeting from the question. On a 24-meeting test set, one search plus one prompt got 50% right and the agent got 100% (after tuning on it); see [evals](evals/README.md#agent). It takes about two seconds longer per answer. Questions about a single meeting do not need it: there is nowhere else to look.
 
 **Why send the whole transcript for one meeting?**
-A vector search on a 13,000-word test meeting found 41% of the facts that hard questions needed with 5 chunks and 56% with 15; sending the whole transcript found 88%, in the same 2 seconds. Most meetings are short enough. Longer ones are searched, and the page says the answer may have missed something. Uploads over 400,000 characters are refused, because extraction sends the whole transcript to the model at once. The limits are in `app/core/config.py`.
+A vector search on a 13,000-word test meeting found 41% of the facts that hard questions needed with 5 chunks and 56% with 15; sending the whole transcript found 88%, in the same 2 seconds. Most meetings are short enough. Longer ones are searched, and the page says the answer may have missed something. Uploads over 400,000 characters are refused, to bound the time and cost of processing one. The limits are in `app/core/config.py`.
+
+**Why read long meetings in parts?**
+However long a meeting is, one call returns about 10 to 15 tasks and decisions and silently leaves out the rest: a 13,000-word planning meeting came back with 2 tasks. So a transcript is read in parts of 12,000 characters, and a part whose list comes back full is read again in halves. Something said twice, or changed later, is then in the list twice; similar items are paired up by embedding and the model says whether each pair is the same. It can only drop an item, never reword one, and if that step fails everything is kept. On meetings with planted items this cut what was lost from about 5 of 19 to about 1.5; see [evals](evals/README.md#long-meetings). A typical short meeting is still one call.
 
 **How is the agent kept safe?**
 Its tools only read. The user id comes from the login, never from the model, so no argument it invents can reach someone else's meetings. Rounds and lookups are capped.
@@ -218,6 +221,7 @@ pytest -v
 | `test_ask.py` | Meeting-scoped Q&A: happy path, 400 on unprocessed, 404 on wrong user, 404 on nonexistent, 401 without token |
 | `test_calendar.py` | Date-range filtering, meeting_date vs created_at fallback, decisions/gaps/actions on the right day, user isolation, sorting |
 | `test_streaming.py` | Streaming Q&A: token frames, `sources` frame ordering, fallback messages, mid-stream error handling, 400/401 guards |
+| `test_long_extraction.py` | Splitting loses nothing; long and busy meetings keep every task; repeated and changed items are dropped, and nothing is dropped if that check fails |
 | `test_llm.py` | Retry logic: succeeds first try, recovers after transient failures, raises after max retries, 4xx not retried, 5xx retried; extract and embed mocked end-to-end |
 
 Rate limiting is disabled in tests (`RATE_LIMIT_ENABLED=false`, set in `conftest.py`) — the fixtures re-register and re-login dozens of times per session, which would trip the limiter itself rather than testing real abuse.
