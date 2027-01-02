@@ -183,7 +183,7 @@ Relationships: `decisions`, `action_items`, `gaps`, `chunks` — all `cascade="a
 
 ### `app/services/llm.py` — extraction, embeddings and single-meeting answers
 
-- `extract_meeting_intelligence(transcript, reference_date=None)` — reads the transcript in parts of up to 12,000 characters, and reads a part again in halves if its list comes back full. Similar items from different parts are paired up by embedding and the model says which are repeats or out of date. Each call uses structured outputs (`strict: true` inside `EXTRACTION_SCHEMA`), so the reply follows the schema and needs no clean-up code. Deadline phrases are then turned into dates by `dates.py`.
+- `extract_meeting_intelligence(transcript, reference_date=None)` — reads the transcript in parts of up to 12,000 characters, and reads a part again in halves if its list comes back full. Similar items from different parts are paired up by embedding and the model says which are repeats or out of date. Each call uses structured outputs (`strict: true` inside `EXTRACTION_SCHEMA`), so the reply follows the schema and needs no clean-up code. Gaps come from `_find_risks`, a separate read of the whole transcript at the same time; if it fails, those from the parts are kept. Deadline phrases are then turned into dates by `dates.py`.
 - `embed_texts(texts)` — batched embedding calls.
 - `condense_question(question, history)` — rewrites a follow-up as a standalone question; with no history it makes no call.
 - `answer_with_context(...)` / `stream_answer_with_context(...)` — the single-meeting Q&A call, non-streaming and streaming variants, sharing `_answer_messages()` so the prompt can't drift between the two.
@@ -297,6 +297,7 @@ frontend/
 │   ├── arches.tsx                 # The arch artwork in the headers
 │   ├── bridge-logo.tsx            # The logo
 │   ├── date-block.tsx             # A date in a list
+│   ├── reading-progress.tsx       # Shown while a meeting is being processed
 │   ├── status-badge.tsx           # A meeting's status
 │   ├── walkthrough/
 │   │   ├── walkthrough-context.tsx   # State machine: active/stepIndex, start/next/prev/skip
@@ -473,6 +474,7 @@ The key point: **nginx runs directly on the host, not in Docker.** It owns :80/:
 | `SECRET_KEY` | yes | — | JWT signing secret |
 | `OPENAI_API_KEY` | yes | — | |
 | `OPENAI_EXTRACTION_MODEL` | no | `gpt-4o-mini` | |
+| `OPENAI_RISK_MODEL` | no | `gpt-4o-mini` | finds gaps |
 | `OPENAI_EMBEDDING_MODEL` | no | `text-embedding-3-small` | |
 | `RATE_LIMIT_ENABLED` | no | `true` | forced `false` in tests |
 | `CORS_ORIGINS` | no | `http://localhost:3000` | comma-separated; add your deployed frontend's origin here |

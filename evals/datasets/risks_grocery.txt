@@ -1,0 +1,251 @@
+FreshCart Pune launch planning
+Tuesday, 29 December 2026
+Present: Meera, Karan, Divya, Faisal, Nisha, Arvind
+
+Meera: Morning everyone. Can you all hear me? Faisal, you're a bit faint.
+Faisal: Is this better? I'm at the warehouse, there's a forklift behind me.
+Meera: Much better. Okay, thanks for joining in a holiday week, I know half the city is in Goa.
+Nisha: I can see their photos. It's painful.
+Meera: We'll keep this useful then. Today is the full walk through for the Pune launch. App, payments, warehouse, riders, marketing, money. I'd rather take the full hour and a half now than have ten small calls next week.
+Arvind: Fine by me. I have a hard stop at twelve thirty.
+Meera: We'll be done. Karan, let's start with payments, because that's what people keep asking me about.
+Karan: Sure. So the state of it is mostly good. Cards work, UPI works, wallets work. The one ugly thing is the duplicate payment bug. If someone's network drops right after they press pay, and they press it again, we sometimes charge them twice.
+Arvind: Sometimes meaning how often?
+Karan: In testing, about one in two hundred when we force bad network. In real life less. But it's money, so even one is bad.
+Arvind: One is a phone call to me. So yes, bad.
+Meera: Do we understand why it happens?
+Karan: Yes. The app makes a new payment request on the second press instead of reusing the first one. We need to attach one key per order so the second request is recognised as the same payment. I know the change, it just needs care and testing.
+Meera: When can you have it fixed?
+Karan: I'll take it. I can have it done by this Friday.
+Meera: Friday is the first of January, Karan.
+Karan: Ah. Right.
+Divya: Please don't ship payment code on New Year's Day.
+Karan: Okay, fair. Let me say Monday instead, the fourth of January. That gives me the weekend as a buffer and I can test it properly with the bank's sandbox.
+Meera: Monday the fourth it is. That's the one thing I don't want to slip.
+Karan: Understood.
+Arvind: While we're on payments, can we talk about cash on delivery? I got three messages about it from the regional team.
+Meera: What are they asking for?
+Arvind: They want it on from day one. Their argument is that older customers don't trust paying in advance.
+Faisal: From the operations side, please no. Riders carrying cash in the first week, when we don't even know how the routes behave, is a headache. We'd need cash bags, daily counting, a deposit run.
+Nisha: The other grocery apps do offer it though.
+Faisal: They also have three years of practice.
+Meera: What share of orders would we lose, roughly?
+Arvind: The guess was eight to ten percent. It's a guess.
+Meera: Then I'm comfortable. Cash on delivery stays off for the launch. We can look at it again after the first month with real numbers.
+Arvind: Okay. I'll stop forwarding the messages.
+Meera: Thank you. Anything else on payments?
+Arvind: One thing. Our bank account has a daily limit on incoming online payments. It was set when we were tiny. If the first weekend goes well we could hit it.
+Karan: What happens if we hit it?
+Arvind: Payments start failing. For everybody.
+Karan: Oh, that's lovely.
+Arvind: I'll ask the bank to raise the daily limit. They're slow, so let me give myself until the thirteenth of January.
+Meera: Good catch. Please don't leave that one to the last day.
+Arvind: I won't. I'll send the request this week, the thirteenth is when I expect it to be active.
+
+Meera: Right. Divya, the app.
+Divya: So the Android app is in decent shape. Crash rate on the test group is under half a percent. The home page is faster since we made the images smaller. Search is still a little dumb, if you type "tomatos" with a spelling mistake you get nothing.
+Nisha: I do that every time.
+Divya: I know, I see the logs. It's on my list for after launch, it's not a blocker.
+Meera: Agreed, after launch. What about the store review?
+Divya: That's the thing with the long wait. The Play Store review can take up to a week for a new app. So I want to submit the build by Wednesday the sixth of January. But I can't submit before Karan's payment fix is in, because I don't want to go through review twice.
+Karan: You'll have it Monday.
+Divya: Then Wednesday works. I need one day to put it together and one day for a last round of checks.
+Meera: And iPhone?
+Divya: iPhone was approved last week, we're only waiting to press the button. Updates there are usually a day.
+Meera: Nice. What else is open on the app?
+Divya: The address screen. If someone moves the pin on the map after typing the address, we save the old location. So the rider goes to the wrong gate.
+Faisal: That happened to us in the trial. The rider went to the wrong side of the highway. It took him twenty five minutes to come around.
+Meera: That's serious. Who can fix it?
+Karan: I can look at it, it's probably in the address service. Put it on me.
+Divya: Are you sure? You have the payment thing.
+Karan: It's fine, it should be small.
+Meera: Okay, Karan for now. Let's keep moving. Divya, is there anything in the app we should remove?
+Divya: The old coupon screen. It's from the pilot and it still shows codes that don't work any more. I'll switch it off. No rush on it, but it should be gone before we go live.
+Nisha: Please do. I still get messages from people asking about the PILOT50 code.
+Divya: There's also the question of tablets. Somebody from the investor side asked if we'll have a proper tablet version.
+Meera: How much work is it?
+Divya: Three to four weeks if we do it well.
+Meera: No. We're not doing a tablet version. Nobody orders onions on a tablet.
+Arvind: My mother does.
+Meera: Your mother can use the phone layout, it still opens.
+Divya: It does open. It's just stretched.
+Meera: Good enough. What about maps? I saw a long thread about changing the maps provider.
+Karan: Yes, that was me. The other provider is about thirty percent cheaper. But I tried both on twenty addresses in Kothrud, and the cheaper one got four of them wrong. Inside housing societies especially.
+Faisal: Wrong addresses cost me more than thirty percent.
+Karan: That's what I concluded too. I think we stay with the current maps provider.
+Meera: Agreed. We stay with the provider we have. Let's close that thread so people stop debating.
+Karan: I'll reply there now. Done, actually.
+
+Meera: Faisal, over to you. Warehouse.
+Faisal: So the main warehouse in Baner is ready. Racks are in, the scanners work, the floor is marked. We did two dry runs. The first one took us eleven minutes to pack a twenty item order, the second took seven.
+Meera: What's the target?
+Faisal: Five. We'll get there with practice, it's mostly people learning where things are.
+Nisha: Can I come and film one of these?
+Faisal: Come on a morning, before the trucks arrive. Around ten is good.
+Nisha: Perfect.
+Faisal: The thing that worries me is cold storage. We have one cold room. If the compressor fails, we lose all the milk, the paneer, the ice cream, everything.
+Arvind: What's the value of that?
+Faisal: On a normal day, about four lakh rupees.
+Arvind: Okay, that got my attention.
+Faisal: There's a company called Coldline, ten minutes away, they rent backup space by the month. I've seen the place, it's clean. The contract is on my desk. I'll get it signed by Friday the eighth of January.
+Meera: What does it cost?
+Faisal: Thirty five thousand a month, and we can leave with a month's notice.
+Arvind: Compared with four lakh in one day, I'm fine with that. Go ahead.
+Meera: Good. So that's approved, Faisal signs by the eighth.
+Faisal: Yes.
+Meera: And the delivery hours? We had two versions in the last document.
+Faisal: Six in the morning to eleven at night was the first idea. My honest opinion is that we can't staff that with the people we have.
+Nisha: Mornings are big for milk and bread though.
+Faisal: They are, but the trucks reach me at five thirty. I can't have shelves ready at six.
+Meera: What can you do well?
+Faisal: Seven in the morning to ten at night. Seven days a week.
+Meera: Then let's fix it. Delivery hours are seven in the morning to ten at night. Nisha, please use that everywhere.
+Nisha: Got it, seven to ten.
+Arvind: There was also a request for a midnight service. Snacks and so on.
+Faisal: Please don't.
+Meera: We talked about this in November. No night delivery. It needs a second shift and a security person. Next.
+Faisal: Thank you.
+
+Meera: Riders. Where are we?
+Faisal: We have twenty two riders confirmed today. The plan said we need to hire twelve more.
+Meera: Is twelve still right?
+Faisal: With the old plan, where we open the whole city, twelve isn't even close. That's what I wanted to raise. If we open everywhere, the average ride is over seven kilometres. Each rider can do two orders an hour at best.
+Karan: And with a smaller area?
+Faisal: If it's under three kilometres, they can do four.
+Meera: So you're asking us not to open the whole city.
+Faisal: I'm asking, yes. I'd rather do three areas very well than twelve areas badly.
+Nisha: From marketing that's easier too. I can put posters in a few societies instead of spreading the budget all over the city.
+Arvind: And the cost per order looks far better. I ran it. It's almost forty percent lower with short rides.
+Meera: Which three would you choose?
+Faisal: Kothrud, Baner and Aundh. Baner because the warehouse is there. Aundh is next door. Kothrud because that's where the pilot customers are.
+Divya: We have about nine hundred pilot users in Kothrud.
+Meera: And Viman Nagar? The investors love Viman Nagar.
+Faisal: It's on the other side of the city. It needs its own small warehouse.
+Meera: Okay. I'm convinced. We launch in three areas only, Kothrud, Baner and Aundh. Other areas come later, when those three run smoothly.
+Faisal: Thank you. That makes my life possible.
+Meera: So then how many riders?
+Faisal: I said twelve. But with a promise of thirty minutes, and weekends being double, I did the sums again last night. I think I need eighteen, not twelve.
+Arvind: Eighteen more? That's fifty percent more than the budget.
+Faisal: I know. But if we have too few riders in the first week, people wait an hour and never come back.
+Arvind: Could some of them be part time? Evenings and weekends?
+Faisal: Yes, about half of them could.
+Arvind: Then it fits. Just about.
+Meera: Alright, eighteen it is. Faisal, by when?
+Faisal: I'll have all eighteen hired by Monday the eleventh of January.
+Meera: And training?
+Faisal: One full day for everyone together. Using the app, handling cold items, how to talk to customers. I'll run the rider training on Saturday the sixteenth.
+Divya: I can give you the rider app on a few spare phones for that.
+Faisal: That would help, thanks.
+
+Meera: Before marketing, let me step back to the address bug. Karan, I'm worried you have too much.
+Divya: I was going to say the same. I looked at it while we were talking. It's not in the address service, it's in the app. The map screen sends the old position. I should take it.
+Karan: Honestly, please do.
+Divya: Okay, I'll fix the address pin, not Karan. I'll have it by Tuesday the fifth of January, so that it goes into the same build.
+Meera: Much better. So that's Divya's now.
+Karan: Thank you. I owe you a coffee.
+Divya: You owe me several.
+Meera: Karan, then the other thing for you is the load test. We've never had more than three hundred people at once.
+Karan: Right. I want to test with five thousand people at the same time. I'll run that on Thursday the seventh of January.
+Meera: Is that enough? Five thousand?
+Karan: Nisha's best case for the first evening was about two thousand, so five gives us room.
+Divya: Where do you run it? The test environment?
+Karan: Yes, staging. It's smaller than the real one, about half the size, so the result won't match exactly.
+Divya: So if it fails, we don't know if the real one would also fail?
+Karan: Kind of. We'll know the trend.
+Meera: Hmm. Okay. Let's see what it says.
+
+Meera: Nisha, marketing. Go.
+Nisha: Okay! So, the brand work is done, the posters are printed, and the bags look lovely. Faisal has five thousand of them.
+Faisal: They're taking over my office.
+Nisha: Good. So what's open. First, the launch email to the pilot customers and the waiting list. That's about eleven thousand people. I'll send the draft to Meera by this Thursday, the thirty first.
+Meera: On New Year's Eve?
+Nisha: In the morning. I'm not a monster.
+Meera: Okay, I'll read it over the weekend.
+Nisha: Second, product photos. Forty of our top products still have the supplier's pictures, and they look terrible. There's a coriander photo that looks like seaweed.
+Divya: I've seen that one. I thought it was seaweed.
+Nisha: I've booked a photographer for two days next week. All forty will be replaced by Friday the eighth.
+Meera: Great. Will those go into the app without a new build?
+Divya: Yes, photos come from the server. No build needed.
+Nisha: Third, the free delivery offer. In the document it says free delivery above three hundred and ninety nine rupees.
+Arvind: I want to talk about that one.
+Nisha: I thought you might.
+Arvind: At three ninety nine we lose about eleven rupees on every order. I checked with the new rider cost. At four ninety nine we're just about even.
+Nisha: The competition is at three ninety nine.
+Arvind: The competition is burning somebody else's money.
+Meera: What did the pilot data say? What was the average basket?
+Divya: Four hundred and sixty.
+Meera: So at four ninety nine, people add one more thing to reach it.
+Arvind: Exactly. That's what we want.
+Nisha: I can live with that. I just need one number that doesn't change after I print it.
+Meera: Then it's final. Free delivery above four hundred and ninety nine rupees.
+Nisha: Four ninety nine. I'm writing it in permanent marker.
+Meera: What about the influencer idea?
+Nisha: So the agency proposed five food influencers for six lakh. They'd each do two videos.
+Arvind: Six lakh.
+Nisha: I know. I also don't love it. Most of their followers are in Mumbai.
+Meera: Then that's easy. We're skipping the influencer campaign. Put that energy into the housing societies.
+Nisha: Happy with that.
+
+Meera: Let's talk about refunds, because that's where customers get angry.
+Arvind: Today every refund needs approval from me. In the pilot I got up to fifteen a day, mostly for things like one broken egg.
+Faisal: We do pack the eggs better now.
+Arvind: I believe you. But at a hundred times the orders, I can't be approving eggs.
+Divya: What if small ones are automatic? The customer sends a photo, and the money goes back right away.
+Meera: What's small?
+Arvind: I'd say below three hundred rupees.
+Karan: That's easy to build, by the way. The refund call already exists, it's only a condition.
+Meera: And abuse? Somebody claiming a broken egg every single day?
+Divya: We can count how many each customer gets and flag them.
+Meera: Okay, good. Refunds under three hundred rupees are automatic, and anything above that goes to Arvind.
+Arvind: I like this very much. I'll work out what it may cost us every month, so there are no surprises. I'll share the refund cost estimate by Tuesday the fifth of January.
+Meera: Perfect.
+Nisha: Who answers the customers, by the way? When they write in the chat.
+Meera: In the pilot it was you and Divya, no?
+Nisha: It was whoever was awake.
+Divya: We also have no standard replies. Every answer was written from scratch. Somebody should write a set of standard replies for the common questions. Late order, missing item, refund, wrong address.
+Meera: Yes, we need that before launch. Let's find someone.
+Faisal: Not me, I'm hiring eighteen people.
+Nisha: I could help, but not lead it.
+Meera: Okay, let's come back to it.
+
+Meera: Papers and permissions. Faisal, is everything in place?
+Faisal: Shop licence, yes. Fire certificate, yes. The food licence is there too, it's on the wall. It runs until the fifteenth of January.
+Meera: Good, good. And insurance?
+Arvind: Insurance is active since December. It covers riders too.
+Meera: Great.
+Nisha: Can I ask about the packaging? The paper bags get wet from the cold items.
+Faisal: We put the cold things in a separate lined bag. We tested with ice cream, forty minutes, no problem.
+Nisha: Okay, good.
+
+Meera: Now the big one. The date. We've been saying Monday the eleventh of January.
+Divya: If I submit on the sixth and the review takes a week, that's the thirteenth. The eleventh doesn't work for Android.
+Faisal: And my riders are only hired on the eleventh. They wouldn't be trained.
+Karan: I'd also like a few days after the load test, in case something breaks.
+Arvind: And the bank is on the thirteenth.
+Meera: So everybody is telling me the same thing politely.
+Nisha: Very politely.
+Meera: What if we say Monday the eighteenth?
+Divya: The eighteenth works for me.
+Faisal: Training on the sixteenth, launch on the eighteenth. Tight, but yes.
+Karan: Yes.
+Arvind: Yes.
+Nisha: Yes, and nothing with a date is printed yet, so we're lucky.
+Meera: Then we move the launch from the eleventh to Monday the eighteenth of January. I'll write to the board today and tell them about the new date, so they hear it from me first.
+Arvind: They'll ask about the cost of one more week.
+Meera: How much is it?
+Arvind: Around two lakh, mostly salaries and rent.
+Meera: I'll include that.
+Divya: One small thing. I'm on leave on the seventh and the eighth. My cousin is getting married in Nagpur.
+Meera: Oh lovely, enjoy it!
+Divya: The build will be in review by then, so it should be quiet.
+Karan: Say hello to Nagpur for me.
+Meera: Okay. Anything we've missed?
+Faisal: Parking for the riders, but I'm sorting it out with the building, it's nearly done.
+Nisha: Are we having a small party on launch day?
+Arvind: With which budget?
+Nisha: Samosas, Arvind. Samosas.
+Arvind: Samosas are approved.
+Meera: Excellent, the most important point of the meeting. Thank you everyone. Same time next Tuesday, and have a good new year.
+Karan: Happy new year, all.
+Divya: Bye, happy new year!
+Faisal: Happy new year. I'm going back to my forklift.

@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60
     openai_api_key: str
     openai_extraction_model: str = "gpt-4o-mini"
+    openai_risk_model: str = "gpt-4o-mini"
     openai_embedding_model: str = "text-embedding-3-small"
     # Sampling temperature for the extraction and Q&A chat calls. None means
     # "don't send it" (the OpenAI default), which keeps production behaviour

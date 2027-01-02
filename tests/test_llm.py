@@ -73,7 +73,8 @@ def test_extract_returns_parsed_dict():
         '"action_items":[{"text":"Fix the API","assignee":"Bob","depends_on":null}],'
         '"gaps":[{"description":"No QA owner assigned","risk_level":"high"}]}'
     )
-    with patch("app.services.llm.client.chat.completions.create", return_value=mock_response):
+    with patch("app.services.llm.client.chat.completions.create", return_value=mock_response), \
+         patch("app.services.llm._find_risks", side_effect=RuntimeError("not tested here")):
         result = extract_meeting_intelligence("Alice: We decided to ship by Friday.")
 
     assert result["decisions"][0]["owner"] == "Alice"
@@ -89,7 +90,8 @@ def test_extract_retries_on_timeout(monkeypatch):
         '{"decisions":[],"action_items":[],"gaps":[]}'
     )
     with patch("app.services.llm.client.chat.completions.create",
-               side_effect=[APITimeoutError(request=MagicMock()), mock_response]) as mock_create:
+               side_effect=[APITimeoutError(request=MagicMock()), mock_response]) as mock_create, \
+         patch("app.services.llm._find_risks", return_value=[]):
         result = extract_meeting_intelligence("some transcript")
     assert result == {"decisions": [], "action_items": [], "gaps": []}
     assert mock_create.call_count == 2

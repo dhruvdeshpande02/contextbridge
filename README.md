@@ -137,6 +137,9 @@ A decision that falls across a chunk boundary could be missed. Repeating 50 of e
 **Why rate limit with slowapi + Redis instead of an in-memory limiter?**
 An in-memory counter resets on every restart and would be separate for each copy of the API. Redis keeps one shared count, at the cost of one round-trip per request. `swallow_errors=True` means that if Redis is down, requests are let through without a limit instead of failing. Visitors are told apart by the address nginx passes in `X-Real-IP`; people behind the same network address share a limit.
 
+**Why are gaps found in a separate read?**
+A gap is often two facts said far apart: the licence ends on the 15th, and the launch moves to the 18th. Asked for together with tasks and decisions, in parts, the model found 20% of the planted gaps in a meeting not used for tuning (5 gaps, 3 runs). A second read of the whole transcript, only for gaps, found 80% with the same model. It lists the dates first, and has to quote where the meeting dealt with something before dropping it. It runs at the same time as the first read, and if it fails, the gaps from the parts are kept.
+
 **Why SSE instead of WebSockets for streaming Q&A?**
 The data only flows one direction (server to client) and the request is already a plain HTTP POST. SSE over `StreamingResponse` gets token-by-token delivery without a second protocol, a connection upgrade, or extra infra — WebSockets would be solving a problem that isn't there.
 
@@ -244,6 +247,7 @@ Rate limiting is disabled in tests (`RATE_LIMIT_ENABLED=false`, set in `conftest
 | `SECRET_KEY` | yes | — | Random string for JWT signing |
 | `OPENAI_API_KEY` | yes | — | Your OpenAI key |
 | `OPENAI_EXTRACTION_MODEL` | no | `gpt-4o-mini` | Model used for extraction and Q&A |
+| `OPENAI_RISK_MODEL` | no | `gpt-4o-mini` | Model used to find gaps |
 | `OPENAI_EMBEDDING_MODEL` | no | `text-embedding-3-small` | Model used for embeddings |
 | `RATE_LIMIT_ENABLED` | no | `true` | Disabled automatically in the test suite; set `false` to turn off locally |
 | `CORS_ORIGINS` | no | `http://localhost:3000` | Comma-separated list of origins the API accepts browser requests from |

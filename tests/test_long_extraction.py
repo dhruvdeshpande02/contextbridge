@@ -1,6 +1,8 @@
 """Reading a long or busy transcript in parts, with OpenAI faked."""
+import json
 import re
 from datetime import date
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -33,6 +35,7 @@ def model(monkeypatch):
 
     monkeypatch.setattr(llm, "_extract_part", read)
     monkeypatch.setattr(llm, "_alike_pairs", lambda items: [])
+    monkeypatch.setattr(llm, "_find_risks", lambda text, reference_date: [])
     return calls
 
 
@@ -149,3 +152,28 @@ def test_only_similar_items_are_compared(monkeypatch):
     monkeypatch.setattr(llm, "embed_texts", lambda texts: [vectors[t] for t in texts])
     items = [("action_items", {"text": t}) for t in vectors]
     assert llm._alike_pairs(items) == [(0, 1)]
+
+
+# ── Risks are read separately, from the whole transcript ──
+
+def test_risks_come_from_the_separate_read_without_those_dealt_with(monkeypatch):
+    monkeypatch.setattr(llm, "_extract_part", lambda text, reference_date: _result(gaps=["Seen in one part"]))
+    candidate = {"facts": "", "dealt_with_by": None, "risk_level": "high"}
+    reply = MagicMock()
+    reply.choices[0].message.content = json.dumps({"dates": [], "candidates": [
+        {**candidate, "description": "The licence ends before the launch", "still_open": True},
+        {**candidate, "description": "Somebody took this on", "still_open": False}]})
+    with patch.object(llm.client.chat.completions, "create", return_value=reply) as create:
+        result = llm.extract_meeting_intelligence("the whole transcript", reference_date=date(2026, 12, 29))
+    assert result["gaps"] == [{"description": "The licence ends before the launch", "risk_level": "high"}]
+    sent = create.call_args.kwargs["messages"][1]["content"]
+    assert "the whole transcript" in sent and "Tuesday, 2026-12-29" in sent
+
+
+def test_risks_from_the_parts_are_kept_if_the_separate_read_fails(monkeypatch):
+    def fail(text, reference_date):
+        raise RuntimeError("OpenAI is down")
+
+    monkeypatch.setattr(llm, "_extract_part", lambda text, reference_date: _result(gaps=["Seen in one part"]))
+    monkeypatch.setattr(llm, "_find_risks", fail)
+    assert [g["description"] for g in llm.extract_meeting_intelligence("x")["gaps"]] == ["Seen in one part"]
