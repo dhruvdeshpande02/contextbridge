@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from inside the contextbridge repo directory on the EC2 instance.
+# Run from inside the contextbridge repo directory on the server.
 # Syncs to the latest committed code and restarts the Docker stack.
 #
 # Topology reminder: nginx runs on the HOST (not in Docker), terminates TLS on
@@ -37,5 +37,5 @@ echo "==> Deploy complete. Health check..."
 sleep 2
 curl -sf http://localhost:8000/health && echo " API OK" || echo " WARNING: health check failed — check: docker compose logs api"
 
-echo "==> Reminder: if you changed nginx/contextbridge.conf, copy it to the host"
-echo "    nginx config and reload:  sudo nginx -t && sudo systemctl reload nginx"
+echo "==> Reminder: if you changed nginx/contextbridge.conf, make the same change"
+echo "    in /etc/nginx/sites-available/contextbridge and reload:  sudo nginx -t && sudo systemctl reload nginx"
