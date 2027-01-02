@@ -44,7 +44,17 @@ WED_AUG_12 = date(2026, 8, 12)   # Wednesday
     ("Friday the 10th", date(2026, 7, 2), None),
     ("Friday 7/10", date(2026, 7, 2), None),
     ("Friday 2026-07-10", date(2026, 7, 2), None),
-    # ...but times and ordinary words that look like months are not dates
+    # the same with the date spoken in words, as transcripts often have it
+    ("by Wednesday the sixth of January", date(2026, 12, 29), None),
+    ("on Saturday the sixteenth", date(2026, 12, 29), None),
+    ("Friday, January eighth", date(2026, 12, 29), None),
+    ("Monday the twenty-first", FRI_JUL_10, None),
+    ("by Friday the thirty first of July, at noon", FRI_JUL_10, None),
+    # ...but "first", "second" and so on are often not dates
+    ("Friday, first thing", WED_AUG_12, date(2026, 8, 14)),
+    ("by Friday for the second round", WED_AUG_12, date(2026, 8, 14)),
+    ("by Friday the first draft", WED_AUG_12, date(2026, 8, 14)),
+    # ...and times and ordinary words that look like months are not dates
     ("by Friday 5pm", WED_AUG_12, date(2026, 8, 14)),
     ("Friday at 10:30", WED_AUG_12, date(2026, 8, 14)),
     ("Friday, maybe 3 of us", WED_AUG_12, date(2026, 8, 14)),
@@ -72,3 +82,13 @@ def test_normalize_uses_extracted_meeting_date_as_anchor():
 def test_normalize_falls_back_to_reference_date():
     result = {"meeting_date": None, "action_items": [{"text": "x", "due_phrase": "tomorrow", "due_date": None}]}
     assert normalize_extraction(result, reference_date=date(2026, 12, 14))["action_items"][0]["due_date"] == "2026-12-15"
+
+
+@pytest.mark.parametrize("phrase, due, expected", [
+    ("by Friday the eighth of January", "2026-01-08", "2027-01-08"),   # said in December: the coming January
+    ("by 8 January 2026", "2026-01-08", "2026-01-08"),                 # the year was said
+    ("it was due on the first of December", "2026-12-01", "2026-12-01"),   # simply late
+])
+def test_normalize_corrects_a_deadline_put_in_last_year(phrase, due, expected):
+    result = {"meeting_date": "2026-12-29", "action_items": [{"due_phrase": phrase, "due_date": due}]}
+    assert normalize_extraction(result, FRI_JUL_10)["action_items"][0]["due_date"] == expected
