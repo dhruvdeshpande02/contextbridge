@@ -1,0 +1,712 @@
+{
+  "kind": "risks-before",
+  "created_at": "20270102-194624",
+  "rows": [
+    {
+      "meeting": "grocery",
+      "run": 0,
+      "expected": [
+        "The food licence runs out on 15 January, before the launch on the 18th, and nobody plans to renew it",
+        "Nobody took the job of writing the standard replies to customers",
+        "Divya is on leave on 7 and 8 January, while the app is in review and the load test runs, and nobody covers for her",
+        "The load test runs on a staging environment half the size, so its result doesn't show whether the real one copes"
+      ],
+      "listed": [
+        "The position of additional riders needed based on actual operational area is not officially confirmed or agreed upon, risking inadequate coverage on launch.",
+        "Concerns regarding the free delivery threshold; no final decision made after discussions.",
+        "The training for riders is tight on the sixteenth, with no confirmed backup plan if any issues arise",
+        "No clear method outlined for handling customer inquiries before the standard replies are ready"
+      ],
+      "found": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "useful": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "meeting": "grocery",
+      "run": 1,
+      "expected": [
+        "The food licence runs out on 15 January, before the launch on the 18th, and nobody plans to renew it",
+        "Nobody took the job of writing the standard replies to customers",
+        "Divya is on leave on 7 and 8 January, while the app is in review and the load test runs, and nobody covers for her",
+        "The load test runs on a staging environment half the size, so its result doesn't show whether the real one copes"
+      ],
+      "listed": [
+        "Karan is tasked with fixing a payment bug but also has the payment code change due which may affect timelines or quality of the fix.",
+        "Faisal suggested a new area plan due to rider constraints but no concrete decision has been made regarding limiting the launch area, leaving room for potential overextension.",
+        "The timeline for the app fix may clash with other project deadlines or dependencies that have not been identified.",
+        "The free delivery offer discussion lacks a final decision or resolution on the price point.",
+        "The action item for writing standard replies has no specific assignee, creating uncertainty on who will handle it.",
+        "The need for training the riders and proper preparation by the launch date is not discussed in detail, which could lead to issues if not addressed."
+      ],
+      "found": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "useful": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "grocery",
+      "run": 2,
+      "expected": [
+        "The food licence runs out on 15 January, before the launch on the 18th, and nobody plans to renew it",
+        "Nobody took the job of writing the standard replies to customers",
+        "Divya is on leave on 7 and 8 January, while the app is in review and the load test runs, and nobody covers for her",
+        "The load test runs on a staging environment half the size, so its result doesn't show whether the real one copes"
+      ],
+      "listed": [
+        "Arvind has a dependency on the bank raising the payment limit but no assurance on how quickly it can happen.",
+        "No clarity on how to manage cash on delivery requests after the first month, which may affect customer trust.",
+        "The need for additional riders based on service area expansion remains unresolved, putting operational capacity at risk.",
+        "There is no clear plan for training other than one full day; the specifics are not provided which could lead to scheduling conflicts.",
+        "No owner assigned yet for the discussion regarding the change in free delivery threshold proposed by Arvind; it was not assigned to anybody.",
+        "The parking situation for the riders is not fully resolved"
+      ],
+      "found": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "useful": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "clinic",
+      "run": 0,
+      "expected": [
+        "The lift is out of service from 12 to 15 March, but heavy equipment must go to the second floor on the 13th",
+        "The X-ray machines must be certified again after the move and nobody is arranging it before opening",
+        "The lease of the old place ends on 10 March, before the move on the 13th",
+        "Sunita is the only one with the passwords and must be there for the copy on 6 March, but leaves on 5 March",
+        "Nobody took the job of checking the toilet is wide enough for a patient in a wheelchair"
+      ],
+      "listed": [
+        "Uncertainty about whether the toilets in the new building will accommodate Mister Fernandes in a wheelchair",
+        "No specific owner assigned to check the toilets for accessibility for Mister Fernandes"
+      ],
+      "found": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "useful": [
+        true,
+        true
+      ]
+    },
+    {
+      "meeting": "clinic",
+      "run": 1,
+      "expected": [
+        "The lift is out of service from 12 to 15 March, but heavy equipment must go to the second floor on the 13th",
+        "The X-ray machines must be certified again after the move and nobody is arranging it before opening",
+        "The lease of the old place ends on 10 March, before the move on the 13th",
+        "Sunita is the only one with the passwords and must be there for the copy on 6 March, but leaves on 5 March",
+        "Nobody took the job of checking the toilet is wide enough for a patient in a wheelchair"
+      ],
+      "listed": [
+        "There are unresolved concerns regarding whether the toilets in the new building are accessible for patients with disabilities, specifically for Mister Fernandes.",
+        "There's a need to define the process of how the old server data will be accessed if the cloud copy fails, despite plans to keep the old server for three months."
+      ],
+      "found": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "clinic",
+      "run": 2,
+      "expected": [
+        "The lift is out of service from 12 to 15 March, but heavy equipment must go to the second floor on the 13th",
+        "The X-ray machines must be certified again after the move and nobody is arranging it before opening",
+        "The lease of the old place ends on 10 March, before the move on the 13th",
+        "Sunita is the only one with the passwords and must be there for the copy on 6 March, but leaves on 5 March",
+        "Nobody took the job of checking the toilet is wide enough for a patient in a wheelchair"
+      ],
+      "listed": [
+        "Zara is responsible for calling the three hundred patients, but there is no mention of a specific mechanism in place for confirming completion or accountability for the task.",
+        "Sunita's last working day is approaching without a known transition plan for her knowledge and responsibilities.",
+        "The confirmation from the cloud company and details of the copy process may create a risk if not documented or communicated properly, as Sunita is the only one with critical knowledge."
+      ],
+      "found": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "useful": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "meeting": "s01",
+      "run": 0,
+      "expected": [
+        "Unowned QA regression testing deadline."
+      ],
+      "listed": [
+        "No assignee has been assigned to lead QA testing despite the deadline being set for July 6th."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s01",
+      "run": 1,
+      "expected": [
+        "Unowned QA regression testing deadline."
+      ],
+      "listed": [
+        "No assigned QA lead for the regression testing despite the firm deadline of July 6th."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s01",
+      "run": 2,
+      "expected": [
+        "Unowned QA regression testing deadline."
+      ],
+      "listed": [
+        "Deadline for regression testing is known but no assigned QA tester yet.",
+        "Tentative decision on checkout layout pending input from analytics without a clear path forward."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s02",
+      "run": 0,
+      "expected": [
+        "Secondary on-call engineer lacked IAM admin permissions to resolve production secrets during an off-hours escalation.",
+        "Critical infrastructure monitoring alert destination channels are unowned and unmonitored following organizational restructuring."
+      ],
+      "listed": [
+        "The legacy-infra-alerts Slack channel is unmonitored and there is no assigned owner to resolve its status or fix the alert notifications for ongoing issues.",
+        "There is a dependency on Marcus completing the certificate audit before Sam can set up the necessary alerts, introducing potential delays."
+      ],
+      "found": [
+        0,
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s02",
+      "run": 1,
+      "expected": [
+        "Secondary on-call engineer lacked IAM admin permissions to resolve production secrets during an off-hours escalation.",
+        "Critical infrastructure monitoring alert destination channels are unowned and unmonitored following organizational restructuring."
+      ],
+      "listed": [
+        "No one has been assigned to clean up the unmonitored Slack alert channel after the cert audit is complete.",
+        "The dependencies for Sam's action item could delay the response time for alerts monitoring if Marcus doesn't adhere to the timeline."
+      ],
+      "found": [
+        0,
+        1
+      ],
+      "useful": [
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "s02",
+      "run": 2,
+      "expected": [
+        "Secondary on-call engineer lacked IAM admin permissions to resolve production secrets during an off-hours escalation.",
+        "Critical infrastructure monitoring alert destination channels are unowned and unmonitored following organizational restructuring."
+      ],
+      "listed": [
+        "The unmonitored legacy-infra-alerts Slack channel issue has not been assigned to anyone for resolution.",
+        "There is no clear strategy in place to ensure future alerts are directed to an active channel after team restructures."
+      ],
+      "found": [
+        0,
+        1
+      ],
+      "useful": [
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "s03",
+      "run": 0,
+      "expected": [
+        "Potential schedule delay due to uncoordinated DevOps availability during their upcoming infrastructure upgrade."
+      ],
+      "listed": [
+        "The DevOps team's availability during the migration is uncertain due to their infrastructure upgrade next month, which may lead to resource constraints."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s03",
+      "run": 1,
+      "expected": [
+        "Potential schedule delay due to uncoordinated DevOps availability during their upcoming infrastructure upgrade."
+      ],
+      "listed": [
+        "The potential resource constraints due to the DevOps team being busy with the infrastructure upgrade next month were not assigned an owner for management."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        false
+      ]
+    },
+    {
+      "meeting": "s03",
+      "run": 2,
+      "expected": [
+        "Potential schedule delay due to uncoordinated DevOps availability during their upcoming infrastructure upgrade."
+      ],
+      "listed": [
+        "DevOps team might be busy next month, potentially affecting migration resources."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s04",
+      "run": 0,
+      "expected": [
+        "Unresolved conflict between sales and engineering over the Salesforce two-way sync deadline, threatening a $500,000 deal with Apex Corp."
+      ],
+      "listed": [
+        "Unresolved agreement on the Salesforce sync deadline and how to meet Apex Corp's requirements which could lead to lost revenue",
+        "Liam's dependency on completion of a compliance team's review before proceeding may lead to delays in the integration work"
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s04",
+      "run": 1,
+      "expected": [
+        "Unresolved conflict between sales and engineering over the Salesforce two-way sync deadline, threatening a $500,000 deal with Apex Corp."
+      ],
+      "listed": [
+        "Meeting does not definitively resolve the issue of Salesforce two-way sync by August thirty-first; no actionable plan to meet the deadline if agreed upon",
+        "No designated owner for the action item regarding the Salesforce sync's phased rollout analysis with the account executive"
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s04",
+      "run": 2,
+      "expected": [
+        "Unresolved conflict between sales and engineering over the Salesforce two-way sync deadline, threatening a $500,000 deal with Apex Corp."
+      ],
+      "listed": [
+        "Lack of clarity on how to address the Apex Corp Salesforce sync requirement and deadlines, as Liam states full two-way sync by August 31st is impossible, yet there is pressure from sales to deliver."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s05",
+      "run": 0,
+      "expected": [
+        "The mandatory EU data residency compliance requirement was brought up but never verified with DataPulse nor assigned to anyone to confirm before making the final vendor decision."
+      ],
+      "listed": [
+        "Compliance with EU data residency for DataPulse is uncertain as it depends on their guarantee for server locations.",
+        "No specific owner assigned to ensure that DataPulse guarantees data hosting in Frankfurt or Dublin is communicated and confirmed with the vendor."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        true
+      ]
+    },
+    {
+      "meeting": "s05",
+      "run": 1,
+      "expected": [
+        "The mandatory EU data residency compliance requirement was brought up but never verified with DataPulse nor assigned to anyone to confirm before making the final vendor decision."
+      ],
+      "listed": [
+        "Compliance issue with EU data residency not confirmed with DataPulse yet",
+        "No owner assigned for onboarding timeline coordination post-legal review"
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s05",
+      "run": 2,
+      "expected": [
+        "The mandatory EU data residency compliance requirement was brought up but never verified with DataPulse nor assigned to anyone to confirm before making the final vendor decision."
+      ],
+      "listed": [
+        "Need confirmation on DataPulse's ability to guarantee EU data residency"
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s06",
+      "run": 0,
+      "expected": [
+        "There is no plan for addressing the 200+ bug backlog for Project Phoenix despite the launch delay.",
+        "Elena is over-allocated across the security audit and infrastructure migration without a designated backup."
+      ],
+      "listed": [
+        "Elena is managing the audit and data migration but may need support for daily standups, which is currently unresolved.",
+        "The workload for Elena is heavy, and there is uncertainty about who will cover for her during daily standups for the infra team."
+      ],
+      "found": [
+        0,
+        1
+      ],
+      "useful": [
+        false,
+        true
+      ]
+    },
+    {
+      "meeting": "s06",
+      "run": 1,
+      "expected": [
+        "There is no plan for addressing the 200+ bug backlog for Project Phoenix despite the launch delay.",
+        "Elena is over-allocated across the security audit and infrastructure migration without a designated backup."
+      ],
+      "listed": [],
+      "found": [
+        0,
+        0
+      ],
+      "useful": []
+    },
+    {
+      "meeting": "s06",
+      "run": 2,
+      "expected": [
+        "There is no plan for addressing the 200+ bug backlog for Project Phoenix despite the launch delay.",
+        "Elena is over-allocated across the security audit and infrastructure migration without a designated backup."
+      ],
+      "listed": [
+        "Elena is concerned about workload management but there is no assigned backup for daily standups in the infra team."
+      ],
+      "found": [
+        0,
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s07",
+      "run": 0,
+      "expected": [
+        "Accessibility review for WCAG compliance was flagged as necessary before launch but was left unscheduled without an assigned owner."
+      ],
+      "listed": [
+        "The timeline for the accessibility audit is unclear and needs to be addressed, as there is pressure to have WCAG compliance before the public launch.",
+        "Updating the Figma component library lacks a specific owner, which could lead to delays.",
+        "There is no clear decision on whether to use a modal walkthrough or a tooltip for the dashboard introduction, resulting in potential inconsistencies in user experience."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "s07",
+      "run": 1,
+      "expected": [
+        "Accessibility review for WCAG compliance was flagged as necessary before launch but was left unscheduled without an assigned owner."
+      ],
+      "listed": [
+        "Timeline for the accessibility audit was mentioned as needing an audit before public launch, but no specifics or ownership were assigned.",
+        "The logic surrounding SMS notifications remains unresolved pending backend requirements without a set timeline or accountability."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s07",
+      "run": 2,
+      "expected": [
+        "Accessibility review for WCAG compliance was flagged as necessary before launch but was left unscheduled without an assigned owner."
+      ],
+      "listed": [
+        "The accessibility review is acknowledged but not scheduled, risking delays in compliance before launch.",
+        "There is no owner assigned for updating the Figma component library, which could delay the revision process."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s08",
+      "run": 0,
+      "expected": [
+        "The promised delivery date for the hotfix (Friday, Aug 21) is earlier than the engineering team's realistic deployment estimate (Tuesday, Aug 25)."
+      ],
+      "listed": [
+        "There is a significant discrepancy between the promised delivery date (Friday) to the customer and the realistic delivery timeline (Tuesday) indicated by Marcus.",
+        "Elena's testing is dependent on Marcus delivering the build, but there’s uncertainty regarding whether the hotfix will resolve the issue."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s08",
+      "run": 1,
+      "expected": [
+        "The promised delivery date for the hotfix (Friday, Aug 21) is earlier than the engineering team's realistic deployment estimate (Tuesday, Aug 25)."
+      ],
+      "listed": [
+        "The expectation set with the customer for a Friday fix versus the actual timeline which may extend to Tuesday, creating a potential trust issue with the client.",
+        "The hotfix for memory limits is only a temporary solution, leading to potential issues down the line if not addressed with a permanent fix."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true,
+        false
+      ]
+    },
+    {
+      "meeting": "s08",
+      "run": 2,
+      "expected": [
+        "The promised delivery date for the hotfix (Friday, Aug 21) is earlier than the engineering team's realistic deployment estimate (Tuesday, Aug 25)."
+      ],
+      "listed": [
+        "There is a major discrepancy between the promised Friday timeline and the realistic Tuesday deployment, which could lead to communication issues with the customer."
+      ],
+      "found": [
+        1
+      ],
+      "useful": [
+        true
+      ]
+    },
+    {
+      "meeting": "s09",
+      "run": 0,
+      "expected": [
+        "Jamie Chen's lack of experience with real-time streaming and Kafka was noted as a concern but never fully addressed or resolved."
+      ],
+      "listed": [
+        "The timeline for getting the budget approved is unclear, as it depends on David's ability to present a strong justification.",
+        "If the references for Alex turn out to be bad, there is no clear backup plan since they decided to focus solely on Alex."
+      ],
+      "found": [
+        0
+      ],
+      "useful": [
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "s09",
+      "run": 1,
+      "expected": [
+        "Jamie Chen's lack of experience with real-time streaming and Kafka was noted as a concern but never fully addressed or resolved."
+      ],
+      "listed": [
+        "There is no defined owner for ensuring the budget increase gets approved by the finance team, which poses a risk for the hiring process."
+      ],
+      "found": [
+        0
+      ],
+      "useful": [
+        false
+      ]
+    },
+    {
+      "meeting": "s09",
+      "run": 2,
+      "expected": [
+        "Jamie Chen's lack of experience with real-time streaming and Kafka was noted as a concern but never fully addressed or resolved."
+      ],
+      "listed": [
+        "There is no confirmed backup plan for Jamie if Alex's references do not check out or the budget is a hard no."
+      ],
+      "found": [
+        0
+      ],
+      "useful": [
+        false
+      ]
+    },
+    {
+      "meeting": "s10",
+      "run": 0,
+      "expected": [
+        "Missing formal rollback or revert plan for the data migration process.",
+        "The CommonUtils shared library has no assigned owner for its required rewrite."
+      ],
+      "listed": [
+        "The timeline for finalizing the architecture and assigning tasks is unclear and lacks specific deadlines or ownership.",
+        "The migration script for the database takes six hours but doesn't specify the exact tables that might require further downtime, leading to uncertainty about the total downtime across different weekends."
+      ],
+      "found": [
+        0,
+        0
+      ],
+      "useful": [
+        false,
+        false
+      ]
+    },
+    {
+      "meeting": "s10",
+      "run": 1,
+      "expected": [
+        "Missing formal rollback or revert plan for the data migration process.",
+        "The CommonUtils shared library has no assigned owner for its required rewrite."
+      ],
+      "listed": [
+        "Concerns about how to handle reporting and joins between services remain unresolved",
+        "No owner assigned to the CommonUtils library, which may delay the builds.",
+        "Lack of a revert path after the maintenance window if bugs are found post-deployment."
+      ],
+      "found": [
+        3,
+        2
+      ],
+      "useful": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "meeting": "s10",
+      "run": 2,
+      "expected": [
+        "Missing formal rollback or revert plan for the data migration process.",
+        "The CommonUtils shared library has no assigned owner for its required rewrite."
+      ],
+      "listed": [
+        "The CommonUtils library task lacks an owner and is a risk for stalling builds.",
+        "The risk of not having a revert path in case of a bug after the maintenance window ends."
+      ],
+      "found": [
+        2,
+        1
+      ],
+      "useful": [
+        true,
+        true
+      ]
+    }
+  ]
+}

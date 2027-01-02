@@ -337,8 +337,89 @@ def _drop_outdated(merged: dict) -> dict:
     return kept
 
 
+_RISKS_SCHEMA = {
+    "name": "meeting_risks",
+    "strict": True,
+    "schema": {
+        "type": "object",
+        "properties": {
+            "dates": {"type": "array", "items": {"type": "string"}},
+            "candidates": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    # The order matters: the facts and the check are written before the verdict.
+                    "properties": {
+                        "facts": {"type": "string"},
+                        "dealt_with_by": {"type": ["string", "null"]},
+                        "still_open": {"type": "boolean"},
+                        "description": {"type": "string"},
+                        "risk_level": {"type": "string", "enum": ["low", "medium", "high"]},
+                    },
+                    "required": ["facts", "dealt_with_by", "still_open", "description", "risk_level"],
+                    "additionalProperties": False,
+                },
+            },
+        },
+        "required": ["dates", "candidates"],
+        "additionalProperties": False,
+    },
+}
+
+_RISKS_PROMPT = (
+    "You read a meeting transcript and find the problems the team walked past: things that will go wrong, or may, "
+    "and that nobody in the meeting dealt with. They are often two facts said far apart that don't fit together.\n"
+    "First fill in dates: every date or period in the transcript in order of time, each with what happens then. "
+    "Include deadlines, events, when something expires or ends, when something is closed or unavailable, and when "
+    "a person is away or leaves.\n"
+    "Then fill in candidates, by checking each of these:\n"
+    "1. Dates that clash: something expires, ends, closes or is unavailable before or while it is needed.\n"
+    "2. People: someone is away or gone when their work or knowledge is needed, and nobody covers.\n"
+    "3. Work that has to happen, or a question somebody asked, that nobody took on.\n"
+    "4. A concern or disagreement that was raised and then dropped without an answer.\n"
+    "5. A check or test that can't show what the team needs to know.\n"
+    "For each candidate, facts quotes what was said; dealt_with_by quotes the later line where the meeting solved it, "
+    "gave it to someone or decided it, or is null; still_open is false when such a line exists. A job that somebody "
+    "took on is dealt with, even if it isn't finished yet, unless its date comes too late. description says in "
+    "one or two plain sentences what will go wrong and why, with the names and dates. risk_level is high when it can "
+    "stop the main goal or lose money or customers.\n"
+    "Don't make up general worries, such as a tight schedule or a missing backup plan nobody needs. Return no "
+    "candidates when there are none."
+)
+
+
+def _find_risks(transcript: str, reference_date: date | None) -> list[dict]:
+    """
+    Read the whole transcript once, only for risks. They are usually two facts from
+    different places in the meeting, which reading in parts can't put together.
+    """
+    today = f"The meeting took place on {reference_date:%A, %Y-%m-%d}, unless it says otherwise.\n\n" if reference_date else ""
+
+    def _call():
+        response = client.chat.completions.create(
+            model=settings.openai_risk_model,
+            messages=[
+                {"role": "system", "content": _RISKS_PROMPT},
+                {"role": "user", "content": today + transcript},
+            ],
+            response_format={"type": "json_schema", "json_schema": _RISKS_SCHEMA},
+            timeout=90,
+            **_sampling_kwargs(),
+        )
+        return json.loads(response.choices[0].message.content)["candidates"]
+
+    return [{"description": c["description"], "risk_level": c["risk_level"]}
+            for c in _call_with_retry(_call) if c["still_open"]]
+
+
 def extract_meeting_intelligence(transcript: str, reference_date: date | None = None) -> dict:
-    result = _extract_all(transcript, reference_date)
+    with ThreadPoolExecutor(1) as pool:     # at the same time, so it adds little to the wait
+        risks = pool.submit(_find_risks, transcript, reference_date)
+        result = _extract_all(transcript, reference_date)
+    try:
+        result["gaps"] = risks.result()
+    except Exception as exc:
+        logger.warning("Could not read the meeting for risks, keeping those found along the way: %s", exc)
     # Weekday arithmetic is done in code, not by the model (see app/services/dates.py).
     return normalize_extraction(result, reference_date or datetime.now(timezone.utc).date())
 

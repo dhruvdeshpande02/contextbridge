@@ -55,7 +55,8 @@ def extract(transcript: str, reference_date, *, refresh: bool = False) -> dict:
     ref = date.fromisoformat(reference_date) if isinstance(reference_date, str) else reference_date
     system = llm._extraction_system_prompt(ref)
     key = cache_key("extract", settings.openai_extraction_model, settings.openai_temperature,
-                    system, llm.EXTRACTION_SCHEMA, transcript, settings.extraction_part_chars, llm._FULL_LIST, llm._PAIRS_PROMPT)
+                    system, llm.EXTRACTION_SCHEMA, transcript, settings.extraction_part_chars, llm._FULL_LIST, llm._PAIRS_PROMPT,
+                    settings.openai_risk_model, llm._RISKS_PROMPT, llm._RISKS_SCHEMA)
 
     def run():
         t0 = time.perf_counter()

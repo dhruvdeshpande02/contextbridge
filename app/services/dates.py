@@ -21,7 +21,8 @@ English):
   * "end of next week" -> Friday of the following week
   * "end of (the/this) month" -> last day of the month; "end of next month" likewise
   * a phrase that names an actual date is never relative, even with a weekday
-    in it: "Friday, July 10th" means July 10, not "the next Friday"
+    in it: "Friday, July 10th" and "Friday the tenth" mean that day, not "the next
+    Friday"
 Anything else (explicit dates such as "July 8th", "end of sprint", "next
 quarter") returns None, and the model's own ISO date is kept.
 """
@@ -41,6 +42,14 @@ _EXPLICIT_DATE = re.compile(
     rf"\b{_MONTH_RE} \d{{1,2}}\b"
     rf"|\b\d{{1,2}}(?:st|nd|rd|th)?(?: of)? {_MONTH_RE}(?!\w)"
     r"|\b\d{1,2}(?:st|nd|rd|th)\b|\b\d{1,2}/\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b")
+# The same in words: "sixth of January", "January sixth", "Wednesday the sixth".
+# After a weekday, nothing else may follow: "Friday the first draft" is no date.
+_UNITS = "first|second|third|fourth|fifth|sixth|seventh|eighth|ninth"
+_DAY_WORD = (rf"(?:(?:(?:twenty|thirty)[- ])?(?:{_UNITS})|tenth|eleventh|twelfth|thirteenth|fourteenth"
+             r"|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|thirtieth)")
+_SPOKEN_DATE = re.compile(
+    rf"\b{_DAY_WORD}(?: of)? {_MONTH_RE}(?!\w)|\b{_MONTH_RE} (?:the )?{_DAY_WORD}\b"
+    rf"|\b{_WEEKDAY_RE},? the {_DAY_WORD}(?=$|[,.;]| (?:at|by|before|or)\b)")
 
 
 def _monday(d: date) -> date:
@@ -58,7 +67,7 @@ def resolve_deadline(phrase: str | None, anchor: date) -> date | None:
         return None
     p = re.sub(r"\s+", " ", phrase.lower().replace("’", "'")).strip()
 
-    if _EXPLICIT_DATE.search(p):
+    if _EXPLICIT_DATE.search(p) or _SPOKEN_DATE.search(p):
         return None
     if re.search(r"\bend of next month\b", p):
         first_next = _end_of_month(anchor) + timedelta(days=1)
@@ -100,13 +109,18 @@ def normalize_extraction(result: dict, reference_date: date) -> dict:
     Post-process an extraction result in place: resolve each action item's
     relative `due_phrase` against the meeting date (the extracted one if valid,
     else `reference_date`) and overwrite the model's `due_date` when the phrase
-    is one of the handled relative forms. Also drops impossible ISO strings.
+    is one of the handled relative forms. Also drops impossible ISO strings, and
+    corrects a deadline that the model put a year too early.
     """
     anchor = _iso(result.get("meeting_date")) or reference_date
     for item in result.get("action_items", []):
         resolved = resolve_deadline(item.get("due_phrase"), anchor)
         if resolved is not None:
             item["due_date"] = resolved.isoformat()
-        elif item.get("due_date") and _iso(item["due_date"]) is None:
-            item["due_date"] = None
+        elif item.get("due_date"):
+            due = _iso(item["due_date"])
+            # "8 January" said in December is the coming one, but the model often keeps the meeting's year.
+            if due and anchor - due > timedelta(days=180) and not re.search(r"\d{4}", item.get("due_phrase") or ""):
+                due = _iso(f"{due.year + 1}{due.isoformat()[4:]}")
+            item["due_date"] = due.isoformat() if due else None
     return result

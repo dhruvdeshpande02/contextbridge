@@ -187,6 +187,27 @@ company. Averages of 3 runs, one call before and in parts after:
   precision from 82% to 71%.
 - A 400,000 character upload took about two minutes and $0.08.
 
+## Risks
+
+`run_risks.py` checks that the app notices problems nobody dealt with. Two long
+meetings have planted ones: `grocery` was used while building, `clinic` was not.
+GPT-4.1 marks the answers. 3 runs each, one combined read before and a separate
+read for risks after, both with gpt-4o-mini:
+
+| Meetings | Planted risks found | Listed per meeting | Listed ones that are useful |
+|---|---|---|---|
+| grocery | 2 of 12 → 7 of 12 | 5.3 → 2.7 | 12% → 62% |
+| clinic (unseen) | 3 of 15 → 12 of 15 | 2.3 → 4.0 | 71% → 92% |
+| synthetic_v1, 10 meetings | 27 of 39 → 34 of 39 | 1.6 → 2.5 | 51% → 50% |
+
+- The prompt was also tuned on `synthetic_v1`, so only `clinic` is a fair test, and it is one meeting.
+- About half of what is listed for the `synthetic_v1` meetings is still a general worry.
+- gpt-4.1-mini, tried on an earlier version of the prompt, was no better.
+
+```powershell
+.venv\Scripts\python -m evals.run_risks --label now --save    # about $0.20, mostly for the marking
+```
+
 ## Dataset
 
 `specs.py` defines 10 scenarios (1:1s through working sessions of about 1,800 words,

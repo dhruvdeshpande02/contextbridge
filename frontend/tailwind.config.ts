@@ -25,9 +25,10 @@ const config: Config = {
       },
       keyframes: {
         open: { "0%": { transform: "translateY(12px)" }, "100%": { transform: "none" } },
+        read: { "0%, 30%, 100%": { backgroundColor: "#dde2e1" }, "10%": { backgroundColor: "#0e6b50" } },   // rule, accent, rule
         rise: { "0%": { transform: "translateY(40px)" }, "100%": { transform: "none" } },
       },
-      animation: { open: "open 0.16s ease-out both", rise: "rise 0.7s cubic-bezier(.2,.9,.25,1) both" },
+      animation: { read: "read 3.6s ease-in-out infinite", open: "open 0.16s ease-out both", rise: "rise 0.7s cubic-bezier(.2,.9,.25,1) both" },
     },
   },
   plugins: [],
