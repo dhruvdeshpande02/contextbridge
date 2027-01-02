@@ -459,7 +459,7 @@ The deploy syncs with `git fetch` + `git reset --hard <tested commit>` (not `git
 
 ## 13. Key design decisions (the "why")
 
-**pgvector instead of a dedicated vector DB.** One less service to run. At the scale of thousands of meetings per user (not millions), pgvector's cosine-distance index is fast enough, and keeping vectors in the same Postgres instance as structured data means one transaction boundary, no cross-service sync issues.
+**pgvector instead of a dedicated vector DB.** One less service to run, and keeping vectors in the same Postgres instance as structured data means one transaction boundary, no cross-service sync issues. There is no vector index: a search compares the question with every chunk of the user's own meetings. That is exact, and an index on `meeting_id` keeps other users' chunks out of the way. An approximate index (HNSW) would be faster with very large accounts, but it can miss close matches, especially when results are also filtered by user, so it should wait until searches are measurably slow.
 
 **Celery instead of FastAPI `BackgroundTasks`.** Covered in [§2](#2-high-level-architecture).
 

@@ -123,7 +123,7 @@ However long a meeting is, one call returns about 10 to 15 tasks and decisions a
 Its tools only read. The user id comes from the login, never from the model, so no argument it invents can reach someone else's meetings. Rounds and lookups are capped.
 
 **Why pgvector instead of a dedicated vector DB?**
-One less service to run. For thousands of meetings per user (not millions), pgvector's cosine index is fast enough, and keeping vectors in the same DB as structured data means one transaction boundary and no sync issues.
+One less service to run, and keeping vectors in the same DB as structured data means one transaction boundary and no sync issues. There is no vector index: a search compares the question with every chunk of the user's own meetings. That is exact, and an index on `meeting_id` keeps other users' chunks out of the way. An approximate index (HNSW) would be faster with very large accounts, but it can miss close matches, especially when results are also filtered by user, so it should wait until searches are measurably slow.
 
 **Why Celery instead of FastAPI `BackgroundTasks`?**
 `BackgroundTasks` dies if the process restarts mid-job. Celery tasks survive restarts, can be retried, and scale horizontally by adding workers. The cost is one Redis instance.
