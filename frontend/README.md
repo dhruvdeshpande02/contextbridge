@@ -31,6 +31,6 @@ npm run dev                        # http://localhost:3000
 
 ```
 app/            App Router pages (dashboard, calendar, query, meetings/*, auth)
-components/     Sidebar, status badge, confidence bar, logo, walkthrough/, ui/
-lib/            api.ts (the only file that calls fetch), auth.ts, utils, tour steps
+components/     Navigation, page layouts, conversation, logo, status badge, walkthrough/, ui/
+lib/            api.ts (the only file that calls fetch), auth.ts, dates, utils, tour steps
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run ONCE on a fresh EC2 Ubuntu 22.04 instance to install Docker + Docker Compose.
+# Run ONCE on a fresh Ubuntu 22.04 server to install Docker + Docker Compose.
 # Usage: ssh in, then: curl -fsSL https://raw.githubusercontent.com/<you>/contextbridge/main/infra/setup_ec2.sh | bash
 set -euo pipefail
 

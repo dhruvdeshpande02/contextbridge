@@ -10,7 +10,9 @@ transcript ──► extract_meeting_intelligence ──► decisions / actions 
 ```
 
 Every runner calls the **production functions** in `app/services/` (no copies),
-so the numbers describe what the app actually does. Gemini plays two roles:
+so the numbers describe the app's own code. Since December 2026 the app sends the
+whole transcript for a question about one meeting of up to 90,000 characters; the
+retrieval and answer runners still test the vector search used for longer ones. Gemini plays two roles:
 it writes the synthetic test data, and it judges answers. The pipeline under
 test is GPT, so the judge comes from a different model family.
 
@@ -31,12 +33,13 @@ Optional overrides:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `EVAL_GENERATOR_MODEL` | `gemini-3.6-flash` | writes the synthetic dataset |
-| `EVAL_JUDGE_MODEL` | `gemini-3.6-flash` | grades answers and unplanted gaps |
-| `EVAL_MATCHER_MODEL` | `gemini-3.6-flash` | confirms borderline extraction matches |
+| `EVAL_GENERATOR_MODEL` | `gemini-3.5-flash`, then others | writes the synthetic dataset |
+| `EVAL_JUDGE_MODEL` | `gemini-3-flash-preview`, then others | grades answers and unplanted gaps |
+| `EVAL_MATCHER_MODEL` | `gemini-3.5-flash-lite`, then others | confirms borderline extraction matches |
 | `EVAL_DATABASE_URL` | `...@127.0.0.1:5433/contextbridge_eval` | throwaway DB, recreated every run |
 
-Gemini Pro has no free-tier quota, hence Flash. With a paid key, set the
+Each is a comma-separated list, tried in order when a model is unavailable (see
+`common.py`). Gemini Pro has no free-tier quota, hence Flash. With a paid key, set the
 judge to a Pro model for stricter grading.
 
 ## Commands
@@ -52,7 +55,7 @@ judge to a Pro model for stricter grading.
 ```
 
 Each run writes `results/<kind>-<timestamp>.json` (everything, per question)
-and a `.md` summary. Pipeline outputs, embeddings and judge verdicts are
+and a `.md` summary (`run_long_extraction` only with `--save`). Pipeline outputs, embeddings and judge verdicts are
 cached in `.cache/`, so reruns are nearly free. Pass `--refresh` to re-run the
 pipeline (needed after changing a prompt or model). A prompt or model change
 already invalidates the cache key automatically. `--refresh` is for measuring
@@ -150,6 +153,7 @@ first round must look something up; the prompt says what an answer about a
 blocker has to contain.
 
 - 3 to 10 tries per question, so a few points either way is chance.
+- The first-release runs of the live, handover, large and unseen sets were not saved in `results/`.
 - `unseen` results were read while later fixes were made, so it is no longer unseen.
 - Tried and dropped: giving small accounts a summary up front. The agent then
   answered from it without looking anything up. A larger model (gpt-4.1-mini)
@@ -185,7 +189,7 @@ company. Averages of 3 runs, one call before and in parts after:
 
 ## Dataset
 
-`specs.py` defines 10 scenarios (1:1s through 4,500-word working sessions,
+`specs.py` defines 10 scenarios (1:1s through working sessions of about 1,800 words,
 `.txt` and `.vtt`) and the facts to plant in each. `generate_dataset.py` has
 Gemini write the transcript and gold labels, then validates every case
 automatically:

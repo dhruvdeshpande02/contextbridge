@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Dumps the Postgres database to a local timestamped file and keeps the last 7.
-# Set up as a daily cron job on the EC2 instance (see infra/README.md).
+# The deploy workflow runs it before every deploy; nothing runs it on a schedule.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
