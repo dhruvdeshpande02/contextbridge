@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { Conversation } from "@/components/conversation";
 import { DateBlock } from "@/components/date-block";
 import { PageShell } from "@/components/page-shell";
+import { ReadingProgress } from "@/components/reading-progress";
 import { Button } from "@/components/ui/button";
 import { ErrorNote } from "@/components/ui/error-note";
 import { Segmented } from "@/components/ui/segmented";
@@ -85,10 +86,7 @@ export default function MeetingDetailPage() {
       {isError && !meeting && <ErrorNote>This meeting couldn&apos;t be loaded. It may not exist, or you may need to log in again.</ErrorNote>}
 
       {(meeting?.status === "pending" || meeting?.status === "processing") && (
-        <div role="status">
-          <p className="display text-3xl md:text-5xl">Reading the transcript…</p>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">This usually takes 10 to 20 seconds, or a minute or two for a long meeting. The page fills in by itself, so there&apos;s no need to refresh.</p>
-        </div>
+        <ReadingProgress />
       )}
 
       {meeting?.status === "failed" && (
