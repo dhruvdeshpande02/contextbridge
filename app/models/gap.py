@@ -11,7 +11,7 @@ class Gap(Base):
     __tablename__ = "gaps"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    meeting_id = Column(UUID(as_uuid=True), ForeignKey("meetings.id"), nullable=False)
+    meeting_id = Column(UUID(as_uuid=True), ForeignKey("meetings.id"), nullable=False, index=True)
     description = Column(Text, nullable=False)
     risk_level = Column(String, nullable=False, default="medium")
 
